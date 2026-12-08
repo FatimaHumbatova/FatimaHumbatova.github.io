@@ -19,11 +19,155 @@
     </nav>
   </header>
 
-  <main class="page-content">
-    <section class="content-section">
-      <p class="eyebrow">A little about me</p>
-      <h1>About</h1>
-      <p>This is placeholder text. Share your background, interests, and what you are learning.</p>
+  <main class="page-content about-page">
+    <section class="about-hero" aria-labelledby="about-title">
+      <div class="portrait-frame">
+        <img class="about-portrait" src="images/Fatima.jpeg" alt="Fatima Humbatova">
+      </div>
+      <div class="about-intro">
+        <p class="eyebrow about-badge">Get to Know Me</p>
+        <h1 id="about-title">Hi, I'm Fatima Humbatova</h1>
+        <p>I’m a first-year Information Technology student at ADA University in Baku, curious about how thoughtful technology can make everyday things better.</p>
+        <p>I enjoy moving between code and hands-on projects—from experimenting with web development and Python to exploring circuits and robotics. I’m still learning, always asking questions, and happiest when I can share what I discover.</p>
+        <div class="about-stats" aria-label="A few quick facts">
+          <div class="stat-card">
+            <span class="stat-label">Major</span>
+            <strong>BSc in IT</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Focus</span>
+            <strong>Web &amp; Python</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Based in</span>
+            <strong>Baku, Azerbaijan</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="about-section" aria-labelledby="journey-title">
+      <div class="section-heading">
+        <p class="eyebrow">The path so far</p>
+        <h2 id="journey-title">My Journey &amp; Education</h2>
+        <p>Every new project is another chance to learn by doing.</p>
+      </div>
+      <div class="timeline-card">
+        <ol class="timeline">
+          <li class="timeline-item">
+            <span class="timeline-marker" aria-hidden="true"></span>
+            <div class="timeline-entry">
+              <span class="timeline-label">2026 · A new chapter</span>
+              <h3>Starting at ADA University</h3>
+              <p>I began my Bachelor of Science in Information Technology, building a strong foundation in computing and problem-solving.</p>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <span class="timeline-marker" aria-hidden="true"></span>
+            <div class="timeline-entry">
+              <span class="timeline-label">Learning by building</span>
+              <h3>From logic gates to robotics</h3>
+              <p>Hardware and digital logic projects, along with LEGO Mindstorms robotics, help me bring ideas out of theory and into the real world.</p>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <span class="timeline-marker" aria-hidden="true"></span>
+            <div class="timeline-entry">
+              <span class="timeline-label">Sharing what I learn</span>
+              <h3>An introduction to AI</h3>
+              <p>I delivered an AI workshop for school students, creating a welcoming space for curiosity and hands-on exploration.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="about-section" aria-labelledby="skills-title">
+      <div class="section-heading">
+        <p class="eyebrow">Things I'm learning</p>
+        <h2 id="skills-title">Skills &amp; Tools</h2>
+        <p>A growing toolkit for turning questions into projects.</p>
+      </div>
+      <div class="skills-grid">
+        <article class="skill-card">
+          <span class="skill-icon" aria-hidden="true">⌘</span>
+          <h3>Programming &amp; Web</h3>
+          <ul class="skill-pills" aria-label="Programming and web skills">
+            <li>Python</li>
+            <li>HTML5</li>
+            <li>CSS3</li>
+            <li>Git &amp; GitHub</li>
+          </ul>
+        </article>
+        <article class="skill-card">
+          <span class="skill-icon" aria-hidden="true">▤</span>
+          <h3>Data &amp; Problem Solving</h3>
+          <ul class="skill-pills" aria-label="Data and problem-solving skills">
+            <li>Excel Formulas &amp; Analysis</li>
+            <li>Algorithmic Thinking</li>
+          </ul>
+        </article>
+        <article class="skill-card">
+          <span class="skill-icon" aria-hidden="true">⚙</span>
+          <h3>Hardware &amp; Robotics</h3>
+          <ul class="skill-pills" aria-label="Hardware and robotics skills">
+            <li>Digital Logic Circuits</li>
+            <li>LEGO Mindstorms Robotics</li>
+          </ul>
+        </article>
+        <article class="skill-card">
+          <span class="skill-icon" aria-hidden="true">✦</span>
+          <h3>Languages &amp; Soft Skills</h3>
+          <ul class="skill-pills" aria-label="Languages and soft skills">
+            <li>Azerbaijani</li>
+            <li>English</li>
+            <li>Russian</li>
+            <li>Teamwork &amp; Presentation</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="about-section" aria-labelledby="interests-title">
+      <div class="section-heading">
+        <p class="eyebrow">Outside the classroom</p>
+        <h2 id="interests-title">Beyond the Screen</h2>
+      </div>
+      <div class="interests-grid">
+        <article class="interest-card">
+          <span class="interest-icon" aria-hidden="true">⚽</span>
+          <div>
+            <h3>Football fan</h3>
+            <p>I love following the game and the energy around it.</p>
+          </div>
+        </article>
+        <article class="interest-card">
+          <span class="interest-icon" aria-hidden="true">✈</span>
+          <div>
+            <h3>Curious traveler</h3>
+            <p>Exploring new places and cultures always inspires me.</p>
+          </div>
+        </article>
+        <article class="interest-card">
+          <span class="interest-icon" aria-hidden="true">♡</span>
+          <div>
+            <h3>Always growing</h3>
+            <p>I make room for new ideas, little goals, and self-growth.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="about-cta" aria-labelledby="cta-title">
+      <div>
+        <p class="eyebrow">Let's keep exploring</p>
+        <h2 id="cta-title">Curious about what I'm creating?</h2>
+        <p>Take a look at the projects I’ve been working on.</p>
+      </div>
+      <div class="hero-actions cta-actions">
+        <a class="button button-primary" href="projects.html">View My Projects</a>
+        <a class="button button-secondary" href="index.html">Back to Home</a>
+      </div>
     </section>
   </main>
 
