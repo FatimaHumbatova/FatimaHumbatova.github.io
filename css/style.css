@@ -1,8 +1,15 @@
 :root {
   color-scheme: light;
   font-family: "Segoe UI", Arial, sans-serif;
-  color: #202b3c;
-  background: #f7f8fb;
+  --color-background: #f4f7f6;
+  --color-surface: #fff;
+  --color-text: #26332f;
+  --color-muted: #687670;
+  --color-accent: #4d8275;
+  --color-border: #dce5e1;
+  --color-shadow: rgb(38 51 47 / 5%);
+  color: var(--color-text);
+  background: var(--color-background);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
 }
@@ -23,8 +30,8 @@ a {
 }
 
 .site-header {
-  background: #fff;
-  border-bottom: 1px solid #e6e9ef;
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
 }
 
 .navigation,
@@ -42,7 +49,7 @@ a {
 }
 
 .brand {
-  color: #202b3c;
+  color: var(--color-text);
   font-size: 1.05rem;
   font-weight: 700;
   text-decoration: none;
@@ -54,14 +61,14 @@ a {
 }
 
 .navigation-links a {
-  color: #566174;
+  color: var(--color-muted);
   font-size: 0.95rem;
   text-decoration: none;
 }
 
 .navigation-links a:hover,
 .navigation-links a[aria-current="page"] {
-  color: #635bda;
+  color: var(--color-accent);
 }
 
 .page-content {
@@ -77,15 +84,15 @@ a {
 .content-section {
   max-width: 44rem;
   padding: 3rem;
-  background: #fff;
-  border: 1px solid #e9ebf1;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
   border-radius: 1rem;
-  box-shadow: 0 1rem 2.5rem rgb(32 43 60 / 5%);
+  box-shadow: 0 1rem 2.5rem var(--color-shadow);
 }
 
 .eyebrow {
   margin: 0 0 0.75rem;
-  color: #635bda;
+  color: var(--color-accent);
   font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 0.12em;
@@ -94,7 +101,7 @@ a {
 
 h1 {
   margin: 0 0 1rem;
-  color: #202b3c;
+  color: var(--color-text);
   font-size: clamp(2.25rem, 6vw, 3.5rem);
   line-height: 1.1;
 }
@@ -102,15 +109,83 @@ h1 {
 .page-content section > p:last-child {
   max-width: 38rem;
   margin: 0;
-  color: #667085;
+  color: var(--color-muted);
   font-size: 1.1rem;
   line-height: 1.75;
 }
 
+.home-hero {
+  display: grid;
+  grid-template-columns: minmax(12rem, 0.8fr) minmax(0, 1.2fr);
+  align-items: center;
+  gap: clamp(2rem, 6vw, 5rem);
+  width: 100%;
+  padding: clamp(2rem, 6vw, 4.5rem);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 1rem;
+  box-shadow: 0 1rem 2.5rem var(--color-shadow);
+}
+
+.profile-photo {
+  display: block;
+  width: min(100%, 17rem);
+  aspect-ratio: 1;
+  justify-self: center;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.hero-copy > p {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+  line-height: 1.6;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-top: 1.75rem;
+}
+
+.button {
+  display: inline-flex;
+  min-height: 2.9rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0.7rem 1.15rem;
+  border: 1px solid var(--color-accent);
+  border-radius: 0.55rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.button-primary {
+  background: var(--color-accent);
+  color: var(--color-surface);
+}
+
+.button-primary:hover {
+  background: var(--color-text);
+  border-color: var(--color-text);
+}
+
+.button-secondary {
+  color: var(--color-accent);
+}
+
+.button-secondary:hover {
+  background: var(--color-background);
+}
+
 .site-footer {
   min-height: 5rem;
-  border-top: 1px solid #e6e9ef;
-  color: #667085;
+  border-top: 1px solid var(--color-border);
+  color: var(--color-muted);
   font-size: 0.9rem;
 }
 
@@ -118,13 +193,13 @@ h1 {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  color: #202b3c;
+  color: var(--color-text);
   font-weight: 600;
   text-decoration: none;
 }
 
 .github-link:hover {
-  color: #635bda;
+  color: var(--color-accent);
 }
 
 .github-link svg {
@@ -154,6 +229,22 @@ h1 {
   .page-content {
     width: min(100% - 2rem, 68rem);
     padding: 3rem 0;
+  }
+
+  .home-hero {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 1.75rem;
+    padding: 2rem 1.5rem;
+    text-align: center;
+  }
+
+  .profile-photo {
+    width: min(65vw, 14rem);
+  }
+
+  .hero-actions {
+    justify-content: center;
   }
 
   .intro,
