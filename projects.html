@@ -19,12 +19,108 @@
     </nav>
   </header>
 
-  <main class="page-content">
-    <section class="content-section">
-      <p class="eyebrow">Selected work</p>
-      <h1>Projects</h1>
-      <p>This is placeholder text. Add your projects, a brief description, and links to learn more.</p>
+  <main class="page-content projects-page">
+    <section class="projects-intro" aria-labelledby="projects-title">
+      <p class="projects-badge"><span aria-hidden="true">✦</span> Creative &amp; Tech Showcase</p>
+      <h1 id="projects-title">My Projects</h1>
+      <p>As a first-year Information Technology student in Baku, I love turning curiosity into hands-on builds—from testing digital logic and programming robots to making AI ideas approachable for younger learners.</p>
+      <span class="intro-orbit intro-orbit-one" aria-hidden="true"></span>
+      <span class="intro-orbit intro-orbit-two" aria-hidden="true"></span>
     </section>
+
+    <section class="projects-list" aria-label="Featured projects">
+      <article class="project-card project-card-coral" aria-labelledby="logic-project-title">
+        <div class="project-copy">
+          <p class="project-number">PROJECT 01 <span aria-hidden="true">/</span> HARDWARE</p>
+          <h2 id="logic-project-title">Digital Logic Gate Circuit</h2>
+          <p class="project-description">Building and testing a breadboard logic gate circuit, verifying input/output behavior with LEDs and components, and documenting how digital signals work in practice.</p>
+          <ul class="project-tags" aria-label="Project categories">
+            <li>Hardware</li>
+            <li>Breadboard</li>
+            <li>Digital Logic</li>
+          </ul>
+        </div>
+        <div class="project-media-grid">
+          <figure class="project-media">
+            <figcaption>PROJECT PHOTO</figcaption>
+            <div class="project-image-frame">
+              <img src="images/project1sekil.jpeg" alt="Breadboard circuit wired with yellow jumper cables and electronic components" loading="lazy" decoding="async">
+            </div>
+          </figure>
+          <figure class="project-media">
+            <figcaption>YOUTUBE VIDEO</figcaption>
+            <a class="video-preview" href="https://youtu.be/SjKL0HiQGPk?si=y2c8qZgtimwi8ehO" target="_blank" rel="noopener noreferrer" aria-label="Watch Digital Logic Gate Circuit on YouTube (opens in a new tab)">
+              <img src="https://img.youtube.com/vi/SjKL0HiQGPk/hqdefault.jpg" alt="" loading="lazy" decoding="async">
+              <span class="play-button" aria-hidden="true">▶</span>
+              <span class="video-hint">Watch on YouTube</span>
+            </a>
+          </figure>
+        </div>
+      </article>
+
+      <article class="project-card project-card-lavender" aria-labelledby="robot-project-title">
+        <div class="project-copy">
+          <p class="project-number">PROJECT 02 <span aria-hidden="true">/</span> ROBOTICS</p>
+          <h2 id="robot-project-title">Autonomous Path-Following Robot</h2>
+          <p class="project-description">Designing, programming, and testing an autonomous LEGO Mindstorms robot with teammates to follow a path using sensor feedback.</p>
+          <ul class="project-tags" aria-label="Project categories">
+            <li>Robotics</li>
+            <li>Programming</li>
+            <li>Teamwork</li>
+          </ul>
+        </div>
+        <div class="project-media-grid">
+          <figure class="project-media">
+            <figcaption>PROJECT PHOTO</figcaption>
+            <div class="project-image-frame">
+              <img src="images/project2sekil.jpeg" alt="Students gathered for a school learning workshop" loading="lazy" decoding="async">
+            </div>
+          </figure>
+          <figure class="project-media">
+            <figcaption>YOUTUBE VIDEO</figcaption>
+            <a class="video-preview" href="https://youtu.be/6NFFU_2gyyg?si=GzSAFaMuERv_vgtH" target="_blank" rel="noopener noreferrer" aria-label="Watch Autonomous Path-Following Robot on YouTube (opens in a new tab)">
+              <img src="https://img.youtube.com/vi/6NFFU_2gyyg/hqdefault.jpg" alt="" loading="lazy" decoding="async">
+              <span class="play-button" aria-hidden="true">▶</span>
+              <span class="video-hint">Watch on YouTube</span>
+            </a>
+          </figure>
+        </div>
+      </article>
+
+      <article class="project-card project-card-mint" aria-labelledby="ai-project-title">
+        <div class="project-copy">
+          <p class="project-number">PROJECT 03 <span aria-hidden="true">/</span> AI EDUCATION</p>
+          <h2 id="ai-project-title">Honor of AI Student Workshop</h2>
+          <p class="project-description">Collaborating with teammates to deliver an interactive AI learning session for school students, guiding hands-on activities, and winning the third stage.</p>
+          <ul class="project-tags" aria-label="Project categories">
+            <li>AI Education</li>
+            <li>Presentation</li>
+            <li>Teamwork</li>
+          </ul>
+        </div>
+        <div class="project-media-grid">
+          <figure class="project-media">
+            <figcaption>PROJECT PHOTO</figcaption>
+            <div class="project-image-frame">
+              <img src="images/project3sekil.jpeg" alt="LEGO Mindstorms robot and laptop during a hands-on robotics project" loading="lazy" decoding="async">
+            </div>
+          </figure>
+          <figure class="project-media">
+            <figcaption>YOUTUBE VIDEO</figcaption>
+            <a class="video-preview" href="https://youtu.be/-rxAok87Rao?si=ibM04BHkZq76q9xT" target="_blank" rel="noopener noreferrer" aria-label="Watch Honor of AI Student Workshop on YouTube (opens in a new tab)">
+              <img src="https://img.youtube.com/vi/-rxAok87Rao/hqdefault.jpg" alt="" loading="lazy" decoding="async">
+              <span class="play-button" aria-hidden="true">▶</span>
+              <span class="video-hint">Watch on YouTube</span>
+            </a>
+          </figure>
+        </div>
+      </article>
+    </section>
+
+    <nav class="projects-cta" aria-label="More pages">
+      <a class="project-nav-button project-nav-about" href="about.html">About Me <span aria-hidden="true">↗</span></a>
+      <a class="project-nav-button project-nav-home" href="index.html"><span aria-hidden="true">←</span> Back to Home</a>
+    </nav>
   </main>
 
   <footer class="site-footer">
