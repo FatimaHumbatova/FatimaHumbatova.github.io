@@ -8,7 +8,6 @@
   <link rel="stylesheet" href="css/style.css">
 
   <style>
-    /* Home page holiday styling. Other pages keep their existing styles. */
     :root {
       --home-pine: #173f35;
       --home-pine-dark: #102f29;
@@ -30,7 +29,8 @@
       overflow-x: hidden;
     }
 
-    /* Snowfall */
+    /* SNOWFALL */
+
     .home-snowfall {
       position: fixed;
       inset: 0;
@@ -52,7 +52,8 @@
       to { transform: translate3d(24px, 105vh, 0) rotate(300deg); }
     }
 
-    /* Navigation */
+    /* NAVIGATION */
+
     .home-page-body .site-header {
       position: relative;
       z-index: 3;
@@ -89,7 +90,8 @@
       color: var(--home-gold);
     }
 
-    /* Christmas lights */
+    /* CHRISTMAS LIGHTS */
+
     .home-garland {
       position: relative;
       z-index: 2;
@@ -129,7 +131,8 @@
       to { opacity: 1; }
     }
 
-    /* Main content */
+    /* MAIN HERO */
+
     .home-page-body .page-content.home-page-content {
       position: relative;
       z-index: 2;
@@ -140,17 +143,17 @@
       padding: clamp(2.5rem, 5vw, 4rem) 0;
     }
 
-    /* Compact hero */
     .home-page-body .home-hero {
       position: relative;
       isolation: isolate;
       display: grid;
-      grid-template-columns: minmax(12rem, .8fr) minmax(0, 1.2fr);
+      grid-template-columns: minmax(18rem, .9fr) minmax(0, 1.1fr);
       align-items: center;
-      gap: clamp(2rem, 5vw, 4rem);
+      gap: clamp(2.5rem, 5vw, 4rem);
       width: 100%;
       max-width: none;
-      padding: clamp(2rem, 4vw, 3rem);
+      min-height: 465px;
+      padding: clamp(2.75rem, 5vw, 4rem);
       overflow: hidden;
       color: var(--home-paper);
       background:
@@ -190,10 +193,11 @@
       pointer-events: none;
     }
 
-    /* Original circular photo format */
+    /* BIGGER CIRCULAR PHOTO */
+
     .home-photo-frame {
       position: relative;
-      width: min(100%, 18rem);
+      width: min(100%, 21.5rem);
       aspect-ratio: 1;
       justify-self: center;
       padding: 8px;
@@ -240,7 +244,8 @@
       box-shadow: none;
     }
 
-    /* Introduction */
+    /* INTRODUCTION */
+
     .home-page-body .hero-copy {
       position: relative;
       z-index: 2;
@@ -261,7 +266,8 @@
       text-transform: uppercase;
     }
 
-    /* Original text size restored */
+    /* ORIGINAL TEXT SIZE */
+
     .home-page-body .hero-copy > p:not(.home-welcome-label) {
       max-width: 38rem;
       margin: 0;
@@ -332,67 +338,132 @@
       outline-offset: 3px;
     }
 
-    /* Small countdown strip */
-    .home-countdown {
-      display: flex;
+    /* INTERACTIVE NEW YEAR WISHES */
+
+    .home-wish-card {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(230px, .9fr);
       align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
+      gap: 1rem 2rem;
       width: 100%;
-      margin-top: 1.15rem;
-      padding: .85rem 1.1rem;
-      background: rgba(255, 253, 247, .88);
+      margin-top: 1.2rem;
+      padding: 1.15rem 1.35rem;
+      background: rgba(255, 253, 247, .9);
       border: 1px solid rgba(23, 63, 53, .13);
       border-left: 4px solid var(--home-red);
       box-shadow: 0 5px 16px rgba(23, 63, 53, .045);
     }
 
-    .home-countdown-copy {
+    .home-wish-kicker {
+      margin: 0 0 .3rem;
+      color: var(--home-red);
+      font-size: .62rem;
+      font-weight: 800;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+
+    .home-wish-copy h2 {
+      margin: 0;
       color: var(--home-pine);
-      font: 600 .95rem Georgia, "Times New Roman", serif;
+      font: 600 1.1rem Georgia, "Times New Roman", serif;
     }
 
-    .home-countdown-copy span {
-      display: block;
-      margin-top: .2rem;
+    .home-wish-copy > p:last-child {
+      margin: .35rem 0 0;
       color: var(--home-muted);
-      font: 400 .72rem "Segoe UI", Arial, sans-serif;
+      font-size: .76rem;
+      line-height: 1.5;
     }
 
-    .countdown-clock {
+    .home-ornaments {
       display: flex;
+      justify-content: flex-end;
       align-items: center;
-      gap: .35rem;
+      gap: .8rem;
     }
 
-    .countdown-unit {
-      min-width: 43px;
-      padding: .4rem .35rem;
+    .home-ornament-button {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: .3rem;
+      min-width: 56px;
+      padding: 0;
+      color: var(--home-muted);
+      background: transparent;
+      border: 0;
+      cursor: pointer;
+      font: inherit;
+    }
+
+    .home-ornament-button .ornament-ball {
+      position: relative;
+      display: grid;
+      width: 43px;
+      height: 43px;
+      place-items: center;
       color: white;
       background: var(--home-pine);
-      border-radius: 3px;
+      border: 2px solid rgba(255,255,255,.85);
+      border-radius: 50%;
+      box-shadow: 0 0 0 1px rgba(23,63,53,.2),
+                  0 5px 9px rgba(23,63,53,.13);
+      font-size: 1.1rem;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    .home-ornament-button:nth-child(2) .ornament-ball {
+      background: var(--home-red);
+    }
+
+    .home-ornament-button:nth-child(3) .ornament-ball {
+      background: var(--home-blue);
+    }
+
+    .home-ornament-button .ornament-ball::before {
+      position: absolute;
+      top: -6px;
+      left: 50%;
+      width: 8px;
+      height: 6px;
+      border: 1px solid var(--home-gold);
+      border-bottom: 0;
+      transform: translateX(-50%);
+      content: "";
+    }
+
+    .home-ornament-button small {
+      font-size: .62rem;
+      font-weight: 700;
+      letter-spacing: .04em;
+    }
+
+    .home-ornament-button:hover .ornament-ball,
+    .home-ornament-button[aria-pressed="true"] .ornament-ball {
+      transform: translateY(-4px) scale(1.08);
+      box-shadow: 0 0 0 3px rgba(229,199,127,.34),
+                  0 7px 13px rgba(23,63,53,.18);
+    }
+
+    .home-ornament-button:focus-visible {
+      outline: 2px solid var(--home-blue);
+      outline-offset: 5px;
+      border-radius: 5px;
+    }
+
+    .home-wish-message {
+      grid-column: 1 / -1;
+      margin: 0;
+      padding-top: .65rem;
+      color: var(--home-blue);
+      border-top: 1px solid rgba(23,63,53,.12);
+      font: italic .9rem/1.5 Georgia, "Times New Roman", serif;
       text-align: center;
     }
 
-    .countdown-unit:nth-child(2) { background: var(--home-blue); }
-    .countdown-unit:nth-child(3) { background: var(--home-red); }
+    /* FOOTER */
 
-    .countdown-unit strong {
-      display: block;
-      font-size: .9rem;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .countdown-unit small {
-      display: block;
-      margin-top: 2px;
-      color: rgba(255,255,255,.8);
-      font-size: .52rem;
-      text-transform: uppercase;
-      letter-spacing: .06em;
-    }
-
-    /* Footer */
     .home-page-body .site-footer {
       position: relative;
       z-index: 3;
@@ -406,22 +477,43 @@
       font-size: .88rem;
     }
 
-    .home-page-body .site-footer p { margin: 0; }
-    .home-page-body .github-link { color: var(--home-gold); }
-    .home-page-body .github-link:hover { color: white; }
+    .home-page-body .site-footer p {
+      margin: 0;
+    }
 
-    /* Responsive */
+    .home-page-body .github-link {
+      color: var(--home-gold);
+    }
+
+    .home-page-body .github-link:hover {
+      color: white;
+    }
+
+    /* RESPONSIVE DESIGN */
+
     @media (max-width: 760px) {
       .home-page-body .home-hero {
-        grid-template-columns: minmax(190px, .75fr) minmax(0, 1.25fr);
+        grid-template-columns: minmax(190px, .85fr) minmax(0, 1.15fr);
         gap: 1.8rem;
-        padding: 2rem;
+        min-height: 420px;
+        padding: 2.25rem;
       }
 
-      .home-photo-frame { width: min(100%, 15.5rem); }
+      .home-photo-frame {
+        width: min(100%, 18rem);
+      }
 
       .home-page-body .hero-copy > p:not(.home-welcome-label) {
         font-size: clamp(1.15rem, 2.8vw, 1.45rem);
+      }
+
+      .home-wish-card {
+        grid-template-columns: 1fr;
+        gap: .85rem;
+      }
+
+      .home-ornaments {
+        justify-content: center;
       }
     }
 
@@ -435,7 +527,9 @@
         padding: .9rem 0;
       }
 
-      .home-page-body .navigation-links { gap: 1rem; }
+      .home-page-body .navigation-links {
+        gap: 1rem;
+      }
 
       .home-page-body .page-content.home-page-content {
         width: min(100% - 2rem, 68rem);
@@ -450,7 +544,9 @@
         text-align: center;
       }
 
-      .home-photo-frame { width: min(58vw, 14rem); }
+      .home-photo-frame {
+        width: min(68vw, 16rem);
+      }
 
       .home-page-body .hero-copy > p:not(.home-welcome-label) {
         margin: 0 auto;
@@ -467,11 +563,14 @@
         margin-top: 1.2rem;
       }
 
-      .home-countdown {
-        flex-direction: column;
-        align-items: center;
-        gap: .7rem;
+      .home-wish-card {
         text-align: center;
+      }
+
+      .home-wish-copy > p:last-child {
+        max-width: 26rem;
+        margin-right: auto;
+        margin-left: auto;
       }
 
       .home-page-body .site-footer {
@@ -485,9 +584,21 @@
     }
 
     @media (max-width: 370px) {
-      .home-page-body .navigation-links { gap: .8rem; }
-      .home-page-body .navigation-links a { font-size: .88rem; }
-      .countdown-unit { min-width: 39px; }
+      .home-page-body .navigation-links {
+        gap: .8rem;
+      }
+
+      .home-page-body .navigation-links a {
+        font-size: .88rem;
+      }
+
+      .home-ornaments {
+        gap: .55rem;
+      }
+
+      .home-ornament-button {
+        min-width: 51px;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -505,8 +616,10 @@
 
 <body class="home-page-body">
 
+  <!-- SNOWFALL -->
   <div class="home-snowfall" id="homeSnowfall" aria-hidden="true"></div>
 
+  <!-- NAVIGATION -->
   <header class="site-header">
     <nav class="navigation" aria-label="Main navigation">
       <a class="brand" href="index.html">Fatima Humbatova</a>
@@ -519,14 +632,16 @@
     </nav>
   </header>
 
+  <!-- CHRISTMAS GARLAND -->
   <div class="home-garland" aria-hidden="true">
-    <span></span><span></span><span></span><span></span><span></span>
-    <span></span><span></span><span></span><span></span><span></span>
-    <span></span><span></span>
+    <span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span>
   </div>
 
   <main class="page-content home-page-content">
 
+    <!-- INTRODUCTION -->
     <section class="home-hero" aria-label="Introduction">
 
       <div class="home-photo-frame">
@@ -537,7 +652,9 @@
 
         <p class="home-welcome-label">✦ A little winter magic ✦</p>
 
-        <p>Hi, I'm Fatima. I'm a first-year student and this is my personal website.</p>
+        <p>
+          Hi, I'm Fatima. I'm a first-year student and this is my personal website.
+        </p>
 
         <div class="home-actions-rule" aria-hidden="true"></div>
 
@@ -549,40 +666,42 @@
       </div>
     </section>
 
-    <section class="home-countdown" aria-label="New Year countdown">
+    <!-- INTERACTIVE NEW YEAR WISHES -->
+    <section class="home-wish-card" aria-labelledby="home-wish-title">
 
-      <div class="home-countdown-copy">
-        New Year countdown
-        <span id="countdown-message">A new chapter is on its way.</span>
+      <div class="home-wish-copy">
+        <p class="home-wish-kicker">A tiny New Year ritual</p>
+        <h2 id="home-wish-title">Choose an ornament. Unwrap a wish.</h2>
+        <p>Three little decorations, three lovely thoughts for the year ahead.</p>
       </div>
 
-      <div class="countdown-clock" aria-live="off">
+      <div class="home-ornaments" role="group" aria-label="Choose a New Year wish">
 
-        <div class="countdown-unit">
-          <strong id="countdown-days">00</strong>
-          <small>Days</small>
-        </div>
+        <button class="home-ornament-button" type="button" data-wish="explore" aria-pressed="true">
+          <span class="ornament-ball" aria-hidden="true">✈</span>
+          <small>Explore</small>
+        </button>
 
-        <div class="countdown-unit">
-          <strong id="countdown-hours">00</strong>
-          <small>Hours</small>
-        </div>
+        <button class="home-ornament-button" type="button" data-wish="create" aria-pressed="false">
+          <span class="ornament-ball" aria-hidden="true">✦</span>
+          <small>Create</small>
+        </button>
 
-        <div class="countdown-unit">
-          <strong id="countdown-minutes">00</strong>
-          <small>Min</small>
-        </div>
-
-        <div class="countdown-unit">
-          <strong id="countdown-seconds">00</strong>
-          <small>Sec</small>
-        </div>
+        <button class="home-ornament-button" type="button" data-wish="enjoy" aria-pressed="false">
+          <span class="ornament-ball" aria-hidden="true">♡</span>
+          <small>Enjoy</small>
+        </button>
 
       </div>
+
+      <p class="home-wish-message" id="homeWishMessage" aria-live="polite">
+        May the year ahead bring new places, unexpected discoveries and stories worth keeping.
+      </p>
+
     </section>
-
   </main>
 
+  <!-- FOOTER -->
   <footer class="site-footer">
 
     <p>&copy; <span data-current-year></span> Fatima Humbatova</p>
@@ -603,13 +722,14 @@
   <script src="js/main.js"></script>
 
   <script>
-    // Keep the copyright year current.
+    // Update the copyright year automatically.
     document.querySelectorAll("[data-current-year]").forEach((element) => {
       element.textContent = new Date().getFullYear();
     });
 
     // Generate a subtle snowfall effect.
     const snowContainer = document.getElementById("homeSnowfall");
+
     const reduceMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
@@ -629,41 +749,26 @@
       }
     }
 
-    // Count down to the next New Year.
-    const countdownDays = document.getElementById("countdown-days");
-    const countdownHours = document.getElementById("countdown-hours");
-    const countdownMinutes = document.getElementById("countdown-minutes");
-    const countdownSeconds = document.getElementById("countdown-seconds");
-    const countdownMessage = document.getElementById("countdown-message");
+    // Each ornament reveals a different wish for the year ahead.
+    const wishButtons = document.querySelectorAll(".home-ornament-button");
+    const wishMessage = document.getElementById("homeWishMessage");
 
-    function updateCountdown() {
-      const now = new Date();
-      const nextNewYear = new Date(
-        now.getFullYear() + 1, 0, 1, 0, 0, 0
-      );
+    const newYearWishes = {
+      explore: "May the year ahead bring new places, unexpected discoveries and stories worth keeping.",
+      create: "May curiosity turn into brave ideas, little experiments and projects you are proud to call your own.",
+      enjoy: "May there be good company, unforgettable matches, delicious food and plenty of reasons to celebrate."
+    };
 
-      const remainingSeconds = Math.max(
-        0,
-        Math.floor((nextNewYear - now) / 1000)
-      );
+    wishButtons.forEach((button) => {
+      button.addEventListener("click", () => {
 
-      const days = Math.floor(remainingSeconds / 86400);
-      const hours = Math.floor((remainingSeconds % 86400) / 3600);
-      const minutes = Math.floor((remainingSeconds % 3600) / 60);
-      const seconds = remainingSeconds % 60;
+        wishButtons.forEach((item) => {
+          item.setAttribute("aria-pressed", String(item === button));
+        });
 
-      countdownDays.textContent = String(days).padStart(2, "0");
-      countdownHours.textContent = String(hours).padStart(2, "0");
-      countdownMinutes.textContent = String(minutes).padStart(2, "0");
-      countdownSeconds.textContent = String(seconds).padStart(2, "0");
-
-      countdownMessage.textContent = remainingSeconds === 0
-        ? "Happy New Year!"
-        : "A new chapter is on its way.";
-    }
-
-    updateCountdown();
-    window.setInterval(updateCountdown, 1000);
+        wishMessage.textContent = newYearWishes[button.dataset.wish];
+      });
+    });
   </script>
 
 </body>
