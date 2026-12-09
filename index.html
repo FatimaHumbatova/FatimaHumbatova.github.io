@@ -8,195 +8,172 @@
   <link rel="stylesheet" href="css/style.css">
 
   <style>
-    /* HOME PAGE — WINTER / NEW YEAR EDITION
-       All styles below are scoped to this page so About and Projects stay unchanged. */
-
+    /* Home page holiday styling. Other pages keep their existing styles. */
     :root {
-      --home-pine: #153d32;
-      --home-pine-deep: #0c2a24;
-      --home-berry: #b83b46;
-      --home-berry-deep: #8f2936;
+      --home-pine: #173f35;
+      --home-pine-dark: #102f29;
+      --home-red: #b7353d;
       --home-blue: #315d78;
-      --home-ice: #e4eff1;
       --home-cream: #f7f3e9;
       --home-paper: #fffdf7;
       --home-gold: #e5c77f;
-      --home-muted: #66786f;
+      --home-muted: #687a72;
     }
-
-    html { scroll-behavior: smooth; }
 
     body.home-page-body {
       min-height: 100vh;
-      color: var(--home-pine-deep);
+      color: var(--home-pine-dark);
       background:
-        radial-gradient(ellipse at 8% 18%, rgba(210, 230, 235, .75), transparent 30%),
-        radial-gradient(ellipse at 92% 72%, rgba(224, 235, 220, .85), transparent 32%),
-        linear-gradient(145deg, #f8f6ef 0%, var(--home-cream) 52%, #edf3ed 100%);
+        radial-gradient(circle at 9% 15%, rgba(220, 235, 240, .8), transparent 28%),
+        radial-gradient(circle at 92% 82%, rgba(224, 235, 220, .75), transparent 30%),
+        var(--home-cream);
       overflow-x: hidden;
-      isolation: isolate;
     }
 
-    /* A light snowfall layer sits behind the navigation and content. */
+    /* Snowfall */
     .home-snowfall {
       position: fixed;
       inset: 0;
-      z-index: 15;
+      z-index: 1;
       overflow: hidden;
       pointer-events: none;
     }
 
     .home-snowflake {
       position: absolute;
-      top: -35px;
-      color: rgba(255, 255, 255, .94);
-      text-shadow: 0 0 9px rgba(89, 133, 151, .4);
-      animation: home-snow-drift linear infinite;
-      will-change: transform;
+      top: -25px;
+      color: rgba(255, 255, 255, .9);
+      text-shadow: 0 0 8px rgba(80, 125, 145, .3);
+      animation: home-snow-fall linear infinite;
     }
 
-    @keyframes home-snow-drift {
-      0% { transform: translate3d(0, -5vh, 0) rotate(0deg); }
-      50% { transform: translate3d(28px, 48vh, 0) rotate(180deg); }
-      100% { transform: translate3d(-14px, 108vh, 0) rotate(360deg); }
+    @keyframes home-snow-fall {
+      from { transform: translate3d(0, -4vh, 0) rotate(0deg); }
+      to { transform: translate3d(24px, 105vh, 0) rotate(300deg); }
     }
 
-    /* HEADER */
+    /* Navigation */
     .home-page-body .site-header {
       position: relative;
-      z-index: 20;
-      color: var(--home-paper);
-      background: rgba(12, 42, 36, .97);
+      z-index: 3;
+      background: var(--home-pine-dark);
       border: 0;
-      border-bottom: 4px solid var(--home-berry);
-      box-shadow: 0 9px 28px rgba(12, 42, 36, .14);
+      border-bottom: 3px solid var(--home-red);
+      box-shadow: 0 5px 18px rgba(16, 47, 41, .12);
     }
 
     .home-page-body .navigation {
-      width: min(100% - 3rem, 72rem);
-      min-height: 5rem;
-      gap: 2rem;
+      width: min(100% - 3rem, 68rem);
+      min-height: 4.5rem;
     }
 
     .home-page-body .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: .65rem;
-      color: #f2dda7;
+      color: var(--home-gold);
       font-family: Georgia, "Times New Roman", serif;
-      font-size: 1.18rem;
-      letter-spacing: .01em;
+      font-size: 1.05rem;
     }
 
     .home-page-body .brand::before {
-      content: "✳";
-      color: var(--home-gold);
-      font-size: 1.35rem;
+      content: "✦";
+      margin-right: .45rem;
+      color: var(--home-red);
     }
 
-    .home-page-body .navigation-links { gap: 1.65rem; }
-
     .home-page-body .navigation-links a {
-      position: relative;
-      padding: .55rem 0;
       color: rgba(255, 253, 247, .82);
       transition: color .2s ease;
     }
 
     .home-page-body .navigation-links a:hover,
     .home-page-body .navigation-links a[aria-current="page"] {
-      color: #f2c9b8;
+      color: var(--home-gold);
     }
 
-    .home-page-body .navigation-links a[aria-current="page"]::after {
-      position: absolute;
-      right: 0;
-      bottom: .1rem;
-      left: 0;
-      height: 2px;
-      background: var(--home-gold);
-      content: "";
-    }
-
-    /* MINI FESTIVE LIGHTS */
+    /* Christmas lights */
     .home-garland {
       position: relative;
+      z-index: 2;
       display: flex;
       justify-content: space-around;
-      width: min(1080px, 88%);
-      height: 34px;
+      width: min(850px, 84%);
+      height: 25px;
       margin: 0 auto;
-      border-top: 2px dashed rgba(21, 61, 50, .42);
+      border-top: 2px dashed rgba(23, 63, 53, .32);
       border-radius: 50%;
     }
 
     .home-garland span {
-      width: 10px;
-      height: 14px;
+      width: 9px;
+      height: 12px;
       margin-top: -2px;
       border-radius: 45% 45% 55% 55%;
-      background: var(--home-berry);
-      box-shadow: 0 0 12px rgba(184, 59, 70, .38);
-      animation: home-light-glow 2.4s ease-in-out infinite alternate;
+      background: var(--home-red);
+      box-shadow: 0 0 9px rgba(183, 53, 61, .35);
+      animation: home-twinkle 2.5s ease-in-out infinite alternate;
     }
 
     .home-garland span:nth-child(3n) {
       background: var(--home-gold);
-      box-shadow: 0 0 13px rgba(229, 199, 127, .5);
+      box-shadow: 0 0 9px rgba(229, 199, 127, .5);
       animation-delay: .7s;
     }
 
     .home-garland span:nth-child(3n + 2) {
-      background: #80a9bc;
-      box-shadow: 0 0 12px rgba(128, 169, 188, .45);
+      background: #7fa9bd;
+      box-shadow: 0 0 9px rgba(127, 169, 189, .45);
       animation-delay: 1.2s;
     }
 
-    @keyframes home-light-glow {
-      from { opacity: .58; filter: brightness(.9); }
-      to { opacity: 1; filter: brightness(1.2); }
+    @keyframes home-twinkle {
+      from { opacity: .58; }
+      to { opacity: 1; }
     }
 
-    /* MAIN LAYOUT */
+    /* Main content */
     .home-page-body .page-content.home-page-content {
+      position: relative;
+      z-index: 2;
       display: flex;
       flex: 1;
       align-items: center;
-      width: min(100% - 3rem, 72rem);
-      padding: clamp(2rem, 5vw, 3.8rem) 0 clamp(3rem, 6vw, 4.5rem);
+      width: min(100% - 3rem, 68rem);
+      padding: clamp(2.5rem, 5vw, 4rem) 0;
     }
 
+    /* Compact hero */
     .home-page-body .home-hero {
       position: relative;
       isolation: isolate;
       display: grid;
-      grid-template-columns: minmax(230px, .82fr) minmax(0, 1.18fr);
+      grid-template-columns: minmax(12rem, .8fr) minmax(0, 1.2fr);
       align-items: center;
-      gap: clamp(2rem, 6vw, 5rem);
+      gap: clamp(2rem, 5vw, 4rem);
       width: 100%;
       max-width: none;
-      padding: clamp(2rem, 5.5vw, 4.5rem);
+      padding: clamp(2rem, 4vw, 3rem);
       overflow: hidden;
       color: var(--home-paper);
       background:
-        radial-gradient(ellipse at 5% 5%, rgba(128, 169, 188, .18), transparent 36%),
-        radial-gradient(ellipse at 100% 100%, rgba(184, 59, 70, .18), transparent 35%),
-        linear-gradient(128deg, #153d32 0%, #19483b 58%, #234c51 100%);
-      border: 1px solid rgba(255, 255, 255, .64);
-      border-radius: 8px 42px 8px 42px;
-      box-shadow: 13px 13px 0 rgba(184, 59, 70, .13), 0 25px 65px rgba(21, 61, 50, .16);
+        radial-gradient(ellipse at 5% 5%, rgba(127, 169, 189, .16), transparent 35%),
+        linear-gradient(125deg, #173f35 0%, #1b493d 62%, #285464 100%);
+      border: 1px solid rgba(255, 255, 255, .65);
+      border-radius: 10px 30px 10px 30px;
+      box-shadow: 8px 9px 0 rgba(183, 53, 61, .12),
+                  0 16px 38px rgba(23, 63, 53, .13);
     }
 
     .home-page-body .home-hero::before {
       position: absolute;
       z-index: -1;
-      top: -170px;
-      right: -115px;
-      width: 390px;
+      top: -130px;
+      right: -105px;
+      width: 300px;
       aspect-ratio: 1;
-      border: 1px solid rgba(255, 255, 255, .16);
+      border: 1px solid rgba(255, 255, 255, .14);
       border-radius: 50%;
-      box-shadow: 0 0 0 28px rgba(255, 255, 255, .035), 0 0 0 58px rgba(255, 255, 255, .025), 0 0 0 90px rgba(255, 255, 255, .018);
+      box-shadow:
+        0 0 0 24px rgba(255, 255, 255, .025),
+        0 0 0 50px rgba(255, 255, 255, .02);
       content: "";
       pointer-events: none;
     }
@@ -204,378 +181,313 @@
     .home-page-body .home-hero::after {
       position: absolute;
       z-index: -1;
-      right: 3.5%;
-      bottom: 5%;
-      color: rgba(245, 235, 208, .13);
+      right: 4%;
+      bottom: 2%;
+      color: rgba(245, 235, 208, .11);
       content: "✳";
-      font-size: clamp(7rem, 17vw, 13rem);
+      font-size: 8rem;
       line-height: 1;
-      transform: rotate(-14deg);
       pointer-events: none;
     }
 
-    /* PHOTO — original image and alt text are preserved. */
-    .home-photo-column {
-      position: relative;
-      width: 100%;
-      max-width: 340px;
-      justify-self: center;
-    }
-
-    .home-photo-label {
-      position: absolute;
-      z-index: 2;
-      top: -15px;
-      left: 13%;
-      padding: .55rem .85rem;
-      color: var(--home-pine-deep);
-      background: #ecd28c;
-      box-shadow: 3px 4px 0 rgba(12, 42, 36, .18);
-      font-size: .65rem;
-      font-weight: 800;
-      letter-spacing: .13em;
-      transform: rotate(-4deg);
-    }
-
+    /* Original circular photo format */
     .home-photo-frame {
       position: relative;
-      padding: 13px;
-      background: var(--home-paper);
-      border: 1px solid rgba(255, 255, 255, .8);
-      box-shadow: 13px 13px 0 var(--home-berry);
-      transform: rotate(-2deg);
-    }
-
-    .home-photo-frame::before,
-    .home-photo-frame::after {
-      position: absolute;
-      z-index: 2;
-      color: var(--home-gold);
-      content: "✦";
-      text-shadow: 0 0 12px rgba(229, 199, 127, .5);
-      pointer-events: none;
+      width: min(100%, 18rem);
+      aspect-ratio: 1;
+      justify-self: center;
+      padding: 8px;
+      border: 1px solid rgba(229, 199, 127, .85);
+      border-radius: 50%;
+      background: rgba(255, 253, 247, .12);
+      box-shadow:
+        0 0 0 7px rgba(255, 255, 255, .045),
+        0 10px 28px rgba(0, 0, 0, .16);
     }
 
     .home-photo-frame::before {
-      top: -28px;
-      right: -18px;
-      font-size: 2.4rem;
+      position: absolute;
+      top: 5%;
+      right: -3%;
+      z-index: 2;
+      color: var(--home-gold);
+      content: "✦";
+      font-size: 2rem;
+      text-shadow: 0 0 12px rgba(229, 199, 127, .65);
     }
 
     .home-photo-frame::after {
-      bottom: -25px;
-      left: -22px;
-      color: #d7e7ed;
-      font-size: 2rem;
+      position: absolute;
+      bottom: 6%;
+      left: -4%;
+      z-index: 2;
+      color: #dcebf0;
+      content: "❄";
+      font-size: 1.6rem;
+      text-shadow: 0 0 10px rgba(220, 235, 240, .6);
     }
 
     .home-page-body .profile-photo {
       display: block;
       width: 100%;
       max-width: none;
-      aspect-ratio: 4 / 5;
-      border: 0;
-      border-radius: 0;
+      height: 100%;
+      aspect-ratio: 1;
+      border: 4px solid var(--home-paper);
+      border-radius: 50%;
       object-fit: cover;
       object-position: center;
       box-shadow: none;
     }
 
-    .home-photo-caption {
-      margin: 23px 0 0;
-      color: rgba(255, 253, 247, .7);
-      font-size: .68rem;
-      font-weight: 700;
-      letter-spacing: .19em;
-      text-align: center;
-    }
-
-    /* INTRO COPY */
+    /* Introduction */
     .home-page-body .hero-copy {
       position: relative;
       z-index: 2;
       min-width: 0;
     }
 
-    .home-eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: .55rem;
-      margin: 0 0 1.15rem;
-      padding: .58rem .85rem;
-      color: #f0d89f;
-      background: rgba(255, 255, 255, .08);
-      border: 1px solid rgba(240, 216, 159, .42);
+    .home-welcome-label {
+      display: inline-block;
+      margin: 0 0 1rem;
+      padding: .45rem .75rem;
+      color: #f2dba3;
+      background: rgba(255, 255, 255, .075);
+      border: 1px solid rgba(229, 199, 127, .42);
       border-radius: 999px;
       font-size: .68rem;
-      font-weight: 800;
-      letter-spacing: .15em;
+      font-weight: 700;
+      letter-spacing: .12em;
       text-transform: uppercase;
     }
 
-    .home-eyebrow span { color: #f2b6a8; }
-
-    .home-page-body .hero-copy > p:not(.home-eyebrow) {
-      max-width: 13ch;
+    /* Original text size restored */
+    .home-page-body .hero-copy > p:not(.home-welcome-label) {
+      max-width: 38rem;
       margin: 0;
-      color: var(--home-paper);
-      font: 500 clamp(2.6rem, 6.3vw, 5.1rem)/1.06 Georgia, "Times New Roman", serif;
-      letter-spacing: -.045em;
-      text-wrap: balance;
+      color: rgba(255, 253, 247, .92);
+      font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+      line-height: 1.6;
     }
 
-    .home-title-accent {
-      display: block;
-      color: #f0c4b3;
-      font-style: italic;
-    }
-
-    .home-copy-rule {
-      display: flex;
-      align-items: center;
-      gap: .65rem;
-      width: min(100%, 310px);
-      margin: 1.35rem 0 1.4rem;
-      color: var(--home-gold);
-      font-size: .75rem;
-    }
-
-    .home-copy-rule::before,
-    .home-copy-rule::after {
-      height: 1px;
-      flex: 1;
-      background: rgba(229, 199, 127, .5);
-      content: "";
-    }
-
-    .home-hero-description {
-      max-width: 34rem;
-      margin: 0;
-      color: rgba(255, 253, 247, .84);
-      font-size: clamp(1.05rem, 2vw, 1.22rem);
-      line-height: 1.8;
+    .home-actions-rule {
+      width: 90px;
+      height: 2px;
+      margin: 1.15rem 0 0;
+      background: linear-gradient(90deg, var(--home-red), var(--home-gold), transparent);
     }
 
     .home-page-body .hero-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: .85rem;
-      margin-top: 2rem;
+      gap: .8rem;
+      margin-top: 1.45rem;
     }
 
     .home-page-body .home-hero .button {
       display: inline-flex;
-      min-height: 3.1rem;
+      min-height: 2.8rem;
       align-items: center;
       justify-content: center;
-      gap: .5rem;
-      padding: .8rem 1.25rem;
+      padding: .7rem 1.1rem;
       border: 1px solid transparent;
-      border-radius: 3px 15px 3px 15px;
-      font-size: .92rem;
-      font-weight: 700;
+      border-radius: 5px 14px 5px 14px;
+      font-size: .9rem;
+      font-weight: 650;
       text-decoration: none;
-      transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+      transition: transform .2s ease, background-color .2s ease,
+                  box-shadow .2s ease;
     }
 
     .home-page-body .home-hero .button-primary {
-      color: var(--home-pine-deep);
-      background: #ecd28c;
-      border-color: #ecd28c;
-      box-shadow: 4px 4px 0 rgba(12, 42, 36, .2);
+      color: var(--home-pine-dark);
+      background: var(--home-gold);
+      border-color: var(--home-gold);
     }
 
     .home-page-body .home-hero .button-primary:hover {
       color: white;
-      background: var(--home-berry);
-      border-color: var(--home-berry);
-      transform: translateY(-3px);
-      box-shadow: 5px 7px 0 rgba(12, 42, 36, .18);
+      background: var(--home-red);
+      border-color: var(--home-red);
+      transform: translateY(-2px);
+      box-shadow: 0 5px 13px rgba(0, 0, 0, .14);
     }
 
     .home-page-body .home-hero .button-secondary {
       color: var(--home-paper);
-      background: rgba(255, 255, 255, .045);
-      border-color: rgba(255, 255, 255, .48);
+      background: rgba(255, 255, 255, .04);
+      border-color: rgba(255, 255, 255, .45);
     }
 
     .home-page-body .home-hero .button-secondary:hover {
-      color: var(--home-pine-deep);
+      color: var(--home-pine-dark);
       background: var(--home-paper);
-      transform: translateY(-3px);
-      box-shadow: 4px 5px 0 rgba(12, 42, 36, .16);
+      transform: translateY(-2px);
     }
 
     .home-page-body .home-hero .button:focus-visible,
     .home-page-body .navigation a:focus-visible,
     .home-page-body .github-link:focus-visible {
       outline: 3px solid var(--home-gold);
-      outline-offset: 4px;
+      outline-offset: 3px;
     }
 
-    .home-small-signoff {
-      margin: 1.4rem 0 0;
-      color: rgba(255, 253, 247, .64);
-      font: italic .94rem Georgia, "Times New Roman", serif;
-    }
-
-    /* NEW YEAR COUNTDOWN — a small interactive detail beneath the hero. */
+    /* Small countdown strip */
     .home-countdown {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
+      display: flex;
       align-items: center;
-      gap: 1.5rem;
-      margin-top: clamp(1.5rem, 3vw, 2rem);
-      padding: 1.25rem clamp(1.2rem, 3vw, 2rem);
-      background: rgba(255, 253, 247, .86);
-      border: 1px solid rgba(21, 61, 50, .14);
-      border-left: 5px solid var(--home-berry);
-      box-shadow: 0 9px 25px rgba(21, 61, 50, .06);
+      justify-content: space-between;
+      gap: 1rem;
+      width: 100%;
+      margin-top: 1.15rem;
+      padding: .85rem 1.1rem;
+      background: rgba(255, 253, 247, .88);
+      border: 1px solid rgba(23, 63, 53, .13);
+      border-left: 4px solid var(--home-red);
+      box-shadow: 0 5px 16px rgba(23, 63, 53, .045);
     }
 
-    .home-countdown-copy .countdown-kicker {
-      margin: 0 0 .35rem;
-      color: var(--home-berry-deep);
-      font-size: .65rem;
-      font-weight: 800;
-      letter-spacing: .16em;
-      text-transform: uppercase;
-    }
-
-    .home-countdown-copy h2 {
-      margin: 0;
+    .home-countdown-copy {
       color: var(--home-pine);
-      font: 500 clamp(1.15rem, 2.5vw, 1.55rem) Georgia, "Times New Roman", serif;
+      font: 600 .95rem Georgia, "Times New Roman", serif;
     }
 
-    .home-countdown-copy > p:last-child {
-      margin: .35rem 0 0;
+    .home-countdown-copy span {
+      display: block;
+      margin-top: .2rem;
       color: var(--home-muted);
-      font-size: .82rem;
-      line-height: 1.5;
+      font: 400 .72rem "Segoe UI", Arial, sans-serif;
     }
 
     .countdown-clock {
       display: flex;
-      flex-wrap: wrap;
-      justify-content: flex-end;
-      gap: .45rem;
+      align-items: center;
+      gap: .35rem;
     }
 
     .countdown-unit {
-      min-width: 57px;
-      padding: .65rem .45rem .55rem;
-      color: var(--home-paper);
+      min-width: 43px;
+      padding: .4rem .35rem;
+      color: white;
       background: var(--home-pine);
-      text-align: center;
       border-radius: 3px;
+      text-align: center;
     }
 
-    .countdown-unit:nth-child(2n) { background: var(--home-blue); }
-    .countdown-unit:nth-child(3n) { background: var(--home-berry); }
+    .countdown-unit:nth-child(2) { background: var(--home-blue); }
+    .countdown-unit:nth-child(3) { background: var(--home-red); }
 
     .countdown-unit strong {
       display: block;
-      font-size: 1.15rem;
+      font-size: .9rem;
       font-variant-numeric: tabular-nums;
-      line-height: 1.15;
     }
 
-    .countdown-unit span {
+    .countdown-unit small {
       display: block;
-      margin-top: .25rem;
-      color: rgba(255, 253, 247, .8);
-      font-size: .56rem;
-      font-weight: 700;
-      letter-spacing: .1em;
+      margin-top: 2px;
+      color: rgba(255,255,255,.8);
+      font-size: .52rem;
       text-transform: uppercase;
+      letter-spacing: .06em;
     }
 
-    /* FOOTER */
+    /* Footer */
     .home-page-body .site-footer {
       position: relative;
-      z-index: 20;
+      z-index: 3;
       width: 100%;
-      min-height: 5rem;
-      padding: 1rem max(1.5rem, calc((100% - 72rem) / 2));
-      color: rgba(255, 253, 247, .78);
-      background: var(--home-pine-deep);
+      min-height: 4.5rem;
+      padding: .9rem max(1.5rem, calc((100% - 68rem) / 2));
+      color: rgba(255, 253, 247, .8);
+      background: var(--home-pine-dark);
       border: 0;
-      border-top: 4px solid var(--home-berry);
+      border-top: 3px solid var(--home-red);
       font-size: .88rem;
     }
 
     .home-page-body .site-footer p { margin: 0; }
-
-    .home-page-body .github-link {
-      color: #f0d79f;
-      transition: color .2s ease;
-    }
-
+    .home-page-body .github-link { color: var(--home-gold); }
     .home-page-body .github-link:hover { color: white; }
 
-    /* RESPONSIVE */
-    @media (max-width: 850px) {
+    /* Responsive */
+    @media (max-width: 760px) {
       .home-page-body .home-hero {
         grid-template-columns: minmax(190px, .75fr) minmax(0, 1.25fr);
-        gap: 2rem;
+        gap: 1.8rem;
+        padding: 2rem;
       }
 
-      .home-page-body .hero-copy > p:not(.home-eyebrow) {
-        font-size: clamp(2.3rem, 5.5vw, 3.8rem);
-      }
+      .home-photo-frame { width: min(100%, 15.5rem); }
 
-      .home-countdown { grid-template-columns: 1fr; }
-      .countdown-clock { justify-content: flex-start; }
+      .home-page-body .hero-copy > p:not(.home-welcome-label) {
+        font-size: clamp(1.15rem, 2.8vw, 1.45rem);
+      }
     }
 
-    @media (max-width: 620px) {
+    @media (max-width: 600px) {
       .home-page-body .navigation {
-        width: min(100% - 2rem, 72rem);
+        width: min(100% - 2rem, 68rem);
         align-items: flex-start;
         flex-direction: column;
         justify-content: center;
         gap: .65rem;
-        padding: 1rem 0;
+        padding: .9rem 0;
       }
 
-      .home-page-body .navigation-links { gap: 1.15rem; }
+      .home-page-body .navigation-links { gap: 1rem; }
 
       .home-page-body .page-content.home-page-content {
-        width: min(100% - 2rem, 72rem);
-        padding: 2rem 0 2.7rem;
+        width: min(100% - 2rem, 68rem);
+        padding: 1.8rem 0 2.5rem;
       }
 
       .home-page-body .home-hero {
         grid-template-columns: 1fr;
-        gap: 2.5rem;
-        padding: 2.5rem 1.5rem 2rem;
+        justify-items: center;
+        gap: 1.8rem;
+        padding: 2rem 1.35rem;
         text-align: center;
-        border-radius: 7px 30px 7px 30px;
       }
 
-      .home-photo-column { width: min(70%, 270px); }
-      .home-page-body .hero-copy > p:not(.home-eyebrow) { max-width: 15ch; margin: 0 auto; }
-      .home-copy-rule { margin-right: auto; margin-left: auto; }
-      .home-hero-description { margin-right: auto; margin-left: auto; }
-      .home-page-body .hero-actions { justify-content: center; }
-      .home-small-signoff { text-align: center; }
-      .home-countdown { padding: 1.2rem; }
-      .countdown-clock { justify-content: center; }
+      .home-photo-frame { width: min(58vw, 14rem); }
+
+      .home-page-body .hero-copy > p:not(.home-welcome-label) {
+        margin: 0 auto;
+        font-size: 1.2rem;
+      }
+
+      .home-actions-rule {
+        margin-right: auto;
+        margin-left: auto;
+      }
+
+      .home-page-body .hero-actions {
+        justify-content: center;
+        margin-top: 1.2rem;
+      }
+
+      .home-countdown {
+        flex-direction: column;
+        align-items: center;
+        gap: .7rem;
+        text-align: center;
+      }
+
       .home-page-body .site-footer {
         width: 100%;
         flex-direction: column;
         justify-content: center;
-        gap: .8rem;
-        padding: 1.3rem 1rem;
+        gap: .65rem;
+        padding: 1.1rem 1rem;
         text-align: center;
       }
     }
 
     @media (max-width: 370px) {
-      .home-page-body .navigation-links { gap: .85rem; }
+      .home-page-body .navigation-links { gap: .8rem; }
       .home-page-body .navigation-links a { font-size: .88rem; }
-      .countdown-unit { min-width: 49px; }
+      .countdown-unit { min-width: 39px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -593,7 +505,6 @@
 
 <body class="home-page-body">
 
-  <!-- Gentle snowfall decoration -->
   <div class="home-snowfall" id="homeSnowfall" aria-hidden="true"></div>
 
   <header class="site-header">
@@ -608,89 +519,68 @@
     </nav>
   </header>
 
-  <!-- Small festive lights below the navigation -->
   <div class="home-garland" aria-hidden="true">
     <span></span><span></span><span></span><span></span><span></span>
     <span></span><span></span><span></span><span></span><span></span>
-    <span></span><span></span><span></span>
+    <span></span><span></span>
   </div>
 
   <main class="page-content home-page-content">
+
     <section class="home-hero" aria-label="Introduction">
 
-      <div class="home-photo-column">
-        <span class="home-photo-label">A WINTER EDITION ✦</span>
-
-        <div class="home-photo-frame">
-          <img class="profile-photo" src="images/Fatima.jpeg" alt="Fatima">
-        </div>
-
-        <p class="home-photo-caption">BAKU · AZERBAIJAN · 2026</p>
+      <div class="home-photo-frame">
+        <img class="profile-photo" src="images/Fatima.jpeg" alt="Fatima">
       </div>
 
       <div class="hero-copy">
-        <p class="home-eyebrow">
-          <span>✦</span> Welcome to my little corner <span>✦</span>
-        </p>
 
-        <p class="home-hero-description">
-          Hi, I'm Fatima. I'm a first-year student and this is my personal website.
-        </p>
+        <p class="home-welcome-label">✦ A little winter magic ✦</p>
 
-        <div class="home-copy-rule" aria-hidden="true">❄</div>
+        <p>Hi, I'm Fatima. I'm a first-year student and this is my personal website.</p>
+
+        <div class="home-actions-rule" aria-hidden="true"></div>
 
         <div class="hero-actions">
-          <a class="button button-primary" href="about.html">
-            About me <span aria-hidden="true">→</span>
-          </a>
-
-          <a class="button button-secondary" href="projects.html">
-            My projects <span aria-hidden="true">↗</span>
-          </a>
+          <a class="button button-primary" href="about.html">About me</a>
+          <a class="button button-secondary" href="projects.html">My projects</a>
         </div>
 
-        <p class="home-small-signoff">
-          A little curiosity, a little creativity, and a little winter magic.
-        </p>
       </div>
-
     </section>
 
-    <!-- Live countdown to the next New Year -->
     <section class="home-countdown" aria-label="New Year countdown">
 
       <div class="home-countdown-copy">
-        <p class="countdown-kicker">A fresh chapter is almost here</p>
-        <h2 id="countdown-title">Counting down to 2027</h2>
-        <p id="countdown-message">
-          A little more time until a brand-new year begins.
-        </p>
+        New Year countdown
+        <span id="countdown-message">A new chapter is on its way.</span>
       </div>
 
-      <div class="countdown-clock" aria-label="Time remaining">
+      <div class="countdown-clock" aria-live="off">
 
         <div class="countdown-unit">
           <strong id="countdown-days">00</strong>
-          <span>Days</span>
+          <small>Days</small>
         </div>
 
         <div class="countdown-unit">
           <strong id="countdown-hours">00</strong>
-          <span>Hours</span>
+          <small>Hours</small>
         </div>
 
         <div class="countdown-unit">
           <strong id="countdown-minutes">00</strong>
-          <span>Minutes</span>
+          <small>Min</small>
         </div>
 
         <div class="countdown-unit">
           <strong id="countdown-seconds">00</strong>
-          <span>Seconds</span>
+          <small>Sec</small>
         </div>
 
       </div>
     </section>
+
   </main>
 
   <footer class="site-footer">
@@ -718,20 +608,20 @@
       element.textContent = new Date().getFullYear();
     });
 
-    // Create a light snowfall effect, unless the visitor prefers reduced motion.
+    // Generate a subtle snowfall effect.
     const snowContainer = document.getElementById("homeSnowfall");
     const reduceMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
 
     if (!reduceMotion && snowContainer) {
-      for (let i = 0; i < 24; i += 1) {
+      for (let i = 0; i < 18; i += 1) {
         const snowflake = document.createElement("span");
 
         snowflake.className = "home-snowflake";
         snowflake.textContent = i % 3 === 0 ? "✦" : "❄";
         snowflake.style.left = `${Math.random() * 100}%`;
-        snowflake.style.fontSize = `${Math.random() * 10 + 8}px`;
+        snowflake.style.fontSize = `${Math.random() * 8 + 8}px`;
         snowflake.style.animationDuration = `${Math.random() * 12 + 10}s`;
         snowflake.style.animationDelay = `${Math.random() * -18}s`;
 
@@ -739,51 +629,41 @@
       }
     }
 
-    // Count down to midnight on the next January 1 in the visitor's local time.
-    const countdownTitle = document.getElementById("countdown-title");
+    // Count down to the next New Year.
+    const countdownDays = document.getElementById("countdown-days");
+    const countdownHours = document.getElementById("countdown-hours");
+    const countdownMinutes = document.getElementById("countdown-minutes");
+    const countdownSeconds = document.getElementById("countdown-seconds");
     const countdownMessage = document.getElementById("countdown-message");
-    const dayElement = document.getElementById("countdown-days");
-    const hourElement = document.getElementById("countdown-hours");
-    const minuteElement = document.getElementById("countdown-minutes");
-    const secondElement = document.getElementById("countdown-seconds");
 
-    function updateNewYearCountdown() {
+    function updateCountdown() {
       const now = new Date();
       const nextNewYear = new Date(
         now.getFullYear() + 1, 0, 1, 0, 0, 0
       );
 
-      const remaining = Math.max(
+      const remainingSeconds = Math.max(
         0,
-        nextNewYear.getTime() - now.getTime()
+        Math.floor((nextNewYear - now) / 1000)
       );
 
-      const totalSeconds = Math.floor(remaining / 1000);
+      const days = Math.floor(remainingSeconds / 86400);
+      const hours = Math.floor((remainingSeconds % 86400) / 3600);
+      const minutes = Math.floor((remainingSeconds % 3600) / 60);
+      const seconds = remainingSeconds % 60;
 
-      const days = Math.floor(totalSeconds / 86400);
-      const hours = Math.floor((totalSeconds % 86400) / 3600);
-      const minutes = Math.floor((totalSeconds % 3600) / 60);
-      const seconds = totalSeconds % 60;
+      countdownDays.textContent = String(days).padStart(2, "0");
+      countdownHours.textContent = String(hours).padStart(2, "0");
+      countdownMinutes.textContent = String(minutes).padStart(2, "0");
+      countdownSeconds.textContent = String(seconds).padStart(2, "0");
 
-      countdownTitle.textContent =
-        `Counting down to ${nextNewYear.getFullYear()}`;
-
-      dayElement.textContent = String(days).padStart(2, "0");
-      hourElement.textContent = String(hours).padStart(2, "0");
-      minuteElement.textContent = String(minutes).padStart(2, "0");
-      secondElement.textContent = String(seconds).padStart(2, "0");
-
-      if (remaining === 0) {
-        countdownMessage.textContent =
-          "Happy New Year! Here's to a fresh chapter.";
-      } else {
-        countdownMessage.textContent =
-          "A little more time until a brand-new year begins.";
-      }
+      countdownMessage.textContent = remainingSeconds === 0
+        ? "Happy New Year!"
+        : "A new chapter is on its way.";
     }
 
-    updateNewYearCountdown();
-    window.setInterval(updateNewYearCountdown, 1000);
+    updateCountdown();
+    window.setInterval(updateCountdown, 1000);
   </script>
 
 </body>
