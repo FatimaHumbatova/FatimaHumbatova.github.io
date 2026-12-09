@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Learn more about Fatima Humbatova, her education, skills and interests.">
+  <meta name="description" content="Learn more about Fatima Humbatova, an IT student interested in programming, robotics and creativity.">
   <title>About | Fatima Humbatova</title>
 
   <link rel="stylesheet" href="css/style.css">
@@ -18,7 +18,9 @@
       --white: #f9fcff;
       --text: #172746;
       --muted: #63728d;
-      --surface: rgba(255, 255, 255, 0.94);
+      --surface: rgba(255, 255, 255, 0.95);
+      --pink: #ffc5d4;
+      --sky: #9bd4ff;
     }
 
     * {
@@ -35,7 +37,8 @@
       font-family: "Segoe UI", Arial, sans-serif;
       color: var(--text);
       background:
-        radial-gradient(circle at 10% 10%, #e8f3ff 0, transparent 30%),
+        radial-gradient(circle at 10% 10%, #e8f3ff, transparent 30%),
+        radial-gradient(circle at 90% 80%, #fce8ef, transparent 25%),
         linear-gradient(135deg, #dcecff, #f9fcff 55%, #e6edff);
       overflow-x: hidden;
     }
@@ -43,6 +46,8 @@
     a {
       text-decoration: none;
     }
+
+    /* SNOWFALL */
 
     .snowfall {
       position: fixed;
@@ -66,11 +71,13 @@
       }
     }
 
+    /* HEADER */
+
     .site-header {
       position: relative;
       z-index: 10;
       padding: 20px 7%;
-      background: rgba(16, 29, 59, 0.96);
+      background: rgba(16, 29, 59, 0.97);
       box-shadow: 0 5px 20px rgba(16, 29, 59, 0.15);
     }
 
@@ -107,6 +114,8 @@
       color: var(--gold);
     }
 
+    /* CHRISTMAS LIGHTS */
+
     .lights {
       display: flex;
       justify-content: center;
@@ -124,14 +133,14 @@
     }
 
     .light:nth-child(2n) {
-      background: #9bd4ff;
-      box-shadow: 0 0 14px #9bd4ff;
+      background: var(--sky);
+      box-shadow: 0 0 14px var(--sky);
       animation-delay: 0.4s;
     }
 
     .light:nth-child(3n) {
-      background: #ffc5d4;
-      box-shadow: 0 0 14px #ffc5d4;
+      background: var(--pink);
+      box-shadow: 0 0 14px var(--pink);
       animation-delay: 0.8s;
     }
 
@@ -140,12 +149,16 @@
       to { opacity: 1; }
     }
 
+    /* MAIN PAGE */
+
     .about-page {
       width: min(1100px, 88%);
       margin: 45px auto 75px;
       position: relative;
       z-index: 1;
     }
+
+    /* ABOUT HERO */
 
     .about-hero {
       padding: 55px 35px;
@@ -164,7 +177,7 @@
       top: 15px;
       left: 25px;
       font-size: 3rem;
-      color: rgba(255, 255, 255, 0.2);
+      color: rgba(255,255,255,0.2);
     }
 
     .about-hero::after {
@@ -181,12 +194,48 @@
       display: inline-block;
       padding: 8px 17px;
       margin-bottom: 15px;
-      border: 1px solid rgba(255, 255, 255, 0.35);
+      border: 1px solid rgba(255,255,255,0.35);
       border-radius: 30px;
       color: var(--gold);
       font-size: 0.85rem;
       font-weight: 700;
       letter-spacing: 1px;
+    }
+
+    /* PROFILE PHOTO */
+
+    .about-photo {
+      width: 185px;
+      height: 185px;
+      margin: 18px auto 24px;
+      padding: 6px;
+      border-radius: 50%;
+      background: linear-gradient(
+        135deg,
+        #ffffff,
+        #9bd4ff,
+        #f4d58d,
+        #ffc5d4
+      );
+      box-shadow:
+        0 0 20px rgba(155,212,255,0.65),
+        0 0 40px rgba(255,255,255,0.3);
+      overflow: hidden;
+      transition: transform 0.3s ease;
+    }
+
+    .about-photo:hover {
+      transform: scale(1.05);
+    }
+
+    .about-photo img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      object-position: center;
+      border-radius: 50%;
+      border: 3px solid white;
     }
 
     .about-hero h1 {
@@ -195,12 +244,18 @@
     }
 
     .about-hero p {
-      max-width: 680px;
-      margin: auto;
+      max-width: 720px;
+      margin: 0 auto 12px;
       color: var(--ice);
-      font-size: 1.08rem;
+      font-size: 1.06rem;
       line-height: 1.8;
     }
+
+    .hero-extra {
+      opacity: 0.9;
+    }
+
+    /* SECTION HEADINGS */
 
     .section-heading {
       margin: 55px 0 22px;
@@ -219,12 +274,14 @@
       line-height: 1.6;
     }
 
+    /* GENERAL CARDS */
+
     .about-card {
       padding: clamp(22px, 4vw, 38px);
       background: var(--surface);
-      border: 1px solid rgba(36, 62, 112, 0.12);
+      border: 1px solid rgba(36,62,112,0.12);
       border-radius: 22px;
-      box-shadow: 0 10px 28px rgba(16, 29, 59, 0.08);
+      box-shadow: 0 10px 28px rgba(16,29,59,0.08);
     }
 
     .about-card p {
@@ -232,6 +289,8 @@
       line-height: 1.8;
       margin: 0;
     }
+
+    /* TIMELINE */
 
     .timeline {
       list-style: none;
@@ -243,7 +302,7 @@
 
     .timeline-item {
       display: grid;
-      grid-template-columns: 18px minmax(0, 1fr);
+      grid-template-columns: 18px minmax(0,1fr);
       gap: 17px;
       position: relative;
       min-width: 0;
@@ -256,7 +315,10 @@
       top: 18px;
       bottom: -28px;
       width: 2px;
-      background: #c7dcf5;
+      background: linear-gradient(
+        var(--sky),
+        var(--pink)
+      );
     }
 
     .timeline-marker {
@@ -294,56 +356,107 @@
       overflow-wrap: anywhere;
     }
 
+    /* SKILLS AND INTERESTS */
+
     .skills-grid,
     .interests-grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0,1fr));
       gap: 18px;
     }
 
     .skill-card,
     .interest-card {
-      padding: 25px;
+      padding: 27px;
       background: var(--surface);
-      border: 1px solid rgba(36, 62, 112, 0.12);
+      border: 1px solid rgba(36,62,112,0.12);
       border-radius: 20px;
-      box-shadow: 0 8px 22px rgba(16, 29, 59, 0.07);
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      box-shadow: 0 8px 22px rgba(16,29,59,0.07);
+      transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        border-color 0.25s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .skill-card::before,
+    .interest-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(
+        90deg,
+        var(--sky),
+        var(--pink),
+        var(--gold)
+      );
     }
 
     .skill-card:hover,
     .interest-card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 13px 28px rgba(16, 29, 59, 0.13);
+      transform: translateY(-6px);
+      border-color: rgba(155,212,255,0.7);
+      box-shadow: 0 15px 30px rgba(16,29,59,0.13);
     }
 
     .card-icon {
       display: block;
-      margin-bottom: 12px;
-      font-size: 2rem;
+      margin-bottom: 13px;
+      font-size: 2.2rem;
     }
 
     .skill-card h3,
     .interest-card h3 {
-      margin: 0 0 9px;
+      margin: 0 0 10px;
       color: var(--navy);
     }
 
     .skill-card p,
     .interest-card p {
       color: var(--muted);
-      line-height: 1.65;
+      line-height: 1.7;
       margin: 0;
     }
 
+    /* SMALL INTRO LABEL */
+
+    .section-tag {
+      display: inline-block;
+      color: #9a7027;
+      background: #fff5dc;
+      padding: 6px 13px;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      letter-spacing: 0.5px;
+    }
+
+    /* CALL TO ACTION */
+
     .about-cta {
       margin-top: 55px;
-      padding: 40px 25px;
+      padding: 45px 25px;
       text-align: center;
       color: var(--white);
       background: linear-gradient(135deg, var(--blue), var(--navy));
       border-radius: 24px;
-      box-shadow: 0 12px 28px rgba(16, 29, 59, 0.16);
+      box-shadow: 0 12px 28px rgba(16,29,59,0.16);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about-cta::before {
+      content: "❄ ✦ ❄";
+      display: block;
+      color: var(--gold);
+      font-size: 1.5rem;
+      margin-bottom: 12px;
+      letter-spacing: 12px;
     }
 
     .about-cta h2 {
@@ -363,11 +476,14 @@
       margin: 5px;
       border-radius: 30px;
       font-weight: 800;
-      transition: transform 0.2s ease, background 0.2s ease;
+      transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
     }
 
     .about-button:hover {
       transform: translateY(-3px);
+      box-shadow: 0 7px 17px rgba(0,0,0,0.18);
     }
 
     .button-gold {
@@ -379,6 +495,8 @@
       color: var(--navy);
       background: var(--white);
     }
+
+    /* FOOTER */
 
     .site-footer {
       padding: 25px 7%;
@@ -414,6 +532,8 @@
       outline-offset: 4px;
     }
 
+    /* RESPONSIVE DESIGN */
+
     @media (max-width: 700px) {
       .site-header {
         padding: 18px 5%;
@@ -438,6 +558,11 @@
         padding: 45px 20px;
       }
 
+      .about-photo {
+        width: 155px;
+        height: 155px;
+      }
+
       .skills-grid,
       .interests-grid {
         grid-template-columns: 1fr;
@@ -446,6 +571,27 @@
       .site-footer {
         justify-content: center;
         text-align: center;
+      }
+    }
+
+    @media (max-width: 400px) {
+      .navigation-links {
+        gap: 14px;
+      }
+
+      .about-hero {
+        padding: 40px 15px;
+      }
+
+      .about-photo {
+        width: 140px;
+        height: 140px;
+      }
+
+      .about-button {
+        display: block;
+        margin: 10px auto;
+        width: fit-content;
       }
     }
 
@@ -465,17 +611,25 @@
 
   <div class="snowfall" id="snowfall" aria-hidden="true"></div>
 
+  <!-- NAVIGATION -->
+
   <header class="site-header">
     <nav class="navigation" aria-label="Main navigation">
-      <a class="brand" href="index.html">Fatima Humbatova</a>
+
+      <a class="brand" href="index.html">
+        Fatima Humbatova
+      </a>
 
       <div class="navigation-links">
         <a href="index.html">Home</a>
         <a href="about.html" aria-current="page">About</a>
         <a href="projects.html">Projects</a>
       </div>
+
     </nav>
   </header>
+
+  <!-- CHRISTMAS LIGHTS -->
 
   <div class="lights" aria-hidden="true">
     <span class="light"></span>
@@ -490,173 +644,337 @@
   <main class="about-page">
 
     <!-- ABOUT ME -->
+
     <section class="about-hero">
-      <span class="about-badge">❄ GET TO KNOW ME ❄</span>
-      <h1>About Me</h1>
+
+      <span class="about-badge">
+        ❄ GET TO KNOW ME ❄
+      </span>
+
+      <div class="about-photo">
+        <img
+          src="css/images/Fatima.jpeg"
+          alt="Fatima Humbatova"
+        >
+      </div>
+
+      <h1>Hello, I'm Fatima! ✨</h1>
+
       <p>
-        Hello! I'm Fatima, a first-year university student who is
-        interested in technology, creativity and continuous learning.
-        I enjoy exploring new ideas, developing my skills and taking
-        on new challenges.
+        I am a first-year Information Technology student
+        at ADA University in Baku, passionate about technology,
+        programming and creativity.
+        I enjoy discovering how things work, exploring new ideas
+        and turning challenges into opportunities to learn.
       </p>
+
+      <p class="hero-extra">
+        From robotics and digital projects to programming
+        and creative problem-solving, every experience helps
+        me grow, develop new skills and discover new possibilities.
+      </p>
+
     </section>
 
     <!-- MY JOURNEY -->
+
     <section>
+
       <div class="section-heading">
+        <span class="section-tag">MY STORY</span>
         <h2>My Journey & Education</h2>
-        <p>Every new experience is another step forward.</p>
+        <p>
+          Every new experience is another step towards my goals.
+        </p>
       </div>
 
       <div class="about-card">
+
         <ol class="timeline">
 
           <li class="timeline-item">
+
             <span class="timeline-marker"></span>
+
             <div class="timeline-entry">
-              <span class="timeline-label">My Beginning</span>
-              <h3>School Years</h3>
+
+              <span class="timeline-label">
+                My Beginning
+              </span>
+
+              <h3>School Years 📚</h3>
+
               <p>
-                My educational journey helped me build a strong
-                foundation, discover my interests and develop
-                curiosity about the world around me.
+                My school years helped me build a strong
+                educational foundation, discover my interests
+                and develop curiosity about the world around me.
+                They taught me the importance of learning,
+                responsibility and continuous improvement.
               </p>
+
             </div>
+
           </li>
 
           <li class="timeline-item">
+
             <span class="timeline-marker"></span>
+
             <div class="timeline-entry">
-              <span class="timeline-label">A New Chapter</span>
-              <h3>University Life</h3>
+
+              <span class="timeline-label">
+                A New Chapter
+              </span>
+
+              <h3>ADA University 🎓</h3>
+
               <p>
-                I am currently a first-year university student.
-                University gives me the opportunity to explore
-                new subjects, meet new people and improve my
-                academic and personal skills.
+                I am currently a first-year Information Technology
+                student at ADA University.
+                University life gives me the opportunity to explore
+                programming, information systems and technology,
+                while developing both my academic and personal skills.
               </p>
+
             </div>
+
           </li>
 
           <li class="timeline-item">
+
             <span class="timeline-marker"></span>
+
             <div class="timeline-entry">
-              <span class="timeline-label">Looking Ahead</span>
-              <h3>Future Goals</h3>
+
+              <span class="timeline-label">
+                Learning by Doing
+              </span>
+
+              <h3>Projects & Experiences 💡</h3>
+
               <p>
-                My goal is to keep learning, gain practical
-                experience, work on creative projects and
-                become more confident in solving challenges.
+                Working on academic and creative projects allows
+                me to apply what I learn in practice.
+                I enjoy experimenting with ideas, working with
+                technology and finding solutions to different problems.
               </p>
+
             </div>
+
+          </li>
+
+          <li class="timeline-item">
+
+            <span class="timeline-marker"></span>
+
+            <div class="timeline-entry">
+
+              <span class="timeline-label">
+                Looking Ahead
+              </span>
+
+              <h3>Future Goals 🚀</h3>
+
+              <p>
+                My goal is to continue developing my technical skills,
+                gain practical experience, explore new technologies
+                and become a confident problem-solver.
+                I believe that every challenge is an opportunity
+                to learn something valuable.
+              </p>
+
+            </div>
+
           </li>
 
         </ol>
+
       </div>
+
     </section>
 
     <!-- MY SKILLS -->
+
     <section>
+
       <div class="section-heading">
+        <span class="section-tag">WHAT I CAN DO</span>
         <h2>My Skills</h2>
-        <p>Skills I am developing through learning and practice.</p>
+        <p>
+          Skills I am developing through education, projects and practice.
+        </p>
       </div>
 
       <div class="skills-grid">
 
         <article class="skill-card">
+
           <span class="card-icon">💻</span>
+
           <h3>Programming</h3>
+
           <p>
-            Exploring programming concepts and learning how
-            to turn ideas into practical solutions.
+            Exploring programming languages and logical thinking.
+            I enjoy understanding how code works and using it
+            to create practical solutions.
           </p>
+
         </article>
 
         <article class="skill-card">
+
           <span class="card-icon">🤖</span>
+
           <h3>Technology & Robotics</h3>
+
           <p>
-            Interested in technology, robotics and understanding
-            how different systems work.
+            Interested in robotics, sensors, motors and automation.
+            I have explored LEGO Mindstorms EV3 and worked
+            on a robot line-following project.
           </p>
+
         </article>
 
         <article class="skill-card">
+
+          <span class="card-icon">🌐</span>
+
+          <h3>Web Development</h3>
+
+          <p>
+            Learning HTML, CSS and JavaScript to build websites,
+            experiment with design and create interactive
+            digital experiences.
+          </p>
+
+        </article>
+
+        <article class="skill-card">
+
           <span class="card-icon">🧩</span>
+
           <h3>Problem Solving</h3>
+
           <p>
-            Enjoying challenges, analyzing problems and
-            finding ways to improve my work.
+            I enjoy analyzing challenges, testing different ideas
+            and improving my solutions through practice
+            and patience.
           </p>
+
         </article>
 
         <article class="skill-card">
+
           <span class="card-icon">🤝</span>
+
           <h3>Teamwork</h3>
+
           <p>
-            Learning to collaborate, exchange ideas and
-            contribute to group projects.
+            Learning to collaborate, exchange ideas,
+            communicate effectively and contribute
+            to successful group projects.
           </p>
+
+        </article>
+
+        <article class="skill-card">
+
+          <span class="card-icon">🎨</span>
+
+          <h3>Creativity</h3>
+
+          <p>
+            Interested in combining technology and design
+            to develop original ideas and make digital
+            projects more engaging.
+          </p>
+
         </article>
 
       </div>
+
     </section>
 
     <!-- MY INTERESTS -->
+
     <section>
+
       <div class="section-heading">
+        <span class="section-tag">BEYOND THE CLASSROOM</span>
         <h2>My Interests</h2>
-        <p>A few things that inspire me and keep me curious.</p>
+        <p>
+          Things that inspire me, motivate me and keep me curious.
+        </p>
       </div>
 
       <div class="interests-grid">
 
         <article class="interest-card">
+
           <span class="card-icon">🌍</span>
-          <h3>Learning New Things</h3>
+
+          <h3>Discovering New Things</h3>
+
           <p>
-            Discovering new subjects, exploring different
-            perspectives and expanding my knowledge.
+            Exploring different subjects, discovering new perspectives
+            and learning about the world around me.
           </p>
+
         </article>
 
         <article class="interest-card">
+
           <span class="card-icon">✨</span>
-          <h3>Creativity</h3>
+
+          <h3>Creative Ideas</h3>
+
           <p>
-            Enjoying creative ideas, designing and finding
-            interesting ways to express myself.
+            Enjoying design, visual creativity and finding
+            interesting ways to express ideas.
           </p>
+
         </article>
 
         <article class="interest-card">
+
           <span class="card-icon">🚀</span>
-          <h3>Technology</h3>
+
+          <h3>Innovation & Technology</h3>
+
           <p>
-            Exploring digital tools, innovation and the
-            possibilities of technology.
+            Following technological developments and exploring
+            how innovation can make everyday life better.
           </p>
+
         </article>
 
         <article class="interest-card">
-          <span class="card-icon">📚</span>
+
+          <span class="card-icon">📖</span>
+
           <h3>Personal Growth</h3>
+
           <p>
             Improving myself, learning from experiences
-            and working towards new goals.
+            and setting new goals for the future.
           </p>
+
         </article>
 
       </div>
+
     </section>
 
     <!-- LET'S CONNECT -->
+
     <section class="about-cta">
+
       <h2>Let's Connect! ✨</h2>
+
       <p>
-        Thank you for visiting my personal website.
-        Feel free to explore my projects and follow my journey!
+        Thank you for visiting my personal website!
+        Feel free to explore my projects, discover my interests
+        and follow my learning journey.
       </p>
 
       <a
@@ -674,45 +992,61 @@
       >
         Visit My GitHub
       </a>
+
     </section>
 
   </main>
 
+  <!-- FOOTER -->
+
   <footer class="site-footer">
-    <p>&copy; <span data-current-year></span> Fatima Humbatova</p>
+
+    <p>
+      &copy; <span data-current-year></span> Fatima Humbatova
+    </p>
 
     <a
       class="github-link"
       href="https://github.com/FatimaHumbatova/FatimaHumbatova.github.io"
       aria-label="Visit my GitHub repository"
     >
+
       <svg aria-hidden="true" viewBox="0 0 24 24">
         <path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.1c-3.1.67-3.76-1.32-3.76-1.32-.5-1.29-1.23-1.63-1.23-1.63-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 .1.67 1.94 3.14 1.38.1-.72.39-1.21.7-1.49-2.47-.28-5.06-1.24-5.06-5.5 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.43.11-2.97 0 0 .94-.3 3.05 1.15a10.6 10.6 0 0 1 5.55 0c2.11-1.44 3.05-1.15 3.05-1.15.61 1.54.23 2.69.11 2.97.72.78 1.15 1.78 1.15 3 0 4.27-2.59 5.21-5.07 5.49.4.35.76 1.02.76 2.06v3.24c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/>
       </svg>
+
       <span>GitHub</span>
+
     </a>
+
   </footer>
+
+  <!-- JAVASCRIPT -->
 
   <script>
     // Current year
+
     document.querySelectorAll("[data-current-year]").forEach((element) => {
       element.textContent = new Date().getFullYear();
     });
 
     // Snowfall effect
+
     const snowfall = document.getElementById("snowfall");
 
-    for (let i = 0; i < 35; i++) {
-      const snowflake = document.createElement("span");
+    if (snowfall) {
+      for (let i = 0; i < 35; i++) {
+        const snowflake = document.createElement("span");
 
-      snowflake.className = "snowflake";
-      snowflake.textContent = "❄";
-      snowflake.style.left = Math.random() * 100 + "%";
-      snowflake.style.fontSize = (Math.random() * 12 + 8) + "px";
-      snowflake.style.animationDuration = (Math.random() * 8 + 7) + "s";
-      snowflake.style.animationDelay = (Math.random() * 8) + "s";
+        snowflake.className = "snowflake";
+        snowflake.textContent = "❄";
+        snowflake.style.left = Math.random() * 100 + "%";
+        snowflake.style.fontSize = (Math.random() * 12 + 8) + "px";
+        snowflake.style.animationDuration = (Math.random() * 8 + 7) + "s";
+        snowflake.style.animationDelay = (Math.random() * 8) + "s";
 
-      snowfall.appendChild(snowflake);
+        snowfall.appendChild(snowflake);
+      }
     }
   </script>
 
