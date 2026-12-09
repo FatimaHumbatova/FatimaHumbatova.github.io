@@ -1,137 +1,904 @@
+
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Projects by Fatima Humbatova.">
-  <title>Projects | Fatima Humbatova</title>
+  <meta name="description" content="Explore Fatima Humbatova's projects in a magical winter wonderland.">
+  <title>My Projects | Fatima Humbatova ❄️</title>
+
   <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    :root {
+      --navy: #101d3b;
+      --blue: #243e70;
+      --ice: #dcecff;
+      --gold: #f4d58d;
+      --white: #f9fcff;
+      --text: #172746;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 10% 10%, #d9eaff 0%, transparent 40%),
+        radial-gradient(ellipse at 90% 30%, #e8e2ff 0%, transparent 40%),
+        linear-gradient(180deg, #f7fbff, #e7efff 55%, #dce7fa);
+      overflow-x: hidden;
+    }
+
+    /* Falling snow */
+
+    .snowfall {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 20;
+      overflow: hidden;
+    }
+
+    .snowflake {
+      position: absolute;
+      top: -30px;
+      color: white;
+      text-shadow: 0 0 8px #8ebcff;
+      animation: snowfall linear infinite;
+      opacity: .85;
+    }
+
+    @keyframes snowfall {
+      to {
+        transform: translate3d(45px, 110vh, 0) rotate(360deg);
+      }
+    }
+
+    /* Header */
+
+    .site-header {
+      position: relative;
+      z-index: 30;
+      background: rgba(16, 29, 59, .94);
+      backdrop-filter: blur(15px);
+      border-bottom: 1px solid rgba(244, 213, 141, .5);
+      box-shadow: 0 5px 25px rgba(16, 29, 59, .15);
+    }
+
+    .navigation {
+      max-width: 1200px;
+      margin: auto;
+      padding: 18px 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .brand {
+      color: var(--gold);
+      font-family: Georgia, serif;
+      font-size: 1.35rem;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    .navigation-links {
+      display: flex;
+      gap: 30px;
+    }
+
+    .navigation-links a {
+      color: white;
+      text-decoration: none;
+      transition: .3s;
+    }
+
+    .navigation-links a:hover,
+    .navigation-links a[aria-current="page"] {
+      color: var(--gold);
+    }
+
+    /* Christmas lights */
+
+    .lights {
+      position: relative;
+      height: 43px;
+      margin: 0 auto;
+      max-width: 900px;
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-start;
+      border-top: 2px dashed #a7b8d6;
+      border-radius: 50%;
+    }
+
+    .light {
+      width: 11px;
+      height: 16px;
+      margin-top: -2px;
+      border-radius: 50%;
+      background: #f5d47e;
+      box-shadow: 0 0 12px #f5d47e;
+      animation: twinkle 1.5s infinite alternate;
+    }
+
+    .light:nth-child(2n) {
+      background: #a9d9ff;
+      box-shadow: 0 0 12px #a9d9ff;
+      animation-delay: .5s;
+    }
+
+    .light:nth-child(3n) {
+      background: #f6a9b8;
+      box-shadow: 0 0 12px #f6a9b8;
+      animation-delay: 1s;
+    }
+
+    @keyframes twinkle {
+      from { opacity: .45; }
+      to { opacity: 1; }
+    }
+
+    /* Main */
+
+    .projects-page {
+      max-width: 1150px;
+      margin: auto;
+      padding: 35px 22px 80px;
+    }
+
+    .projects-intro {
+      position: relative;
+      text-align: center;
+      padding: 65px 25px;
+      margin-bottom: 55px;
+      border: 1px solid rgba(255,255,255,.8);
+      border-radius: 30px;
+      overflow: hidden;
+      background:
+        linear-gradient(135deg, rgba(18,35,72,.96), rgba(52,83,139,.91));
+      box-shadow: 0 20px 55px rgba(25,47,91,.2);
+      color: white;
+    }
+
+    .projects-intro::before {
+      content: "❄";
+      position: absolute;
+      font-size: 190px;
+      opacity: .08;
+      top: -60px;
+      left: 5%;
+    }
+
+    .projects-intro::after {
+      content: "✧";
+      position: absolute;
+      font-size: 180px;
+      color: var(--gold);
+      opacity: .16;
+      right: 5%;
+      bottom: -90px;
+    }
+
+    .projects-badge {
+      display: inline-block;
+      padding: 10px 20px;
+      border: 1px solid rgba(244,213,141,.6);
+      border-radius: 30px;
+      color: var(--gold);
+      background: rgba(255,255,255,.08);
+      letter-spacing: 2px;
+      font-size: .75rem;
+      font-weight: bold;
+    }
+
+    .projects-intro h1 {
+      font-family: Georgia, serif;
+      font-size: clamp(2.8rem, 7vw, 5rem);
+      color: #fff;
+      margin: 18px 0;
+      text-shadow: 0 0 25px rgba(180,210,255,.4);
+    }
+
+    .projects-intro > p:not(.projects-badge) {
+      max-width: 720px;
+      margin: auto;
+      line-height: 1.8;
+      color: #e0ebff;
+      font-size: 1.05rem;
+    }
+
+    .holiday-message {
+      margin-top: 28px;
+      color: var(--gold);
+      font-family: Georgia, serif;
+      font-style: italic;
+      font-size: 1.1rem;
+    }
+
+    /* New Year countdown */
+
+    .countdown {
+      margin: 35px auto 0;
+      max-width: 420px;
+      padding: 17px;
+      background: rgba(255,255,255,.1);
+      border: 1px solid rgba(244,213,141,.4);
+      border-radius: 18px;
+    }
+
+    .countdown-title {
+      color: var(--gold);
+      font-size: .8rem;
+      letter-spacing: 2px;
+      margin-bottom: 12px;
+    }
+
+    .countdown-values {
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+    }
+
+    .countdown-values strong {
+      display: block;
+      font-size: 1.7rem;
+      color: white;
+    }
+
+    .countdown-values span {
+      color: #d5e2fa;
+      font-size: .7rem;
+      text-transform: uppercase;
+    }
+
+    /* Project cards */
+
+    .projects-list {
+      display: grid;
+      gap: 35px;
+    }
+
+    .project-card {
+      position: relative;
+      padding: 32px;
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      align-items: center;
+      gap: 30px;
+      border-radius: 25px;
+      background: rgba(255,255,255,.82);
+      border: 1px solid white;
+      box-shadow: 0 12px 35px rgba(35,62,112,.12);
+      transition: transform .35s, box-shadow .35s;
+      overflow: hidden;
+    }
+
+    .project-card::before {
+      content: "✦";
+      position: absolute;
+      right: 18px;
+      top: 10px;
+      font-size: 30px;
+      color: #d7b96f;
+      opacity: .65;
+    }
+
+    .project-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 45px rgba(35,62,112,.2);
+    }
+
+    .project-card-coral {
+      border-left: 5px solid #e7a9a9;
+    }
+
+    .project-card-lavender {
+      border-left: 5px solid #a9b9e8;
+    }
+
+    .project-card-mint {
+      border-left: 5px solid #9bcdbd;
+    }
+
+    .project-number {
+      color: #a17a36;
+      font-size: .75rem;
+      letter-spacing: 2px;
+      font-weight: bold;
+    }
+
+    .project-copy h2 {
+      color: var(--navy);
+      font-family: Georgia, serif;
+      font-size: clamp(1.5rem, 3vw, 2.1rem);
+      margin: 15px 0;
+    }
+
+    .project-description {
+      color: #596982;
+      line-height: 1.8;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      list-style: none;
+      padding: 0;
+      margin-top: 22px;
+    }
+
+    .project-tags li {
+      background: #e9f1ff;
+      color: #294879;
+      border: 1px solid #d3e3fa;
+      border-radius: 20px;
+      padding: 7px 13px;
+      font-size: .75rem;
+    }
+
+    /* Images and videos */
+
+    .project-media-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .project-media {
+      margin: 0;
+      min-width: 0;
+    }
+
+    .project-media figcaption {
+      font-size: .7rem;
+      letter-spacing: 1.5px;
+      color: #8b713c;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    .project-image-frame,
+    .video-preview {
+      position: relative;
+      display: block;
+      height: 190px;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #dce8f8;
+      border: 3px solid white;
+      box-shadow: 0 6px 20px rgba(16,29,59,.12);
+    }
+
+    .project-image-frame img,
+    .video-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .5s;
+    }
+
+    .project-image-frame:hover img,
+    .video-preview:hover img {
+      transform: scale(1.08);
+    }
+
+    .video-preview {
+      text-decoration: none;
+    }
+
+    .play-button {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%,-50%);
+      background: rgba(16,29,59,.85);
+      width: 52px;
+      height: 52px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      color: white;
+      transition: .3s;
+    }
+
+    .video-preview:hover .play-button {
+      background: #c39a50;
+      transform: translate(-50%,-50%) scale(1.15);
+    }
+
+    .video-hint {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 10px;
+      color: white;
+      text-align: center;
+      background: linear-gradient(transparent,rgba(16,29,59,.9));
+      font-size: .75rem;
+    }
+
+    /* Navigation buttons */
+
+    .projects-cta {
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin-top: 55px;
+    }
+
+    .project-nav-button {
+      padding: 14px 25px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: .3s;
+    }
+
+    .project-nav-about {
+      background: var(--navy);
+      color: white;
+    }
+
+    .project-nav-home {
+      background: #fff;
+      color: var(--navy);
+      border: 1px solid #c7d8f0;
+    }
+
+    .project-nav-button:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 20px rgba(16,29,59,.18);
+    }
+
+    /* Footer */
+
+    .site-footer {
+      background: var(--navy);
+      color: white;
+      padding: 30px 6%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      border-top: 3px solid var(--gold);
+    }
+
+    .site-footer p {
+      margin: 0;
+    }
+
+    .github-link {
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      text-decoration: none;
+    }
+
+    .github-link svg {
+      width: 23px;
+      height: 23px;
+      fill: currentColor;
+    }
+
+    /* Responsive */
+
+    @media (max-width: 800px) {
+      .project-card {
+        grid-template-columns: 1fr;
+      }
+
+      .project-image-frame,
+      .video-preview {
+        height: 220px;
+      }
+    }
+
+    @media (max-width: 550px) {
+      .navigation {
+        flex-direction: column;
+      }
+
+      .navigation-links {
+        gap: 18px;
+      }
+
+      .projects-page {
+        padding: 25px 14px 55px;
+      }
+
+      .projects-intro {
+        padding: 45px 18px;
+      }
+
+      .project-card {
+        padding: 22px;
+      }
+
+      .project-media-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .project-image-frame,
+      .video-preview {
+        height: 220px;
+      }
+
+      .countdown-values {
+        gap: 15px;
+      }
+
+      .site-footer {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
 </head>
+
 <body>
+
+  <!-- Animated snow -->
+  <div class="snowfall" id="snowfall" aria-hidden="true"></div>
+
   <header class="site-header">
     <nav class="navigation" aria-label="Main navigation">
-      <a class="brand" href="index.html">Fatima Humbatova</a>
+      <a class="brand" href="index.html">❄ Fatima Humbatova</a>
+
       <div class="navigation-links">
         <a href="index.html">Home</a>
         <a href="about.html">About</a>
-        <a href="projects.html" aria-current="page">Projects</a>
+        <a href="projects.html" aria-current="page">Projects ✨</a>
       </div>
     </nav>
   </header>
 
+  <!-- Christmas lights -->
+  <div class="lights" aria-hidden="true">
+    <span class="light"></span>
+    <span class="light"></span>
+    <span class="light"></span>
+    <span class="light"></span>
+    <span class="light"></span>
+    <span class="light"></span>
+    <span class="light"></span>
+    <span class="light"></span>
+    <span class="light"></span>
+  </div>
+
   <main class="page-content projects-page">
+
+    <!-- Hero section -->
     <section class="projects-intro" aria-labelledby="projects-title">
-      <p class="projects-badge"><span aria-hidden="true">✦</span> Creative &amp; Tech Showcase</p>
-      <h1 id="projects-title">My Projects</h1>
-      <p>As a first-year Information Technology student in Baku, I love turning curiosity into hands-on builds—from testing digital logic and programming robots to making AI ideas approachable for younger learners.</p>
-      <span class="intro-orbit intro-orbit-one" aria-hidden="true"></span>
-      <span class="intro-orbit intro-orbit-two" aria-hidden="true"></span>
+
+      <p class="projects-badge">
+        ✦ A LITTLE CHRISTMAS MAGIC ✦
+      </p>
+
+      <h1 id="projects-title">
+        My Projects
+      </h1>
+
+      <p>
+        As a first-year Information Technology student in Baku,
+        I love turning curiosity into hands-on builds—from testing
+        digital logic and programming robots to making AI ideas
+        approachable for younger learners.
+      </p>
+
+      <p class="holiday-message">
+        "A little creativity makes every winter magical." ❄
+      </p>
+
+      <!-- New Year countdown -->
+      <div class="countdown">
+        <div class="countdown-title">
+          ✨ COUNTDOWN TO THE NEW YEAR ✨
+        </div>
+
+        <div class="countdown-values">
+          <div>
+            <strong id="days">00</strong>
+            <span>Days</span>
+          </div>
+          <div>
+            <strong id="hours">00</strong>
+            <span>Hours</span>
+          </div>
+          <div>
+            <strong id="minutes">00</strong>
+            <span>Minutes</span>
+          </div>
+          <div>
+            <strong id="seconds">00</strong>
+            <span>Seconds</span>
+          </div>
+        </div>
+      </div>
+
     </section>
 
+    <!-- Projects -->
     <section class="projects-list" aria-label="Featured projects">
-      <article class="project-card project-card-coral" aria-labelledby="logic-project-title">
+
+      <!-- Project 1 -->
+      <article class="project-card project-card-coral">
+
         <div class="project-copy">
-          <p class="project-number">PROJECT 01 <span aria-hidden="true">/</span> HARDWARE</p>
-          <h2 id="logic-project-title">Digital Logic Gate Circuit</h2>
-          <p class="project-description">Building and testing a breadboard logic gate circuit, verifying input/output behavior with LEDs and components, and documenting how digital signals work in practice.</p>
-          <ul class="project-tags" aria-label="Project categories">
+          <p class="project-number">
+            PROJECT 01 ✦ HARDWARE
+          </p>
+
+          <h2>Digital Logic Gate Circuit</h2>
+
+          <p class="project-description">
+            Building and testing a breadboard logic gate circuit,
+            verifying input/output behavior with LEDs and components,
+            and documenting how digital signals work in practice.
+          </p>
+
+          <ul class="project-tags">
             <li>Hardware</li>
             <li>Breadboard</li>
             <li>Digital Logic</li>
           </ul>
         </div>
+
         <div class="project-media-grid">
+
           <figure class="project-media">
-            <figcaption>PROJECT PHOTO</figcaption>
+            <figcaption>📸 PROJECT PHOTO</figcaption>
             <div class="project-image-frame">
-              <img src="images/project1sekil.jpeg" alt="Breadboard circuit wired with yellow jumper cables and electronic components" loading="lazy" decoding="async">
+              <img
+                src="images/project1sekil.jpeg"
+                alt="Breadboard circuit with electronic components"
+                loading="lazy">
             </div>
           </figure>
+
           <figure class="project-media">
-            <figcaption>YOUTUBE VIDEO</figcaption>
-            <a class="video-preview" href="https://youtu.be/SjKL0HiQGPk?si=y2c8qZgtimwi8ehO" target="_blank" rel="noopener noreferrer" aria-label="Watch Digital Logic Gate Circuit on YouTube (opens in a new tab)">
-              <img src="https://img.youtube.com/vi/SjKL0HiQGPk/hqdefault.jpg" alt="" loading="lazy" decoding="async">
-              <span class="play-button" aria-hidden="true">▶️</span>
+            <figcaption>▶ YOUTUBE VIDEO</figcaption>
+
+            <a class="video-preview"
+               href="https://youtu.be/SjKL0HiQGPk?si=y2c8qZgtimwi8ehO"
+               target="_blank"
+               rel="noopener noreferrer">
+
+              <img
+                src="https://img.youtube.com/vi/SjKL0HiQGPk/hqdefault.jpg"
+                alt="Digital Logic Gate Circuit video thumbnail"
+                loading="lazy">
+
+              <span class="play-button">▶</span>
               <span class="video-hint">Watch on YouTube</span>
             </a>
           </figure>
+
         </div>
       </article>
 
-      <article class="project-card project-card-lavender" aria-labelledby="robot-project-title">
+      <!-- Project 2 -->
+      <article class="project-card project-card-lavender">
+
         <div class="project-copy">
-          <p class="project-number">PROJECT 02 <span aria-hidden="true">/</span> AI EDUCATION</p>
-          <h2 id="robot-project-title">On of AI Student Workshop</h2>
-          <p class="project-description">Collaborating with teammates to deliver an interactive AI learning session for school students, guiding hands-on activities, and winning the third stage.</p>
-          <ul class="project-tags" aria-label="Project categories">
+          <p class="project-number">
+            PROJECT 02 ✦ AI EDUCATION
+          </p>
+
+          <h2>Hour of AI Student Workshop</h2>
+
+          <p class="project-description">
+            Collaborating with teammates to deliver an interactive
+            AI learning session for school students, guiding hands-on
+            activities, and winning the third stage.
+          </p>
+
+          <ul class="project-tags">
             <li>AI Education</li>
             <li>Presentation</li>
             <li>Teamwork</li>
           </ul>
         </div>
+
         <div class="project-media-grid">
+
           <figure class="project-media">
-            <figcaption>PROJECT PHOTO</figcaption>
+            <figcaption>📸 PROJECT PHOTO</figcaption>
+
             <div class="project-image-frame">
-              <img src="images/project2sekil.jpeg" alt="Students gathered for a school learning workshop" loading="lazy" decoding="async">
+              <img
+                src="images/project2sekil.jpeg"
+                alt="Students participating in an AI learning workshop"
+                loading="lazy">
             </div>
           </figure>
+
           <figure class="project-media">
-            <figcaption>YOUTUBE VIDEO</figcaption>
-            <a class="video-preview" href="https://youtu.be/6NFFU_2gyyg?si=GzSAFaMuERv_vgtH" target="_blank" rel="noopener noreferrer" aria-label="Watch On of AI Student Workshop on YouTube (opens in a new tab)">
-              <img src="https://img.youtube.com/vi/6NFFU_2gyyg/hqdefault.jpg" alt="" loading="lazy" decoding="async">
-              <span class="play-button" aria-hidden="true">▶️</span>
+            <figcaption>▶ YOUTUBE VIDEO</figcaption>
+
+            <a class="video-preview"
+               href="https://youtu.be/6NFFU_2gyyg?si=GzSAFaMuERv_vgtH"
+               target="_blank"
+               rel="noopener noreferrer">
+
+              <img
+                src="https://img.youtube.com/vi/6NFFU_2gyyg/hqdefault.jpg"
+                alt="Hour of AI workshop video thumbnail"
+                loading="lazy">
+
+              <span class="play-button">▶</span>
               <span class="video-hint">Watch on YouTube</span>
             </a>
           </figure>
+
         </div>
       </article>
 
-      <article class="project-card project-card-mint" aria-labelledby="ai-project-title">
+      <!-- Project 3 -->
+      <article class="project-card project-card-mint">
+
         <div class="project-copy">
-          <p class="project-number">PROJECT 03 <span aria-hidden="true">/</span> ROBOTICS</p>
-          <h2 id="ai-project-title">Autonomous Path-Following Robot</h2>
-          <p class="project-description">Designing, programming, and testing an autonomous LEGO Mindstorms robot with teammates to follow a path using sensor feedback.</p>
-          <ul class="project-tags" aria-label="Project categories">
+          <p class="project-number">
+            PROJECT 03 ✦ ROBOTICS
+          </p>
+
+          <h2>Autonomous Path-Following Robot</h2>
+
+          <p class="project-description">
+            Designing, programming, and testing an autonomous
+            LEGO Mindstorms robot with teammates to follow a path
+            using sensor feedback.
+          </p>
+
+          <ul class="project-tags">
             <li>Robotics</li>
             <li>Programming</li>
             <li>Teamwork</li>
           </ul>
         </div>
+
         <div class="project-media-grid">
+
           <figure class="project-media">
-            <figcaption>PROJECT PHOTO</figcaption>
+            <figcaption>📸 PROJECT PHOTO</figcaption>
+
             <div class="project-image-frame">
-              <img src="images/project3sekil.jpeg" alt="LEGO Mindstorms robot and laptop during a hands-on robotics project" loading="lazy" decoding="async">
+              <img
+                src="images/project3sekil.jpeg"
+                alt="LEGO Mindstorms robot and laptop"
+                loading="lazy">
             </div>
           </figure>
+
           <figure class="project-media">
-            <figcaption>YOUTUBE VIDEO</figcaption>
-            <a class="video-preview" href="https://youtu.be/-rxAok87Rao?si=ibM04BHkZq76q9xT" target="_blank" rel="noopener noreferrer" aria-label="Watch Autonomous Path-Following Robot on YouTube (opens in a new tab)">
-              <img src="https://img.youtube.com/vi/-rxAok87Rao/hqdefault.jpg" alt="" loading="lazy" decoding="async">
-              <span class="play-button" aria-hidden="true">▶️</span>
+            <figcaption>▶ YOUTUBE VIDEO</figcaption>
+
+            <a class="video-preview"
+               href="https://youtu.be/-rxAok87Rao?si=ibM04BHkZq76q9xT"
+               target="_blank"
+               rel="noopener noreferrer">
+
+              <img
+                src="https://img.youtube.com/vi/-rxAok87Rao/hqdefault.jpg"
+                alt="Autonomous robot video thumbnail"
+                loading="lazy">
+
+              <span class="play-button">▶</span>
               <span class="video-hint">Watch on YouTube</span>
             </a>
           </figure>
+
         </div>
       </article>
+
     </section>
 
+    <!-- Page navigation -->
     <nav class="projects-cta" aria-label="More pages">
-      <a class="project-nav-button project-nav-about" href="about.html">About Me <span aria-hidden="true">↗️</span></a>
-      <a class="project-nav-button project-nav-home" href="index.html"><span aria-hidden="true">←</span> Back to Home</a>
+
+      <a class="project-nav-button project-nav-about"
+         href="about.html">
+        About Me ✨
+      </a>
+
+      <a class="project-nav-button project-nav-home"
+         href="index.html">
+        ← Back to Home
+      </a>
+
     </nav>
+
   </main>
 
+  <!-- Footer -->
   <footer class="site-footer">
-    <p>&copy; <span data-current-year></span> Fatima Humbatova</p>
-    <a class="github-link" href="https://github.com/FatimaHumbatova/FatimaHumbatova.github.io" aria-label="Visit my GitHub repository">
-      <svg aria-hidden="true" viewBox="0 0 24 24" focusable="false">
+
+    <p>
+      ❄ &copy; <span data-current-year></span> Fatima Humbatova
+      | Made with Christmas Magic ✨
+    </p>
+
+    <a class="github-link"
+       href="https://github.com/FatimaHumbatova/FatimaHumbatova.github.io"
+       target="_blank"
+       rel="noopener noreferrer"
+       aria-label="Visit my GitHub repository">
+
+      <svg aria-hidden="true" viewBox="0 0 24 24">
         <path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.1c-3.1.67-3.76-1.32-3.76-1.32-.5-1.29-1.23-1.63-1.23-1.63-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 .1.67 1.94 3.14 1.38.1-.72.39-1.21.7-1.49-2.47-.28-5.06-1.24-5.06-5.5 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.43.11-2.97 0 0 .94-.3 3.05 1.15a10.6 10.6 0 0 1 5.55 0c2.11-1.44 3.05-1.15 3.05-1.15.61 1.54.23 2.69.11 2.97.72.78 1.15 1.78 1.15 3 0 4.27-2.59 5.21-5.07 5.49.4.35.76 1.02.76 2.06v3.24c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/>
       </svg>
+
       <span>GitHub</span>
     </a>
+
   </footer>
+
   <script src="js/main.js"></script>
+
+  <script>
+    // Generate falling snowflakes
+    const snowContainer = document.getElementById("snowfall");
+
+    for (let i = 0; i < 35; i++) {
+      const snow = document.createElement("span");
+
+      snow.className = "snowflake";
+      snow.textContent = Math.random() > 0.5 ? "❄" : "•";
+
+      snow.style.left = Math.random() * 100 + "%";
+      snow.style.fontSize = (Math.random() * 13 + 8) + "px";
+      snow.style.animationDuration = (Math.random() * 12 + 8) + "s";
+      snow.style.animationDelay = (Math.random() * -20) + "s";
+
+      snowContainer.appendChild(snow);
+    }
+
+    // Dynamic New Year countdown
+    function updateCountdown() {
+      const now = new Date();
+      let newYear = new Date(now.getFullYear() + 1, 0, 1);
+
+      const difference = newYear - now;
+
+      const days = Math.floor(difference / 86400000);
+      const hours = Math.floor((difference / 3600000) % 24);
+      const minutes = Math.floor((difference / 60000) % 60);
+      const seconds = Math.floor((difference / 1000) % 60);
+
+      document.getElementById("days").textContent = days;
+      document.getElementById("hours").textContent = hours;
+      document.getElementById("minutes").textContent = minutes;
+      document.getElementById("seconds").textContent = seconds;
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // Current year
+    document.querySelectorAll("[data-current-year]").forEach(el => {
+      el.textContent = new Date().getFullYear();
+    });
+  </script>
+
 </body>
 </html>
