@@ -39,6 +39,8 @@
 
     a { color: inherit; }
 
+    /* HEADER */
+
     .about-header {
       position: relative;
       z-index: 5;
@@ -98,6 +100,8 @@
       background: var(--berry);
     }
 
+    /* CHRISTMAS LIGHTS */
+
     .about-garland {
       position: relative;
       height: 28px;
@@ -141,6 +145,8 @@
       margin: 0 auto;
       padding: 38px 0 82px;
     }
+
+    /* HERO */
 
     .about-hero {
       display: grid;
@@ -257,6 +263,8 @@
       font-size: .78rem;
     }
 
+    /* SECTION HEADINGS */
+
     .about-section { margin-top: 82px; }
 
     .about-section-heading {
@@ -292,6 +300,8 @@
       font-size: .92rem;
       line-height: 1.7;
     }
+
+    /* JOURNEY */
 
     .journey-paper {
       padding: clamp(22px, 4vw, 40px);
@@ -339,6 +349,8 @@
       line-height: 1.75;
     }
 
+    /* SKILLS */
+
     .skills-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -378,6 +390,8 @@
       border-radius: 2px;
       font-size: .78rem;
     }
+
+    /* PASSPORT INTERESTS */
 
     .passport-board {
       position: relative;
@@ -526,6 +540,8 @@
       line-height: 1.65;
     }
 
+    /* HOLIDAY NOTE */
+
     .new-year-note {
       position: relative;
       display: grid;
@@ -585,6 +601,8 @@
       padding: 4px 12px;
     }
 
+    /* FOOTER */
+
     .about-footer {
       display: flex;
       align-items: center;
@@ -610,6 +628,60 @@
     .about-github:hover { color: white; }
 
     .about-github svg { width: 21px; height: 21px; fill: currentColor; }
+
+    /* GITHUB AND LINKEDIN BUTTONS */
+
+    .holiday-socials {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .holiday-social-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 12px 19px;
+      border: 1px solid rgba(255,255,255,.28);
+      border-radius: 4px;
+      text-decoration: none;
+      font-size: .9rem;
+      font-weight: 700;
+      transition: transform .25s ease, box-shadow .25s ease, background .25s ease;
+    }
+
+    .holiday-social-link svg {
+      width: 21px;
+      height: 21px;
+      fill: currentColor;
+      flex: 0 0 auto;
+    }
+
+    .github-holiday {
+      color: var(--pine-dark);
+      background: var(--cream);
+    }
+
+    .linkedin-holiday {
+      color: white;
+      background: var(--berry);
+    }
+
+    .holiday-social-link:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 18px rgba(0,0,0,.16);
+    }
+
+    .holiday-social-link:focus-visible {
+      outline: 3px solid #f0d79f;
+      outline-offset: 4px;
+    }
+
+    /* RESPONSIVE DESIGN */
 
     @media (max-width: 900px) {
       .about-hero { grid-template-columns: minmax(220px, .75fr) minmax(0, 1.25fr); gap: 32px; }
@@ -640,6 +712,16 @@
       .about-footer { flex-direction: column; text-align: center; padding: 24px 15px; }
     }
 
+    @media (max-width: 450px) {
+      .holiday-socials {
+        flex-direction: column;
+      }
+
+      .holiday-social-link {
+        width: 100%;
+      }
+    }
+
     @media (max-width: 390px) {
       .passport-board { grid-template-columns: 1fr; }
       .passport-stamp { min-height: 190px; }
@@ -658,9 +740,15 @@
 </head>
 
 <body>
+
+  <!-- NAVIGATION -->
   <header class="about-header">
     <nav class="about-nav" aria-label="Main navigation">
-      <a class="about-brand" href="index.html"><span class="brand-star" aria-hidden="true">✳</span> Fatima Humbatova</a>
+      <a class="about-brand" href="index.html">
+        <span class="brand-star" aria-hidden="true">✳</span>
+        Fatima Humbatova
+      </a>
+
       <div class="about-nav-links">
         <a href="index.html">Home</a>
         <a href="about.html" aria-current="page">About</a>
@@ -669,26 +757,52 @@
     </nav>
   </header>
 
+  <!-- CHRISTMAS GARLAND -->
   <div class="about-garland" aria-hidden="true">
-    <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span>
   </div>
 
   <main class="about-main">
+
+    <!-- INTRODUCTION -->
     <section class="about-hero" aria-labelledby="about-title">
+
       <div class="about-photo-wrap">
-        <img class="about-photo" src="images/Fatima.jpeg" alt="Portrait of Fatima Humbatova">
+        <img
+          class="about-photo"
+          src="images/Fatima.jpeg"
+          alt="Portrait of Fatima Humbatova">
       </div>
 
       <div class="about-intro">
         <p class="about-kicker">A little introduction · Baku, Azerbaijan</p>
-        <h1 id="about-title">Hi, I’m Fatima.<br><em>Curious by nature.</em></h1>
+
+        <h1 id="about-title">
+          Hi, I’m Fatima.<br>
+          <em>Curious by nature.</em>
+        </h1>
+
         <p>
-          I’m a first-year Information Technology student at ADA University. I enjoy discovering how technology works and turning what I learn into real projects — from web development and Python to digital logic and robotics.
+          I’m a first-year Information Technology student at ADA University.
+          I enjoy discovering how technology works and turning what I learn
+          into real projects — from web development and Python to digital
+          logic and robotics.
         </p>
+
         <p>
-          But there’s more to me than a laptop and a to-do list. I love exploring new places, trying experiences that bring a little excitement, playing football and, of course, finding something delicious to eat.
+          But there’s more to me than a laptop and a to-do list. I love
+          exploring new places, trying experiences that bring a little
+          excitement, playing football and, of course, finding something
+          delicious to eat.
         </p>
-        <p class="about-note">“A good day usually includes something new, something exciting, and something delicious.”</p>
+
+        <p class="about-note">
+          “A good day usually includes something new, something exciting,
+          and something delicious.”
+        </p>
+
         <div class="about-facts" aria-label="Quick facts">
           <span>🎓 Information Technology</span>
           <span>📍 ADA University</span>
@@ -697,90 +811,154 @@
       </div>
     </section>
 
+    <!-- EDUCATION AND JOURNEY -->
     <section class="about-section" aria-labelledby="journey-title">
+
       <div class="about-section-heading">
         <div>
           <p class="section-kicker">The path so far</p>
           <h2 id="journey-title">My Journey &amp; Education</h2>
         </div>
-        <p>Every new project is another chance to learn by doing and turn a classroom idea into something real.</p>
+
+        <p>
+          Every new project is another chance to learn by doing and turn
+          a classroom idea into something real.
+        </p>
       </div>
 
       <div class="journey-paper">
         <ol class="journey-list">
+
           <li class="journey-item">
             <span class="journey-date">2026 · A NEW CHAPTER</span>
             <h3>Starting at ADA University</h3>
-            <p>I began my Bachelor of Science in Information Technology, building a strong foundation in computing and problem-solving.</p>
+            <p>
+              I began my Bachelor of Science in Information Technology,
+              building a strong foundation in computing and problem-solving.
+            </p>
           </li>
+
           <li class="journey-item">
             <span class="journey-date">LEARNING BY BUILDING</span>
             <h3>From Logic Gates to Robotics</h3>
-            <p>Hardware and digital logic projects, along with LEGO Mindstorms robotics, help me bring ideas out of theory and into the real world.</p>
+            <p>
+              Hardware and digital logic projects, along with LEGO
+              Mindstorms robotics, help me bring ideas out of theory
+              and into the real world.
+            </p>
           </li>
+
           <li class="journey-item">
             <span class="journey-date">SHARING WHAT I LEARN</span>
             <h3>An Introduction to AI</h3>
-            <p>I delivered an AI workshop for school students, creating a welcoming space for curiosity and hands-on exploration.</p>
+            <p>
+              I delivered an AI workshop for school students, creating
+              a welcoming space for curiosity and hands-on exploration.
+            </p>
           </li>
+
         </ol>
       </div>
     </section>
 
+    <!-- SKILLS -->
     <section class="about-section" aria-labelledby="skills-title">
+
       <div class="about-section-heading">
         <div>
           <p class="section-kicker">Things I’m learning</p>
           <h2 id="skills-title">Skills &amp; Tools</h2>
         </div>
-        <p>A growing toolkit for experimenting, solving problems and making ideas work.</p>
+
+        <p>
+          A growing toolkit for experimenting, solving problems
+          and making ideas work.
+        </p>
       </div>
 
       <div class="skills-grid">
+
         <article class="skill-panel">
           <h3>Programming &amp; Web</h3>
-          <ul class="skill-tags"><li>Python</li><li>HTML5</li><li>CSS3</li><li>Git &amp; GitHub</li></ul>
+          <ul class="skill-tags">
+            <li>Python</li>
+            <li>HTML5</li>
+            <li>CSS3</li>
+            <li>Git &amp; GitHub</li>
+          </ul>
         </article>
+
         <article class="skill-panel">
           <h3>Data &amp; Problem Solving</h3>
-          <ul class="skill-tags"><li>Excel Formulas &amp; Analysis</li><li>Algorithmic Thinking</li></ul>
+          <ul class="skill-tags">
+            <li>Excel Formulas &amp; Analysis</li>
+            <li>Algorithmic Thinking</li>
+          </ul>
         </article>
+
         <article class="skill-panel">
           <h3>Hardware &amp; Robotics</h3>
-          <ul class="skill-tags"><li>Digital Logic Circuits</li><li>LEGO Mindstorms Robotics</li></ul>
+          <ul class="skill-tags">
+            <li>Digital Logic Circuits</li>
+            <li>LEGO Mindstorms Robotics</li>
+          </ul>
         </article>
+
         <article class="skill-panel">
           <h3>Languages &amp; Soft Skills</h3>
-          <ul class="skill-tags"><li>Azerbaijani</li><li>English</li><li>Russian</li><li>Teamwork &amp; Presentation</li></ul>
+          <ul class="skill-tags">
+            <li>Azerbaijani</li>
+            <li>English</li>
+            <li>Russian</li>
+            <li>Teamwork &amp; Presentation</li>
+          </ul>
         </article>
+
       </div>
     </section>
 
+    <!-- INTERESTS: INTERACTIVE PASSPORT -->
     <section class="about-section" aria-labelledby="interests-title">
+
       <div class="about-section-heading">
         <div>
           <p class="section-kicker">Away from the screen</p>
           <h2 id="interests-title">My Off-Screen Passport</h2>
         </div>
-        <p>Four things that add a little adventure, energy and flavour to my everyday life.</p>
+
+        <p>
+          Four things that add a little adventure, energy and flavour
+          to my everyday life.
+        </p>
       </div>
 
       <div class="passport-progress" aria-live="polite">
         <div>
           <strong>Collect all four passport stamps</strong>
-          <p id="passport-message">Tap each card to mark one of my favourite things.</p>
+          <p id="passport-message">
+            Tap each card to mark one of my favourite things.
+          </p>
         </div>
+
         <span class="passport-count" id="passport-count">0 / 4</span>
-        <div class="passport-progress-track" aria-hidden="true"><span class="passport-progress-fill" id="passport-progress-fill"></span></div>
+
+        <div class="passport-progress-track" aria-hidden="true">
+          <span class="passport-progress-fill" id="passport-progress-fill"></span>
+        </div>
       </div>
 
       <div class="passport-board">
+
         <button class="passport-stamp" type="button" aria-pressed="false">
           <span class="stamp-collected">COLLECTED ✓</span>
           <span class="stamp-icon" aria-hidden="true">✈</span>
           <span class="stamp-number">PASSPORT STAMP 01 · EXPLORE</span>
           <h3>Travelling</h3>
-          <p>I love visiting new countries, wandering through unfamiliar streets and discovering how people live in different places. Every trip gives me fresh memories and a new perspective.</p>
+          <p>
+            I love visiting new countries, wandering through unfamiliar
+            streets and discovering how people live in different places.
+            Every trip gives me fresh memories and a new perspective.
+          </p>
         </button>
 
         <button class="passport-stamp" type="button" aria-pressed="false">
@@ -788,7 +966,11 @@
           <span class="stamp-icon" aria-hidden="true">⚡</span>
           <span class="stamp-number">PASSPORT STAMP 02 · FEEL ALIVE</span>
           <h3>Adrenaline</h3>
-          <p>I enjoy exciting experiences that give me a rush and take me a little outside my comfort zone. I like having stories that begin with, “That was exciting!”</p>
+          <p>
+            I enjoy exciting experiences that give me a rush and take me
+            a little outside my comfort zone. I like having stories that
+            begin with, “That was exciting!”
+          </p>
         </button>
 
         <button class="passport-stamp" type="button" aria-pressed="false">
@@ -796,7 +978,10 @@
           <span class="stamp-icon" aria-hidden="true">⚽</span>
           <span class="stamp-number">PASSPORT STAMP 03 · GAME ON</span>
           <h3>Playing Football</h3>
-          <p>I love getting on the pitch and playing football. The teamwork, quick decisions and shared energy make every game enjoyable.</p>
+          <p>
+            I love getting on the pitch and playing football. The teamwork,
+            quick decisions and shared energy make every game enjoyable.
+          </p>
         </button>
 
         <button class="passport-stamp" type="button" aria-pressed="false">
@@ -804,57 +989,136 @@
           <span class="stamp-icon" aria-hidden="true">🍜</span>
           <span class="stamp-number">PASSPORT STAMP 04 · ENJOY</span>
           <h3>Good Food</h3>
-          <p>Trying different dishes and discovering new flavours is one of my favourite pleasures. I’m always happy when a new place comes with something delicious to taste.</p>
+          <p>
+            Trying different dishes and discovering new flavours is one
+            of my favourite pleasures. I’m always happy when a new place
+            comes with something delicious to taste.
+          </p>
         </button>
+
       </div>
     </section>
 
+    <!-- NEW YEAR NOTE AND SOCIAL LINKS -->
     <aside class="new-year-note" aria-label="A note for the new year">
+
       <div>
         <p class="note-label">A little holiday note</p>
+
         <h2>Dear New Year, I’m ready for new stories.</h2>
-        <p>More places to discover, more experiences to try, more games to play and more wonderful food to enjoy. Let’s make the next chapter a memorable one.</p>
+
+        <p>
+          More places to discover, more experiences to try, more games
+          to play and more wonderful food to enjoy. Let’s make the next
+          chapter a memorable one.
+        </p>
+
+        <!-- GITHUB AND LINKEDIN -->
+        <div class="holiday-socials" aria-label="Find me online">
+
+          <a
+            class="holiday-social-link github-holiday"
+            href="https://github.com/FatimaHumbatova"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Visit my GitHub profile">
+
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.1c-3.1.67-3.76-1.32-3.76-1.32-.5-1.29-1.23-1.63-1.23-1.63-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 .1.67 1.94 3.14 1.38.1-.72.39-1.21.7-1.49-2.47-.28-5.06-1.24-5.06-5.5 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.43.11-2.97 0 0 .94-.3 3.05 1.15a10.6 10.6 0 0 1 5.55 0c2.11-1.44 3.05-1.15 3.05-1.15.61 1.54.23 2.69.11 2.97.72.78 1.15 1.78 1.15 3 0 4.27-2.59 5.21-5.07 5.49.4.35.76 1.02.76 2.06v3.24c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/>
+            </svg>
+
+            <span>Visit My GitHub</span>
+          </a>
+
+          <a
+            class="holiday-social-link linkedin-holiday"
+            href="https://www.linkedin.com/in/fatima-humbatova-159391455/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Visit my LinkedIn profile">
+
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20.45 2H3.55C2.69 2 2 2.68 2 3.52v16.96c0 .84.69 1.52 1.55 1.52h16.9c.86 0 1.55-.68 1.55-1.52V3.52C22 2.68 21.31 2 20.45 2ZM8 18.5H5V9h3v9.5ZM6.5 7.7a1.74 1.74 0 1 1 0-3.48 1.74 1.74 0 0 1 0 3.48ZM19 18.5h-3v-4.62c0-1.1-.02-2.51-1.53-2.51-1.53 0-1.77 1.2-1.77 2.43v4.7h-3V9h2.88v1.3h.04c.4-.75 1.38-1.54 2.84-1.54C18.5 8.76 19 10.7 19 13.22v5.28Z"/>
+            </svg>
+
+            <span>Connect on LinkedIn</span>
+          </a>
+
+        </div>
       </div>
+
       <span class="note-tree" aria-hidden="true">🎄</span>
     </aside>
+
   </main>
 
+  <!-- FOOTER -->
   <footer class="about-footer">
-    <p>✳ &copy; <span data-current-year></span> Fatima Humbatova · Made with a little holiday spirit.</p>
-    <a class="about-github" href="https://github.com/FatimaHumbatova/FatimaHumbatova.github.io" target="_blank" rel="noopener noreferrer" aria-label="Visit my GitHub repository">
-      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.1c-3.1.67-3.76-1.32-3.76-1.32-.5-1.29-1.23-1.63-1.23-1.63-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 .1.67 1.94 3.14 1.38.1-.72.39-1.21.7-1.49-2.47-.28-5.06-1.24-5.06-5.5 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.43.11-2.97 0 0 .94-.3 3.05 1.15a10.6 10.6 0 0 1 5.55 0c2.11-1.44 3.05-1.15 3.05-1.15.61 1.54.23 2.69.11 2.97.72.78 1.15 1.78 1.15 3 0 4.27-2.59 5.21-5.07 5.49.4.35.76 1.02.76 2.06v3.24c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/></svg>
+
+    <p>
+      ✳ &copy; <span data-current-year></span> Fatima Humbatova
+      · Made with a little holiday spirit.
+    </p>
+
+    <a
+      class="about-github"
+      href="https://github.com/FatimaHumbatova/FatimaHumbatova.github.io"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Visit my GitHub repository">
+
+      <svg aria-hidden="true" viewBox="0 0 24 24">
+        <path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.1c-3.1.67-3.76-1.32-3.76-1.32-.5-1.29-1.23-1.63-1.23-1.63-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 .1.67 1.94 3.14 1.38.1-.72.39-1.21.7-1.49-2.47-.28-5.06-1.24-5.06-5.5 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.43.11-2.97 0 0 .94-.3 3.05 1.15a10.6 10.6 0 0 1 5.55 0c2.11-1.44 3.05-1.15 3.05-1.15.61 1.54.23 2.69.11 2.97.72.78 1.15 1.78 1.15 3 0 4.27-2.59 5.21-5.07 5.49.4.35.76 1.02.76 2.06v3.24c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/>
+      </svg>
+
       <span>GitHub</span>
     </a>
+
   </footer>
 
   <script src="js/main.js"></script>
+
   <script>
+    // Automatically display the current year.
     document.querySelectorAll("[data-current-year]").forEach((element) => {
       element.textContent = new Date().getFullYear();
     });
 
-    // A tiny passport game: collect the four interest stamps.
-    const passportStamps = Array.from(document.querySelectorAll(".passport-stamp"));
+    // Interactive passport: collect the four interest stamps.
+    const passportStamps = Array.from(
+      document.querySelectorAll(".passport-stamp")
+    );
+
     const passportCount = document.getElementById("passport-count");
     const passportFill = document.getElementById("passport-progress-fill");
     const passportMessage = document.getElementById("passport-message");
 
     function updatePassport() {
-      const collected = passportStamps.filter((stamp) => stamp.classList.contains("is-stamped")).length;
+      const collected = passportStamps.filter((stamp) =>
+        stamp.classList.contains("is-stamped")
+      ).length;
+
       passportCount.textContent = `${collected} / ${passportStamps.length}`;
-      passportFill.style.width = `${(collected / passportStamps.length) * 100}%`;
-      passportMessage.textContent = collected === passportStamps.length
-        ? "Passport complete! Four little things that make life more fun."
-        : `${passportStamps.length - collected} more stamp${passportStamps.length - collected === 1 ? "" : "s"} to collect.`;
+
+      passportFill.style.width =
+        `${(collected / passportStamps.length) * 100}%`;
+
+      passportMessage.textContent =
+        collected === passportStamps.length
+          ? "Passport complete! Four little things that make life more fun."
+          : `${passportStamps.length - collected} more stamp${passportStamps.length - collected === 1 ? "" : "s"} to collect.`;
     }
 
     passportStamps.forEach((stamp) => {
       stamp.addEventListener("click", () => {
         const isCollected = stamp.classList.toggle("is-stamped");
+
         stamp.setAttribute("aria-pressed", String(isCollected));
+
         updatePassport();
       });
     });
   </script>
+
 </body>
 </html>
