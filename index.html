@@ -6,11 +6,633 @@
   <meta name="description" content="A personal portfolio website.">
   <title>Home | Fatima Humbatova</title>
   <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    /* HOME PAGE — CHRISTMAS EDITION */
+
+    :root {
+      --home-pine: #173f35;
+      --home-pine-dark: #102f29;
+      --home-red: #b7353d;
+      --home-blue: #315d78;
+      --home-cream: #f7f3e9;
+      --home-paper: #fffdf7;
+      --home-gold: #e5c77f;
+      --home-muted: #687a72;
+    }
+
+    body.home-page-body {
+      min-height: 100vh;
+      color: var(--home-pine-dark);
+      background:
+        radial-gradient(circle at 9% 15%, rgba(220, 235, 240, .8), transparent 28%),
+        radial-gradient(circle at 92% 82%, rgba(224, 235, 220, .75), transparent 30%),
+        var(--home-cream);
+      overflow-x: hidden;
+    }
+
+    /* SNOWFALL */
+
+    .home-snowfall {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .home-snowflake {
+      position: absolute;
+      top: -25px;
+      color: rgba(255, 255, 255, .9);
+      text-shadow: 0 0 8px rgba(80, 125, 145, .3);
+      animation: home-snow-fall linear infinite;
+    }
+
+    @keyframes home-snow-fall {
+      from {
+        transform: translate3d(0, -4vh, 0) rotate(0deg);
+      }
+      to {
+        transform: translate3d(24px, 105vh, 0) rotate(300deg);
+      }
+    }
+
+    /* NAVIGATION */
+
+    .home-page-body .site-header {
+      position: relative;
+      z-index: 3;
+      background: var(--home-pine-dark);
+      border: 0;
+      border-bottom: 3px solid var(--home-red);
+      box-shadow: 0 5px 18px rgba(16, 47, 41, .12);
+    }
+
+    .home-page-body .navigation {
+      width: min(100% - 3rem, 68rem);
+      min-height: 4.5rem;
+    }
+
+    .home-page-body .brand {
+      color: var(--home-gold);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.05rem;
+    }
+
+    .home-page-body .brand::before {
+      content: "✦";
+      margin-right: .45rem;
+      color: var(--home-red);
+    }
+
+    .home-page-body .navigation-links a {
+      color: rgba(255, 253, 247, .82);
+      transition: color .2s ease;
+    }
+
+    .home-page-body .navigation-links a:hover,
+    .home-page-body .navigation-links a[aria-current="page"] {
+      color: var(--home-gold);
+    }
+
+    /* CHRISTMAS LIGHTS */
+
+    .home-garland {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: space-around;
+      width: min(850px, 84%);
+      height: 25px;
+      margin: 0 auto;
+      border-top: 2px dashed rgba(23, 63, 53, .32);
+      border-radius: 50%;
+    }
+
+    .home-garland span {
+      width: 9px;
+      height: 12px;
+      margin-top: -2px;
+      border-radius: 45% 45% 55% 55%;
+      background: var(--home-red);
+      box-shadow: 0 0 9px rgba(183, 53, 61, .35);
+      animation: home-twinkle 2.5s ease-in-out infinite alternate;
+    }
+
+    .home-garland span:nth-child(3n) {
+      background: var(--home-gold);
+      box-shadow: 0 0 9px rgba(229, 199, 127, .5);
+      animation-delay: .7s;
+    }
+
+    .home-garland span:nth-child(3n + 2) {
+      background: #7fa9bd;
+      box-shadow: 0 0 9px rgba(127, 169, 189, .45);
+      animation-delay: 1.2s;
+    }
+
+    @keyframes home-twinkle {
+      from { opacity: .58; }
+      to { opacity: 1; }
+    }
+
+    /* MAIN CONTENT */
+
+    .home-page-body .page-content.home-page-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      align-items: stretch;
+      width: min(100% - 3rem, 68rem);
+      padding: clamp(2.5rem, 5vw, 4rem) 0;
+    }
+
+    /* WIDE HORIZONTAL HERO */
+
+    .home-page-body .home-hero {
+      position: relative;
+      isolation: isolate;
+      display: grid;
+      grid-template-columns: minmax(12rem, .8fr) minmax(0, 1.2fr);
+      align-items: center;
+      gap: clamp(2rem, 5vw, 3.5rem);
+      width: 100%;
+      max-width: none;
+      min-height: 0;
+      padding: clamp(2rem, 4vw, 3rem);
+      overflow: hidden;
+      color: var(--home-paper);
+      background:
+        radial-gradient(ellipse at 5% 5%, rgba(127, 169, 189, .16), transparent 35%),
+        linear-gradient(125deg, #173f35 0%, #1b493d 62%, #285464 100%);
+      border: 1px solid rgba(255, 255, 255, .65);
+      border-radius: 10px 30px 10px 30px;
+      box-shadow:
+        8px 9px 0 rgba(183, 53, 61, .12),
+        0 16px 38px rgba(23, 63, 53, .13);
+    }
+
+    .home-page-body .home-hero::before {
+      position: absolute;
+      z-index: -1;
+      top: -130px;
+      right: -105px;
+      width: 300px;
+      aspect-ratio: 1;
+      border: 1px solid rgba(255, 255, 255, .14);
+      border-radius: 50%;
+      box-shadow:
+        0 0 0 24px rgba(255, 255, 255, .025),
+        0 0 0 50px rgba(255, 255, 255, .02);
+      content: "";
+      pointer-events: none;
+    }
+
+    .home-page-body .home-hero::after {
+      position: absolute;
+      z-index: -1;
+      right: 4%;
+      bottom: 2%;
+      color: rgba(245, 235, 208, .11);
+      content: "✳";
+      font-size: 8rem;
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    /* ORIGINAL-SIZE ROUND PHOTO */
+
+    .home-photo-frame {
+      position: relative;
+      width: min(100%, 17rem);
+      aspect-ratio: 1;
+      justify-self: center;
+      padding: 8px;
+      border: 1px solid rgba(229, 199, 127, .85);
+      border-radius: 50%;
+      background: rgba(255, 253, 247, .12);
+      box-shadow:
+        0 0 0 7px rgba(255, 255, 255, .045),
+        0 10px 28px rgba(0, 0, 0, .16);
+    }
+
+    .home-photo-frame::before {
+      position: absolute;
+      top: 5%;
+      right: -3%;
+      z-index: 2;
+      color: var(--home-gold);
+      content: "✦";
+      font-size: 2rem;
+      text-shadow: 0 0 12px rgba(229, 199, 127, .65);
+    }
+
+    .home-photo-frame::after {
+      position: absolute;
+      bottom: 6%;
+      left: -4%;
+      z-index: 2;
+      color: #dcebf0;
+      content: "❄";
+      font-size: 1.6rem;
+      text-shadow: 0 0 10px rgba(220, 235, 240, .6);
+    }
+
+    .home-page-body .profile-photo {
+      display: block;
+      width: 100%;
+      max-width: none;
+      height: 100%;
+      aspect-ratio: 1;
+      border: 4px solid var(--home-paper);
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center;
+      box-shadow: none;
+    }
+
+    /* INTRODUCTION */
+
+    .home-page-body .hero-copy {
+      position: relative;
+      z-index: 2;
+      min-width: 0;
+    }
+
+    .home-welcome-label {
+      display: inline-block;
+      margin: 0 0 1rem;
+      padding: .45rem .75rem;
+      color: #f2dba3;
+      background: rgba(255, 255, 255, .075);
+      border: 1px solid rgba(229, 199, 127, .42);
+      border-radius: 999px;
+      font-size: .68rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .home-page-body .hero-copy > p:not(.home-welcome-label) {
+      max-width: 38rem;
+      margin: 0;
+      color: rgba(255, 253, 247, .92);
+      font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+      line-height: 1.6;
+    }
+
+    .home-actions-rule {
+      width: 90px;
+      height: 2px;
+      margin: 1.15rem 0 0;
+      background: linear-gradient(90deg, var(--home-red), var(--home-gold), transparent);
+    }
+
+    .home-page-body .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .8rem;
+      margin-top: 1.45rem;
+    }
+
+    .home-page-body .home-hero .button {
+      display: inline-flex;
+      min-height: 2.8rem;
+      align-items: center;
+      justify-content: center;
+      padding: .7rem 1.1rem;
+      border: 1px solid transparent;
+      border-radius: 5px 14px 5px 14px;
+      font-size: .9rem;
+      font-weight: 650;
+      text-decoration: none;
+      transition: transform .2s ease, background-color .2s ease, box-shadow .2s ease;
+    }
+
+    .home-page-body .home-hero .button-primary {
+      color: var(--home-pine-dark);
+      background: var(--home-gold);
+      border-color: var(--home-gold);
+    }
+
+    .home-page-body .home-hero .button-primary:hover {
+      color: white;
+      background: var(--home-red);
+      border-color: var(--home-red);
+      transform: translateY(-2px);
+      box-shadow: 0 5px 13px rgba(0, 0, 0, .14);
+    }
+
+    .home-page-body .home-hero .button-secondary {
+      color: var(--home-paper);
+      background: rgba(255, 255, 255, .04);
+      border-color: rgba(255, 255, 255, .45);
+    }
+
+    .home-page-body .home-hero .button-secondary:hover {
+      color: var(--home-pine-dark);
+      background: var(--home-paper);
+      transform: translateY(-2px);
+    }
+
+    .home-page-body .home-hero .button:focus-visible,
+    .home-page-body .navigation a:focus-visible,
+    .home-page-body .github-link:focus-visible {
+      outline: 3px solid var(--home-gold);
+      outline-offset: 3px;
+    }
+
+    /* INTERACTIVE NEW YEAR WISH BOX */
+
+    .home-wish-card {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(230px, .9fr);
+      align-items: center;
+      gap: 1rem 2rem;
+      width: 100%;
+      margin-top: 1.2rem;
+      padding: 1.15rem 1.35rem;
+      background: rgba(255, 253, 247, .9);
+      border: 1px solid rgba(23, 63, 53, .13);
+      border-left: 4px solid var(--home-red);
+      box-shadow: 0 5px 16px rgba(23, 63, 53, .045);
+    }
+
+    .home-wish-kicker {
+      margin: 0 0 .3rem;
+      color: var(--home-red);
+      font-size: .62rem;
+      font-weight: 800;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+
+    .home-wish-copy h2 {
+      margin: 0;
+      color: var(--home-pine);
+      font: 600 1.1rem Georgia, "Times New Roman", serif;
+    }
+
+    .home-wish-copy > p:last-child {
+      margin: .35rem 0 0;
+      color: var(--home-muted);
+      font-size: .76rem;
+      line-height: 1.5;
+    }
+
+    .home-ornaments {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: .8rem;
+    }
+
+    .home-ornament-button {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: .3rem;
+      min-width: 56px;
+      padding: 0;
+      color: var(--home-muted);
+      background: transparent;
+      border: 0;
+      cursor: pointer;
+      font: inherit;
+    }
+
+    .home-ornament-button .ornament-ball {
+      position: relative;
+      display: grid;
+      width: 43px;
+      height: 43px;
+      place-items: center;
+      color: white;
+      background: var(--home-pine);
+      border: 2px solid rgba(255,255,255,.85);
+      border-radius: 50%;
+      box-shadow:
+        0 0 0 1px rgba(23,63,53,.2),
+        0 5px 9px rgba(23,63,53,.13);
+      font-size: 1.1rem;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    .home-ornament-button:nth-child(2) .ornament-ball {
+      background: var(--home-red);
+    }
+
+    .home-ornament-button:nth-child(3) .ornament-ball {
+      background: var(--home-blue);
+    }
+
+    .home-ornament-button .ornament-ball::before {
+      position: absolute;
+      top: -6px;
+      left: 50%;
+      width: 8px;
+      height: 6px;
+      border: 1px solid var(--home-gold);
+      border-bottom: 0;
+      transform: translateX(-50%);
+      content: "";
+    }
+
+    .home-ornament-button small {
+      font-size: .62rem;
+      font-weight: 700;
+      letter-spacing: .04em;
+    }
+
+    .home-ornament-button:hover .ornament-ball,
+    .home-ornament-button[aria-pressed="true"] .ornament-ball {
+      transform: translateY(-4px) scale(1.08);
+      box-shadow:
+        0 0 0 3px rgba(229,199,127,.34),
+        0 7px 13px rgba(23,63,53,.18);
+    }
+
+    .home-ornament-button:focus-visible {
+      outline: 2px solid var(--home-blue);
+      outline-offset: 5px;
+      border-radius: 5px;
+    }
+
+    .home-wish-message {
+      grid-column: 1 / -1;
+      margin: 0;
+      padding-top: .65rem;
+      color: var(--home-blue);
+      border-top: 1px solid rgba(23,63,53,.12);
+      font: italic .9rem/1.5 Georgia, "Times New Roman", serif;
+      text-align: center;
+    }
+
+    /* FOOTER */
+
+    .home-page-body .site-footer {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      min-height: 4.5rem;
+      padding: .9rem max(1.5rem, calc((100% - 68rem) / 2));
+      color: rgba(255, 253, 247, .8);
+      background: var(--home-pine-dark);
+      border: 0;
+      border-top: 3px solid var(--home-red);
+      font-size: .88rem;
+    }
+
+    .home-page-body .site-footer p {
+      margin: 0;
+    }
+
+    .home-page-body .github-link {
+      color: var(--home-gold);
+    }
+
+    .home-page-body .github-link:hover {
+      color: white;
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 760px) {
+      .home-page-body .home-hero {
+        grid-template-columns: minmax(170px, .8fr) minmax(0, 1.2fr);
+        gap: 1.8rem;
+        min-height: 0;
+        padding: 2rem;
+      }
+
+      .home-photo-frame {
+        width: min(100%, 15rem);
+      }
+
+      .home-page-body .hero-copy > p:not(.home-welcome-label) {
+        font-size: clamp(1.15rem, 2.8vw, 1.45rem);
+      }
+
+      .home-wish-card {
+        grid-template-columns: 1fr;
+        gap: .85rem;
+      }
+
+      .home-ornaments {
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .home-page-body .navigation {
+        width: min(100% - 2rem, 68rem);
+        align-items: flex-start;
+        flex-direction: column;
+        justify-content: center;
+        gap: .65rem;
+        padding: .9rem 0;
+      }
+
+      .home-page-body .navigation-links {
+        gap: 1rem;
+      }
+
+      .home-page-body .page-content.home-page-content {
+        width: min(100% - 2rem, 68rem);
+        padding: 1.8rem 0 2.5rem;
+      }
+
+      .home-page-body .home-hero {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        gap: 1.8rem;
+        padding: 2rem 1.35rem;
+        text-align: center;
+      }
+
+      .home-photo-frame {
+        width: min(58vw, 14rem);
+      }
+
+      .home-page-body .hero-copy > p:not(.home-welcome-label) {
+        margin: 0 auto;
+        font-size: 1.2rem;
+      }
+
+      .home-actions-rule {
+        margin-right: auto;
+        margin-left: auto;
+      }
+
+      .home-page-body .hero-actions {
+        justify-content: center;
+        margin-top: 1.2rem;
+      }
+
+      .home-wish-card {
+        text-align: center;
+      }
+
+      .home-wish-copy > p:last-child {
+        max-width: 26rem;
+        margin-right: auto;
+        margin-left: auto;
+      }
+
+      .home-page-body .site-footer {
+        width: 100%;
+        flex-direction: column;
+        justify-content: center;
+        gap: .65rem;
+        padding: 1.1rem 1rem;
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 370px) {
+      .home-page-body .navigation-links {
+        gap: .8rem;
+      }
+
+      .home-page-body .navigation-links a {
+        font-size: .88rem;
+      }
+
+      .home-ornaments {
+        gap: .55rem;
+      }
+
+      .home-ornament-button {
+        min-width: 51px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
 </head>
-<body>
+
+<body class="home-page-body">
+
+  <!-- SNOWFALL -->
+  <div class="home-snowfall" id="homeSnowfall" aria-hidden="true"></div>
+
+  <!-- NAVIGATION -->
   <header class="site-header">
     <nav class="navigation" aria-label="Main navigation">
       <a class="brand" href="index.html">Fatima Humbatova</a>
+
       <div class="navigation-links">
         <a href="index.html" aria-current="page">Home</a>
         <a href="about.html">About</a>
@@ -19,28 +641,144 @@
     </nav>
   </header>
 
-  <main class="page-content">
+  <!-- CHRISTMAS LIGHTS -->
+  <div class="home-garland" aria-hidden="true">
+    <span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span>
+  </div>
+
+  <main class="page-content home-page-content">
+
+    <!-- INTRODUCTION -->
     <section class="home-hero" aria-label="Introduction">
-      <img class="profile-photo" src="images/Fatima.jpeg" alt="Fatima">
+
+      <div class="home-photo-frame">
+        <img class="profile-photo" src="images/Fatima.jpeg" alt="Fatima">
+      </div>
+
       <div class="hero-copy">
-        <p>Hi, I'm Fatima. I'm a first-year student and this is my personal website.</p>
+
+        <p class="home-welcome-label">✦ A little winter magic ✦</p>
+
+        <p>
+          Hi, I'm Fatima. I'm a first-year student and this is my personal website.
+        </p>
+
+        <div class="home-actions-rule" aria-hidden="true"></div>
+
         <div class="hero-actions">
           <a class="button button-primary" href="about.html">About me</a>
           <a class="button button-secondary" href="projects.html">My projects</a>
         </div>
+
       </div>
+    </section>
+
+    <!-- INTERACTIVE NEW YEAR WISH BOX -->
+    <section class="home-wish-card" aria-labelledby="home-wish-title">
+
+      <div class="home-wish-copy">
+        <p class="home-wish-kicker">A tiny New Year ritual</p>
+        <h2 id="home-wish-title">Choose an ornament. Unwrap a wish.</h2>
+        <p>Three little decorations, three lovely thoughts for the year ahead.</p>
+      </div>
+
+      <div class="home-ornaments" role="group" aria-label="Choose a New Year wish">
+
+        <button class="home-ornament-button" type="button" data-wish="explore" aria-pressed="true">
+          <span class="ornament-ball" aria-hidden="true">✈</span>
+          <small>Explore</small>
+        </button>
+
+        <button class="home-ornament-button" type="button" data-wish="create" aria-pressed="false">
+          <span class="ornament-ball" aria-hidden="true">✦</span>
+          <small>Create</small>
+        </button>
+
+        <button class="home-ornament-button" type="button" data-wish="enjoy" aria-pressed="false">
+          <span class="ornament-ball" aria-hidden="true">♡</span>
+          <small>Enjoy</small>
+        </button>
+
+      </div>
+
+      <p class="home-wish-message" id="homeWishMessage" aria-live="polite">
+        May the year ahead bring new places, unexpected discoveries and stories worth keeping.
+      </p>
+
     </section>
   </main>
 
+  <!-- FOOTER -->
   <footer class="site-footer">
+
     <p>&copy; <span data-current-year></span> Fatima Humbatova</p>
-    <a class="github-link" href="https://github.com/FatimaHumbatova/FatimaHumbatova.github.io" aria-label="Visit my GitHub repository">
+
+    <a
+      class="github-link"
+      href="https://github.com/FatimaHumbatova/FatimaHumbatova.github.io"
+      aria-label="Visit my GitHub repository">
+
       <svg aria-hidden="true" viewBox="0 0 24 24" focusable="false">
         <path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.1c-3.1.67-3.76-1.32-3.76-1.32-.5-1.29-1.23-1.63-1.23-1.63-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 .1.67 1.94 3.14 1.38.1-.72.39-1.21.7-1.49-2.47-.28-5.06-1.24-5.06-5.5 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.43.11-2.97 0 0 .94-.3 3.05 1.15a10.6 10.6 0 0 1 5.55 0c2.11-1.44 3.05-1.15 3.05-1.15.61 1.54.23 2.69.11 2.97.72.78 1.15 1.78 1.15 3 0 4.27-2.59 5.21-5.07 5.49.4.35.76 1.02.76 2.06v3.24c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/>
       </svg>
+
       <span>GitHub</span>
     </a>
   </footer>
+
   <script src="js/main.js"></script>
+
+  <script>
+    // Keep the copyright year current.
+    document.querySelectorAll("[data-current-year]").forEach((element) => {
+      element.textContent = new Date().getFullYear();
+    });
+
+    // Generate a subtle snowfall effect.
+    const snowContainer = document.getElementById("homeSnowfall");
+
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    if (!reduceMotion && snowContainer) {
+      for (let i = 0; i < 18; i += 1) {
+        const snowflake = document.createElement("span");
+
+        snowflake.className = "home-snowflake";
+        snowflake.textContent = i % 3 === 0 ? "✦" : "❄";
+        snowflake.style.left = `${Math.random() * 100}%`;
+        snowflake.style.fontSize = `${Math.random() * 8 + 8}px`;
+        snowflake.style.animationDuration = `${Math.random() * 12 + 10}s`;
+        snowflake.style.animationDelay = `${Math.random() * -18}s`;
+
+        snowContainer.appendChild(snowflake);
+      }
+    }
+
+    // Each ornament reveals a different New Year wish.
+    const wishButtons = document.querySelectorAll(".home-ornament-button");
+    const wishMessage = document.getElementById("homeWishMessage");
+
+    const newYearWishes = {
+      explore: "May the year ahead bring new places, unexpected discoveries and stories worth keeping.",
+      create: "May curiosity turn into brave ideas, little experiments and projects you are proud to call your own.",
+      enjoy: "May there be good company, unforgettable matches, delicious food and plenty of reasons to celebrate."
+    };
+
+    wishButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+
+        wishButtons.forEach((item) => {
+          item.setAttribute("aria-pressed", String(item === button));
+        });
+
+        wishMessage.textContent = newYearWishes[button.dataset.wish];
+      });
+    });
+  </script>
+
 </body>
 </html>
