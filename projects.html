@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -250,7 +251,7 @@
       font: italic 1rem Georgia, "Times New Roman", serif !important;
     }
 
-    /* New Year countdown — kept on the Projects page */
+    /* New Year countdown */
     .projects-page-body .countdown {
       width: min(100%,390px);
       margin: 23px auto 0;
@@ -677,10 +678,9 @@
           <figure class="project-media">
             <figcaption>📸 PROJECT PHOTO</figcaption>
             <div class="project-image-frame">
-              <img
-                src="images/project1sekil.jpeg"
-                alt="Breadboard circuit with electronic components"
-                loading="lazy">
+              <img src="images/project1sekil.jpeg"
+                   alt="Breadboard circuit with electronic components"
+                   loading="lazy">
             </div>
           </figure>
 
@@ -690,10 +690,9 @@
                href="https://youtu.be/SjKL0HiQGPk?si=y2c8qZgtimwi8ehO"
                target="_blank"
                rel="noopener noreferrer">
-              <img
-                src="https://img.youtube.com/vi/SjKL0HiQGPk/hqdefault.jpg"
-                alt="Digital Logic Gate Circuit video thumbnail"
-                loading="lazy">
+              <img src="https://img.youtube.com/vi/SjKL0HiQGPk/hqdefault.jpg"
+                   alt="Digital Logic Gate Circuit video thumbnail"
+                   loading="lazy">
               <span class="play-button" aria-hidden="true">▶</span>
               <span class="video-hint">Watch on YouTube</span>
             </a>
@@ -722,10 +721,9 @@
           <figure class="project-media">
             <figcaption>📸 PROJECT PHOTO</figcaption>
             <div class="project-image-frame">
-              <img
-                src="images/project2sekil.jpeg"
-                alt="Students participating in an AI learning workshop"
-                loading="lazy">
+              <img src="images/project2sekil.jpeg"
+                   alt="Students participating in an AI learning workshop"
+                   loading="lazy">
             </div>
           </figure>
 
@@ -735,10 +733,9 @@
                href="https://youtu.be/6NFFU_2gyyg?si=GzSAFaMuERv_vgtH"
                target="_blank"
                rel="noopener noreferrer">
-              <img
-                src="https://img.youtube.com/vi/6NFFU_2gyyg/hqdefault.jpg"
-                alt="Hour of AI workshop video thumbnail"
-                loading="lazy">
+              <img src="https://img.youtube.com/vi/6NFFU_2gyyg/hqdefault.jpg"
+                   alt="Hour of AI workshop video thumbnail"
+                   loading="lazy">
               <span class="play-button" aria-hidden="true">▶</span>
               <span class="video-hint">Watch on YouTube</span>
             </a>
@@ -767,10 +764,9 @@
           <figure class="project-media">
             <figcaption>📸 PROJECT PHOTO</figcaption>
             <div class="project-image-frame">
-              <img
-                src="images/project3sekil.jpeg"
-                alt="LEGO Mindstorms robot and laptop"
-                loading="lazy">
+              <img src="images/project3sekil.jpeg"
+                   alt="LEGO Mindstorms robot and laptop"
+                   loading="lazy">
             </div>
           </figure>
 
@@ -780,10 +776,9 @@
                href="https://youtu.be/-rxAok87Rao?si=ibM04BHkZq76q9xT"
                target="_blank"
                rel="noopener noreferrer">
-              <img
-                src="https://img.youtube.com/vi/-rxAok87Rao/hqdefault.jpg"
-                alt="Autonomous robot video thumbnail"
-                loading="lazy">
+              <img src="https://img.youtube.com/vi/-rxAok87Rao/hqdefault.jpg"
+                   alt="Autonomous robot video thumbnail"
+                   loading="lazy">
               <span class="play-button" aria-hidden="true">▶</span>
               <span class="video-hint">Watch on YouTube</span>
             </a>
@@ -827,21 +822,33 @@
   <script src="js/main.js"></script>
 
   <script>
-    // Generate subtle snowfall, respecting reduced-motion preferences.
+    // Generate beautiful continuous snowfall
     const snowContainer = document.getElementById("projectSnowfall");
+
     const reduceMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
 
     if (!reduceMotion && snowContainer) {
-      for (let i = 0; i < 28; i += 1) {
+      const symbols = ["❄", "❅", "❆", "✦", "✧"];
+
+      for (let i = 0; i < 65; i++) {
         const snowflake = document.createElement("span");
+
         snowflake.className = "project-snowflake";
-        snowflake.textContent = i % 3 === 0 ? "✦" : "❄";
-        snowflake.style.left = `${Math.random() * 100}%`;
-        snowflake.style.fontSize = `${Math.random() * 9 + 8}px`;
-        snowflake.style.animationDuration = `${Math.random() * 12 + 9}s`;
-        snowflake.style.animationDelay = `${Math.random() * -18}s`;
+        snowflake.textContent =
+          symbols[Math.floor(Math.random() * symbols.length)];
+
+        snowflake.style.left = Math.random() * 100 + "%";
+        snowflake.style.fontSize =
+          (Math.random() * 13 + 8) + "px";
+
+        snowflake.style.animationDuration =
+          (Math.random() * 10 + 8) + "s";
+
+        snowflake.style.animationDelay =
+          (Math.random() * -18) + "s";
+
         snowContainer.appendChild(snowflake);
       }
     }
