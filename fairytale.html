@@ -1,11 +1,822 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Fairytale</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Lost Christmas Kingdom 🎄</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+:root {
+    --red: #9d202b;
+    --dark-red: #64131e;
+    --green: #123d30;
+    --gold: #e9bd65;
+    --cream: #fff1d5;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Playfair Display', serif;
+    color: var(--cream);
+    background:
+        radial-gradient(ellipse at top, #315e65 0%, transparent 55%),
+        linear-gradient(145deg, #071e26, #103b32 55%, #071e26);
+    overflow-x: hidden;
+}
+
+/* SNOW */
+
+.snow {
+    position: fixed;
+    top: -20px;
+    color: white;
+    pointer-events: none;
+    z-index: 10;
+    animation: snowfall linear infinite;
+    opacity: .8;
+}
+
+@keyframes snowfall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+
+/* BACKGROUND LIGHTS */
+
+.lights {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    z-index: 11;
+    pointer-events: none;
+}
+
+.lights span {
+    width: 11px;
+    height: 17px;
+    border-radius: 50%;
+    background: #e8c56d;
+    box-shadow: 0 0 15px #f5c75d;
+    animation: glow 1.5s infinite alternate;
+}
+
+.lights span:nth-child(even) {
+    background: #e94b54;
+    box-shadow: 0 0 15px #e94b54;
+    animation-delay: .7s;
+}
+
+@keyframes glow {
+    from { opacity: .4; }
+    to { opacity: 1; }
+}
+
+/* MAIN */
+
+.container {
+    width: min(900px, 92%);
+    min-height: 100vh;
+    margin: auto;
+    padding: 95px 0 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.screen {
+    display: none;
+    width: 100%;
+    text-align: center;
+    animation: appear .7s ease;
+}
+
+.screen.active {
+    display: block;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* PANELS */
+
+.panel {
+    background: linear-gradient(145deg, rgba(255,245,220,.12), rgba(255,255,255,.04));
+    border: 1px solid rgba(233,189,101,.65);
+    border-radius: 24px;
+    padding: 40px 35px;
+    box-shadow: 0 0 35px rgba(0,0,0,.35);
+    backdrop-filter: blur(10px);
+}
+
+h1 {
+    font-family: 'Cinzel', serif;
+    color: var(--gold);
+    font-size: clamp(35px, 7vw, 66px);
+    line-height: 1.2;
+    text-shadow: 0 0 25px rgba(233,189,101,.4);
+}
+
+h2 {
+    font-family: 'Cinzel', serif;
+    color: var(--gold);
+    font-size: clamp(25px, 5vw, 38px);
+    margin-bottom: 22px;
+}
+
+.subtitle {
+    font-size: 19px;
+    margin: 20px 0;
+    line-height: 1.8;
+}
+
+.description {
+    font-size: 17px;
+    line-height: 1.9;
+    margin: 18px auto;
+    max-width: 680px;
+}
+
+.castle {
+    font-size: clamp(85px, 15vw, 145px);
+    margin: 15px 0;
+    filter: drop-shadow(0 0 25px rgba(255,206,106,.5));
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    50% { transform: translateY(-12px); }
+}
+
+/* BUTTONS */
+
+button {
+    font-family: 'Cinzel', serif;
+    cursor: pointer;
+    border: 1px solid var(--gold);
+    border-radius: 35px;
+    padding: 14px 28px;
+    font-size: 14px;
+    font-weight: bold;
+    color: #fff4db;
+    background: linear-gradient(135deg, #b52e38, #741522);
+    box-shadow: 0 5px 0 #4e1119, 0 0 15px rgba(233,189,101,.15);
+    transition: .3s;
+    margin: 9px;
+}
+
+button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 0 #4e1119, 0 0 22px rgba(233,189,101,.4);
+    background: linear-gradient(135deg, #d13c47, #8a1b29);
+}
+
+button:active {
+    transform: translateY(2px);
+}
+
+.start-btn {
+    font-size: 18px;
+    padding: 17px 55px;
+    margin-top: 20px;
+}
+
+.choices {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.choice {
+    background: rgba(15,53,41,.85);
+    border: 1px solid var(--gold);
+    border-radius: 18px;
+    padding: 24px 12px;
+    transition: .3s;
+    cursor: pointer;
+}
+
+.choice:hover {
+    transform: translateY(-7px);
+    background: rgba(155,34,43,.65);
+}
+
+.choice .emoji {
+    font-size: 47px;
+    display: block;
+    margin-bottom: 12px;
+}
+
+.choice h3 {
+    color: var(--gold);
+    font-family: 'Cinzel', serif;
+    font-size: 14px;
+}
+
+.choice p {
+    font-size: 13px;
+    margin-top: 9px;
+    line-height: 1.5;
+}
+
+/* QUESTION */
+
+.question {
+    background: rgba(5,30,27,.7);
+    padding: 27px;
+    border-radius: 18px;
+    margin: 25px auto;
+    max-width: 650px;
+    border: 1px solid rgba(233,189,101,.4);
+}
+
+.question p {
+    font-size: 20px;
+    margin-bottom: 15px;
+    line-height: 1.6;
+}
+
+.answer {
+    display: block;
+    width: 100%;
+    max-width: 400px;
+    margin: 12px auto;
+}
+
+#feedback {
+    min-height: 30px;
+    color: var(--gold);
+    margin: 15px 0;
+    font-size: 17px;
+}
+
+.progress {
+    width: 100%;
+    max-width: 450px;
+    height: 9px;
+    margin: 20px auto;
+    background: rgba(255,255,255,.15);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+#progressBar {
+    width: 0%;
+    height: 100%;
+    background: var(--gold);
+    transition: .5s;
+}
+
+.stats {
+    display: flex;
+    justify-content: center;
+    gap: 35px;
+    margin: 20px 0;
+    color: var(--gold);
+    font-size: 16px;
+}
+
+.reward {
+    font-size: 85px;
+    margin: 20px;
+    animation: float 2s infinite;
+}
+
+.footer {
+    text-align: center;
+    padding: 20px;
+    color: rgba(255,241,213,.55);
+    font-size: 12px;
+}
+
+@media(max-width:650px) {
+    .container {
+        padding-top: 85px;
+    }
+
+    .panel {
+        padding: 28px 17px;
+    }
+
+    .choices {
+        grid-template-columns: 1fr;
+    }
+
+    .choice {
+        padding: 17px;
+    }
+
+    .stats {
+        gap: 15px;
+        font-size: 14px;
+    }
+
+    button {
+        font-size: 12px;
+    }
+}
+</style>
 </head>
+
 <body>
-    <h1>Welcome to My Fairytale World!</h1>
+
+<div class="lights">
+    <span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span>
+</div>
+
+<div class="container">
+
+    <!-- START SCREEN -->
+
+    <section class="screen active" id="start">
+        <div class="panel">
+
+            <div class="castle">🏰</div>
+
+            <h1>The Lost<br>Christmas Kingdom</h1>
+
+            <p class="subtitle">
+                ✨ A magical Christmas adventure awaits... ✨
+            </p>
+
+            <p class="description">
+                Once upon a time, in a kingdom hidden beyond the snowy
+                mountains, Christmas magic disappeared.
+                The golden star that protected the kingdom was lost.
+                Only a brave adventurer can bring the magic back!
+            </p>
+
+            <p style="color:var(--gold); margin-top:20px;">
+                Are you ready for the adventure?
+            </p>
+
+            <button class="start-btn" onclick="startGame()">
+                ✨ START ADVENTURE ✨
+            </button>
+
+        </div>
+    </section>
+
+
+    <!-- STORY SCREEN -->
+
+    <section class="screen" id="story">
+        <div class="panel">
+
+            <div class="castle">🎅🏻</div>
+
+            <h2>A Message from Santa</h2>
+
+            <p class="description">
+                "Welcome, brave traveler! The Christmas star has vanished.
+                Without it, the kingdom will lose its magic forever.
+                You must travel through three mysterious places and
+                collect three magical stars.
+                Your journey begins now!"
+            </p>
+
+            <div class="stats">
+                <span>⭐ Stars: <b id="stars1">0</b>/3</span>
+                <span>🎁 Points: <b id="points1">0</b></span>
+            </div>
+
+            <button onclick="showScreen('paths')">
+                LET'S GO! ➜
+            </button>
+
+        </div>
+    </section>
+
+
+    <!-- PATH SCREEN -->
+
+    <section class="screen" id="paths">
+        <div class="panel">
+
+            <h2>Choose Your Path</h2>
+
+            <p class="description">
+                Three mysterious places are waiting for you.
+                Which one will you explore first?
+            </p>
+
+            <div class="choices">
+
+                <div class="choice" onclick="choosePath('forest')">
+                    <span class="emoji">🌲</span>
+                    <h3>Enchanted Forest</h3>
+                    <p>Follow the glowing lights between the trees.</p>
+                </div>
+
+                <div class="choice" onclick="choosePath('candy')">
+                    <span class="emoji">🍭</span>
+                    <h3>Candy Village</h3>
+                    <p>Discover the secrets of the sweet little village.</p>
+                </div>
+
+                <div class="choice" onclick="choosePath('cave')">
+                    <span class="emoji">❄️</span>
+                    <h3>Frozen Cave</h3>
+                    <p>Enter the mysterious cave of ice.</p>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- CHALLENGE SCREEN -->
+
+    <section class="screen" id="challenge">
+        <div class="panel">
+
+            <div class="stats">
+                <span>⭐ Stars: <b id="stars2">0</b>/3</span>
+                <span>🎁 Points: <b id="points2">0</b></span>
+            </div>
+
+            <h2 id="challengeTitle">Magical Challenge</h2>
+
+            <div class="castle" id="challengeEmoji">🌲</div>
+
+            <p class="description" id="challengeStory"></p>
+
+            <div class="question">
+                <p id="questionText"></p>
+                <div id="answers"></div>
+                <div id="feedback"></div>
+            </div>
+
+            <div class="progress">
+                <div id="progressBar"></div>
+            </div>
+
+            <button id="nextBtn" onclick="nextChallenge()" style="display:none;">
+                CONTINUE ➜
+            </button>
+
+        </div>
+    </section>
+
+
+    <!-- TREASURE SCREEN -->
+
+    <section class="screen" id="treasure">
+        <div class="panel">
+
+            <div class="reward">🎁</div>
+
+            <h2>You Found a Treasure!</h2>
+
+            <p class="description" id="treasureText">
+                A magical star has been added to your collection!
+            </p>
+
+            <div class="stats">
+                <span>⭐ Stars: <b id="stars3">0</b>/3</span>
+                <span>🎁 Points: <b id="points3">0</b></span>
+            </div>
+
+            <button onclick="continueAdventure()">
+                CONTINUE ADVENTURE ➜
+            </button>
+
+        </div>
+    </section>
+
+
+    <!-- FINAL SCREEN -->
+
+    <section class="screen" id="ending">
+        <div class="panel">
+
+            <div class="castle">🎄</div>
+
+            <h1>Congratulations!</h1>
+
+            <p class="subtitle">
+                You saved the Christmas Kingdom!
+            </p>
+
+            <p class="description">
+                The golden star is shining once again.
+                The castle lights are glowing, the snow is sparkling,
+                and Christmas magic has returned!
+                Santa and all the kingdom's people thank you
+                for your bravery.
+            </p>
+
+            <div class="reward">⭐👑⭐</div>
+
+            <h2>Your Final Score</h2>
+
+            <div class="stats">
+                <span>⭐ Stars: <b id="finalStars">0</b>/3</span>
+                <span>🎁 Points: <b id="finalPoints">0</b></span>
+            </div>
+
+            <p id="finalMessage" style="color:var(--gold); margin:20px;"></p>
+
+            <button class="start-btn" onclick="restartGame()">
+                ↻ PLAY AGAIN
+            </button>
+
+        </div>
+    </section>
+
+</div>
+
+<div class="footer">
+    ✨ THE LOST CHRISTMAS KINGDOM ✨
+    <br><br>
+    A magical adventure made with love
+</div>
+
+
+<script>
+
+// SNOW ANIMATION
+
+function createSnow() {
+    const snow = document.createElement("div");
+    snow.className = "snow";
+    snow.innerHTML = Math.random() > 0.5 ? "❄" : "✧";
+
+    snow.style.left = Math.random() * 100 + "vw";
+    snow.style.fontSize = (Math.random() * 15 + 8) + "px";
+    snow.style.animationDuration = (Math.random() * 5 + 5) + "s";
+
+    document.body.appendChild(snow);
+
+    setTimeout(() => snow.remove(), 11000);
+}
+
+setInterval(createSnow, 180);
+
+
+// GAME VARIABLES
+
+let stars = 0;
+let points = 0;
+let completed = [];
+let currentPath = "";
+let answered = false;
+
+
+// SCREEN NAVIGATION
+
+function showScreen(id) {
+    document.querySelectorAll(".screen").forEach(screen => {
+        screen.classList.remove("active");
+    });
+
+    document.getElementById(id).classList.add("active");
+
+    window.scrollTo({top: 0, behavior: "smooth"});
+}
+
+
+// START GAME
+
+function startGame() {
+    stars = 0;
+    points = 0;
+    completed = [];
+
+    updateStats();
+    showScreen("story");
+}
+
+
+// CHALLENGES
+
+const challenges = {
+
+    forest: {
+        title: "The Enchanted Forest",
+        emoji: "🌲",
+        story: "A little elf appears between the snowy trees. He will give you a magical star if you solve his riddle!",
+        question: "Which animal is traditionally associated with pulling Santa's sleigh?",
+        answers: ["Polar Bear", "Reindeer", "Penguin"],
+        correct: 1
+    },
+
+    candy: {
+        title: "The Candy Village",
+        emoji: "🍭",
+        story: "You arrive at a village made of sweets. A gingerbread baker has a question for you!",
+        question: "Which of these is a traditional Christmas decoration?",
+        answers: ["Christmas Wreath", "Beach Umbrella", "Summer Hat"],
+        correct: 0
+    },
+
+    cave: {
+        title: "The Frozen Cave",
+        emoji: "❄️",
+        story: "Inside the frozen cave, an ancient snow guardian protects a magical star. Answer correctly to earn it!",
+        question: "What do people traditionally place at the top of a Christmas tree?",
+        answers: ["A Shoe", "A Star", "A Book"],
+        correct: 1
+    }
+
+};
+
+
+// CHOOSE PATH
+
+function choosePath(path) {
+
+    if (completed.includes(path)) {
+        alert("You have already completed this adventure! Choose another path.");
+        return;
+    }
+
+    currentPath = path;
+
+    const data = challenges[path];
+
+    document.getElementById("challengeTitle").textContent = data.title;
+    document.getElementById("challengeEmoji").textContent = data.emoji;
+    document.getElementById("challengeStory").textContent = data.story;
+    document.getElementById("questionText").textContent = data.question;
+
+    document.getElementById("feedback").textContent = "";
+    document.getElementById("nextBtn").style.display = "none";
+    document.getElementById("progressBar").style.width = "0%";
+
+    answered = false;
+
+    const answersDiv = document.getElementById("answers");
+    answersDiv.innerHTML = "";
+
+    data.answers.forEach((answer, index) => {
+
+        const button = document.createElement("button");
+
+        button.className = "answer";
+        button.textContent = answer;
+
+        button.onclick = () => checkAnswer(index);
+
+        answersDiv.appendChild(button);
+
+    });
+
+    updateStats();
+    showScreen("challenge");
+}
+
+
+// CHECK ANSWER
+
+function checkAnswer(index) {
+
+    if (answered) return;
+
+    answered = true;
+
+    const data = challenges[currentPath];
+    const buttons = document.querySelectorAll("#answers button");
+
+    buttons.forEach(button => button.disabled = true);
+
+    if (index === data.correct) {
+
+        stars++;
+        points += 100;
+
+        document.getElementById("feedback").textContent =
+            "✨ Correct! You earned a magical star!";
+
+        buttons[index].style.background = "#176c48";
+
+        document.getElementById("progressBar").style.width = "100%";
+
+    } else {
+
+        points += 20;
+
+        document.getElementById("feedback").textContent =
+            "Not quite! You can still continue your adventure.";
+
+        buttons[data.correct].style.background = "#176c48";
+
+    }
+
+    completed.push(currentPath);
+
+    updateStats();
+
+    document.getElementById("nextBtn").style.display = "inline-block";
+
+}
+
+
+// UPDATE SCORES
+
+function updateStats() {
+
+    ["stars1", "stars2", "stars3"].forEach(id => {
+        document.getElementById(id).textContent = stars;
+    });
+
+    ["points1", "points2", "points3"].forEach(id => {
+        document.getElementById(id).textContent = points;
+    });
+
+}
+
+
+// NEXT CHALLENGE
+
+function nextChallenge() {
+
+    document.getElementById("treasureText").textContent =
+        stars > 0
+        ? "You discovered a magical star! Your collection is growing. Keep going!"
+        : "You discovered a new part of the kingdom. Keep trying to collect the magical stars!";
+
+    updateStats();
+    showScreen("treasure");
+
+}
+
+
+// CONTINUE ADVENTURE
+
+function continueAdventure() {
+
+    if (completed.length === 3) {
+        finishGame();
+    } else {
+        showScreen("paths");
+    }
+
+}
+
+
+// FINISH GAME
+
+function finishGame() {
+
+    document.getElementById("finalStars").textContent = stars;
+    document.getElementById("finalPoints").textContent = points;
+
+    if (stars === 3) {
+        document.getElementById("finalMessage").textContent =
+            "🏆 Perfect! You are the Guardian of Christmas Magic!";
+    } else if (stars > 0) {
+        document.getElementById("finalMessage").textContent =
+            "✨ Wonderful adventure! You brought magic back to the kingdom!";
+    } else {
+        document.getElementById("finalMessage").textContent =
+            "🎄 You completed your journey! Every adventurer deserves a second chance.";
+    }
+
+    showScreen("ending");
+
+}
+
+
+// RESTART
+
+function restartGame() {
+
+    stars = 0;
+    points = 0;
+    completed = [];
+
+    updateStats();
+
+    showScreen("start");
+
+}
+
+</script>
+
 </body>
 </html>
