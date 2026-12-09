@@ -8,6 +8,8 @@
   <link rel="stylesheet" href="css/style.css">
 
   <style>
+    /* HOME PAGE — CHRISTMAS EDITION */
+
     :root {
       --home-pine: #173f35;
       --home-pine-dark: #102f29;
@@ -48,8 +50,12 @@
     }
 
     @keyframes home-snow-fall {
-      from { transform: translate3d(0, -4vh, 0) rotate(0deg); }
-      to { transform: translate3d(24px, 105vh, 0) rotate(300deg); }
+      from {
+        transform: translate3d(0, -4vh, 0) rotate(0deg);
+      }
+      to {
+        transform: translate3d(24px, 105vh, 0) rotate(300deg);
+      }
     }
 
     /* NAVIGATION */
@@ -131,29 +137,32 @@
       to { opacity: 1; }
     }
 
-    /* MAIN HERO */
+    /* MAIN CONTENT */
 
     .home-page-body .page-content.home-page-content {
       position: relative;
       z-index: 2;
       display: flex;
       flex: 1;
-      align-items: center;
+      flex-direction: column;
+      align-items: stretch;
       width: min(100% - 3rem, 68rem);
       padding: clamp(2.5rem, 5vw, 4rem) 0;
     }
+
+    /* WIDE HORIZONTAL HERO */
 
     .home-page-body .home-hero {
       position: relative;
       isolation: isolate;
       display: grid;
-      grid-template-columns: minmax(18rem, .9fr) minmax(0, 1.1fr);
+      grid-template-columns: minmax(12rem, .8fr) minmax(0, 1.2fr);
       align-items: center;
-      gap: clamp(2.5rem, 5vw, 4rem);
+      gap: clamp(2rem, 5vw, 3.5rem);
       width: 100%;
       max-width: none;
-      min-height: 465px;
-      padding: clamp(2.75rem, 5vw, 4rem);
+      min-height: 0;
+      padding: clamp(2rem, 4vw, 3rem);
       overflow: hidden;
       color: var(--home-paper);
       background:
@@ -161,8 +170,9 @@
         linear-gradient(125deg, #173f35 0%, #1b493d 62%, #285464 100%);
       border: 1px solid rgba(255, 255, 255, .65);
       border-radius: 10px 30px 10px 30px;
-      box-shadow: 8px 9px 0 rgba(183, 53, 61, .12),
-                  0 16px 38px rgba(23, 63, 53, .13);
+      box-shadow:
+        8px 9px 0 rgba(183, 53, 61, .12),
+        0 16px 38px rgba(23, 63, 53, .13);
     }
 
     .home-page-body .home-hero::before {
@@ -193,11 +203,11 @@
       pointer-events: none;
     }
 
-    /* BIGGER CIRCULAR PHOTO */
+    /* ORIGINAL-SIZE ROUND PHOTO */
 
     .home-photo-frame {
       position: relative;
-      width: min(100%, 21.5rem);
+      width: min(100%, 17rem);
       aspect-ratio: 1;
       justify-self: center;
       padding: 8px;
@@ -266,8 +276,6 @@
       text-transform: uppercase;
     }
 
-    /* ORIGINAL TEXT SIZE */
-
     .home-page-body .hero-copy > p:not(.home-welcome-label) {
       max-width: 38rem;
       margin: 0;
@@ -301,8 +309,7 @@
       font-size: .9rem;
       font-weight: 650;
       text-decoration: none;
-      transition: transform .2s ease, background-color .2s ease,
-                  box-shadow .2s ease;
+      transition: transform .2s ease, background-color .2s ease, box-shadow .2s ease;
     }
 
     .home-page-body .home-hero .button-primary {
@@ -338,7 +345,7 @@
       outline-offset: 3px;
     }
 
-    /* INTERACTIVE NEW YEAR WISHES */
+    /* INTERACTIVE NEW YEAR WISH BOX */
 
     .home-wish-card {
       display: grid;
@@ -407,8 +414,9 @@
       background: var(--home-pine);
       border: 2px solid rgba(255,255,255,.85);
       border-radius: 50%;
-      box-shadow: 0 0 0 1px rgba(23,63,53,.2),
-                  0 5px 9px rgba(23,63,53,.13);
+      box-shadow:
+        0 0 0 1px rgba(23,63,53,.2),
+        0 5px 9px rgba(23,63,53,.13);
       font-size: 1.1rem;
       transition: transform .2s ease, box-shadow .2s ease;
     }
@@ -442,8 +450,9 @@
     .home-ornament-button:hover .ornament-ball,
     .home-ornament-button[aria-pressed="true"] .ornament-ball {
       transform: translateY(-4px) scale(1.08);
-      box-shadow: 0 0 0 3px rgba(229,199,127,.34),
-                  0 7px 13px rgba(23,63,53,.18);
+      box-shadow:
+        0 0 0 3px rgba(229,199,127,.34),
+        0 7px 13px rgba(23,63,53,.18);
     }
 
     .home-ornament-button:focus-visible {
@@ -489,18 +498,18 @@
       color: white;
     }
 
-    /* RESPONSIVE DESIGN */
+    /* RESPONSIVE */
 
     @media (max-width: 760px) {
       .home-page-body .home-hero {
-        grid-template-columns: minmax(190px, .85fr) minmax(0, 1.15fr);
+        grid-template-columns: minmax(170px, .8fr) minmax(0, 1.2fr);
         gap: 1.8rem;
-        min-height: 420px;
-        padding: 2.25rem;
+        min-height: 0;
+        padding: 2rem;
       }
 
       .home-photo-frame {
-        width: min(100%, 18rem);
+        width: min(100%, 15rem);
       }
 
       .home-page-body .hero-copy > p:not(.home-welcome-label) {
@@ -545,7 +554,7 @@
       }
 
       .home-photo-frame {
-        width: min(68vw, 16rem);
+        width: min(58vw, 14rem);
       }
 
       .home-page-body .hero-copy > p:not(.home-welcome-label) {
@@ -632,7 +641,7 @@
     </nav>
   </header>
 
-  <!-- CHRISTMAS GARLAND -->
+  <!-- CHRISTMAS LIGHTS -->
   <div class="home-garland" aria-hidden="true">
     <span></span><span></span><span></span><span></span>
     <span></span><span></span><span></span><span></span>
@@ -666,7 +675,7 @@
       </div>
     </section>
 
-    <!-- INTERACTIVE NEW YEAR WISHES -->
+    <!-- INTERACTIVE NEW YEAR WISH BOX -->
     <section class="home-wish-card" aria-labelledby="home-wish-title">
 
       <div class="home-wish-copy">
@@ -722,7 +731,7 @@
   <script src="js/main.js"></script>
 
   <script>
-    // Update the copyright year automatically.
+    // Keep the copyright year current.
     document.querySelectorAll("[data-current-year]").forEach((element) => {
       element.textContent = new Date().getFullYear();
     });
@@ -749,7 +758,7 @@
       }
     }
 
-    // Each ornament reveals a different wish for the year ahead.
+    // Each ornament reveals a different New Year wish.
     const wishButtons = document.querySelectorAll(".home-ornament-button");
     const wishMessage = document.getElementById("homeWishMessage");
 
