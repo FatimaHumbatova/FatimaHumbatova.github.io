@@ -406,10 +406,11 @@ h1 {
   display: grid;
   grid-template-columns: 2rem minmax(0, 1fr);
   align-items: start;
-  gap: 1.25rem;
+  column-gap: 1.5rem;
+  row-gap: 0.5rem;
   width: 100%;
   min-width: 0;
-  padding-bottom: 2.5rem;
+  padding-bottom: 3rem;
   box-sizing: border-box;
 }
 
@@ -483,7 +484,7 @@ h1 {
   margin: 0;
   color: #65758a;
   font-size: 0.98rem;
-  line-height: 1.8;
+  line-height: 1.9;
   overflow-wrap: break-word;
   word-break: normal;
   white-space: normal;
