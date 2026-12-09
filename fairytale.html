@@ -4,817 +4,1199 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Lost Christmas Kingdom 🎄</title>
+<title>Snowy Adventure: The Lost Stars</title>
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Nunito:wght@400;700;800&display=swap');
 
-:root {
-    --red: #9d202b;
-    --dark-red: #64131e;
-    --green: #123d30;
-    --gold: #e9bd65;
-    --cream: #fff1d5;
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+    background:#081d2b;
+    color:white;
+    font-family:Nunito,sans-serif;
+    overflow-x:hidden;
 }
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+header{
+    text-align:center;
+    padding:22px 10px 15px;
 }
 
-body {
-    min-height: 100vh;
-    font-family: 'Playfair Display', serif;
-    color: var(--cream);
-    background:
-        radial-gradient(ellipse at top, #315e65 0%, transparent 55%),
-        linear-gradient(145deg, #071e26, #103b32 55%, #071e26);
-    overflow-x: hidden;
+h1{
+    font-family:Cinzel,serif;
+    color:#f4d48b;
+    font-size:clamp(23px,5vw,39px);
+    text-shadow:0 0 20px #d7a74c;
 }
 
-/* SNOW */
-
-.snow {
-    position: fixed;
-    top: -20px;
-    color: white;
-    pointer-events: none;
-    z-index: 10;
-    animation: snowfall linear infinite;
-    opacity: .8;
+header p{
+    color:#c3dce5;
+    letter-spacing:3px;
+    font-size:11px;
+    margin-top:7px;
 }
 
-@keyframes snowfall {
-    to {
-        transform: translateY(110vh) rotate(360deg);
-    }
+.game{
+    width:min(1050px,96%);
+    margin:auto;
+    padding-bottom:30px;
 }
 
-/* BACKGROUND LIGHTS */
-
-.lights {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    display: flex;
-    justify-content: space-around;
-    z-index: 11;
-    pointer-events: none;
+.hud{
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:10px;
+    background:#123b3a;
+    border:1px solid #c5a45d;
+    border-radius:12px;
+    padding:12px 16px;
+    margin-bottom:12px;
 }
 
-.lights span {
-    width: 11px;
-    height: 17px;
-    border-radius: 50%;
-    background: #e8c56d;
-    box-shadow: 0 0 15px #f5c75d;
-    animation: glow 1.5s infinite alternate;
+.hud span{
+    color:#f5d68b;
+    font-weight:800;
+    font-size:14px;
 }
 
-.lights span:nth-child(even) {
-    background: #e94b54;
-    box-shadow: 0 0 15px #e94b54;
-    animation-delay: .7s;
+.gamebox{
+    position:relative;
+    overflow:hidden;
+    border:3px solid #c9a65e;
+    border-radius:15px;
+    background:#173d4a;
+    box-shadow:0 0 35px #0009;
 }
 
-@keyframes glow {
-    from { opacity: .4; }
-    to { opacity: 1; }
+canvas{
+    display:block;
+    width:100%;
+    height:auto;
+    touch-action:none;
 }
 
-/* MAIN */
-
-.container {
-    width: min(900px, 92%);
-    min-height: 100vh;
-    margin: auto;
-    padding: 95px 0 55px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+.overlay{
+    position:absolute;
+    inset:0;
+    z-index:5;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:18px;
+    background:#071b25df;
+    backdrop-filter:blur(7px);
 }
 
-.screen {
-    display: none;
-    width: 100%;
-    text-align: center;
-    animation: appear .7s ease;
+.overlay.hidden{display:none}
+
+.dialog{
+    width:min(540px,100%);
+    background:linear-gradient(145deg,#17483e,#102b39);
+    border:1px solid #e6c574;
+    border-radius:20px;
+    padding:28px 22px;
+    text-align:center;
+    box-shadow:0 0 35px #d8ad5140;
 }
 
-.screen.active {
-    display: block;
+.dialog .icon{
+    font-size:65px;
+    margin-bottom:12px;
 }
 
-@keyframes appear {
-    from {
-        opacity: 0;
-        transform: translateY(20px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+.dialog h2{
+    font-family:Cinzel,serif;
+    color:#f5d68b;
+    font-size:clamp(22px,4vw,32px);
+    margin-bottom:14px;
 }
 
-/* PANELS */
-
-.panel {
-    background: linear-gradient(145deg, rgba(255,245,220,.12), rgba(255,255,255,.04));
-    border: 1px solid rgba(233,189,101,.65);
-    border-radius: 24px;
-    padding: 40px 35px;
-    box-shadow: 0 0 35px rgba(0,0,0,.35);
-    backdrop-filter: blur(10px);
+.dialog p{
+    line-height:1.8;
+    color:#e1e9e8;
+    font-size:14px;
+    margin-bottom:20px;
 }
 
-h1 {
-    font-family: 'Cinzel', serif;
-    color: var(--gold);
-    font-size: clamp(35px, 7vw, 66px);
-    line-height: 1.2;
-    text-shadow: 0 0 25px rgba(233,189,101,.4);
+button{
+    border:1px solid #f0d18a;
+    border-radius:30px;
+    background:linear-gradient(135deg,#b72e3b,#721522);
+    color:white;
+    font-weight:800;
+    padding:12px 25px;
+    cursor:pointer;
+    font-family:Nunito,sans-serif;
+    transition:.2s;
 }
 
-h2 {
-    font-family: 'Cinzel', serif;
-    color: var(--gold);
-    font-size: clamp(25px, 5vw, 38px);
-    margin-bottom: 22px;
+button:hover{
+    transform:translateY(-3px);
+    box-shadow:0 0 20px #e9bd6a66;
 }
 
-.subtitle {
-    font-size: 19px;
-    margin: 20px 0;
-    line-height: 1.8;
+.status{
+    min-height:28px;
+    text-align:center;
+    color:#f2d58d;
+    padding:10px;
+    font-size:14px;
 }
 
-.description {
-    font-size: 17px;
-    line-height: 1.9;
-    margin: 18px auto;
-    max-width: 680px;
+.controls{
+    display:flex;
+    justify-content:center;
+    margin:12px auto;
 }
 
-.castle {
-    font-size: clamp(85px, 15vw, 145px);
-    margin: 15px 0;
-    filter: drop-shadow(0 0 25px rgba(255,206,106,.5));
-    animation: float 3s ease-in-out infinite;
+.pad{
+    display:grid;
+    grid-template-columns:repeat(3,52px);
+    grid-template-rows:repeat(2,45px);
+    gap:5px;
 }
 
-@keyframes float {
-    50% { transform: translateY(-12px); }
+.pad button{
+    padding:5px;
+    border-radius:10px;
+    background:#16453e;
+    font-size:19px;
+    touch-action:none;
+    user-select:none;
 }
 
-/* BUTTONS */
+.up{grid-column:2}
+.left{grid-column:1;grid-row:2}
+.down{grid-column:2;grid-row:2}
+.right{grid-column:3;grid-row:2}
 
-button {
-    font-family: 'Cinzel', serif;
-    cursor: pointer;
-    border: 1px solid var(--gold);
-    border-radius: 35px;
-    padding: 14px 28px;
-    font-size: 14px;
-    font-weight: bold;
-    color: #fff4db;
-    background: linear-gradient(135deg, #b52e38, #741522);
-    box-shadow: 0 5px 0 #4e1119, 0 0 15px rgba(233,189,101,.15);
-    transition: .3s;
-    margin: 9px;
+.hint{
+    text-align:center;
+    color:#a9c6d0;
+    font-size:12px;
+    margin:12px;
 }
 
-button:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 8px 0 #4e1119, 0 0 22px rgba(233,189,101,.4);
-    background: linear-gradient(135deg, #d13c47, #8a1b29);
-}
-
-button:active {
-    transform: translateY(2px);
-}
-
-.start-btn {
-    font-size: 18px;
-    padding: 17px 55px;
-    margin-top: 20px;
-}
-
-.choices {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 15px;
-    margin-top: 30px;
-}
-
-.choice {
-    background: rgba(15,53,41,.85);
-    border: 1px solid var(--gold);
-    border-radius: 18px;
-    padding: 24px 12px;
-    transition: .3s;
-    cursor: pointer;
-}
-
-.choice:hover {
-    transform: translateY(-7px);
-    background: rgba(155,34,43,.65);
-}
-
-.choice .emoji {
-    font-size: 47px;
-    display: block;
-    margin-bottom: 12px;
-}
-
-.choice h3 {
-    color: var(--gold);
-    font-family: 'Cinzel', serif;
-    font-size: 14px;
-}
-
-.choice p {
-    font-size: 13px;
-    margin-top: 9px;
-    line-height: 1.5;
-}
-
-/* QUESTION */
-
-.question {
-    background: rgba(5,30,27,.7);
-    padding: 27px;
-    border-radius: 18px;
-    margin: 25px auto;
-    max-width: 650px;
-    border: 1px solid rgba(233,189,101,.4);
-}
-
-.question p {
-    font-size: 20px;
-    margin-bottom: 15px;
-    line-height: 1.6;
-}
-
-.answer {
-    display: block;
-    width: 100%;
-    max-width: 400px;
-    margin: 12px auto;
-}
-
-#feedback {
-    min-height: 30px;
-    color: var(--gold);
-    margin: 15px 0;
-    font-size: 17px;
-}
-
-.progress {
-    width: 100%;
-    max-width: 450px;
-    height: 9px;
-    margin: 20px auto;
-    background: rgba(255,255,255,.15);
-    border-radius: 20px;
-    overflow: hidden;
-}
-
-#progressBar {
-    width: 0%;
-    height: 100%;
-    background: var(--gold);
-    transition: .5s;
-}
-
-.stats {
-    display: flex;
-    justify-content: center;
-    gap: 35px;
-    margin: 20px 0;
-    color: var(--gold);
-    font-size: 16px;
-}
-
-.reward {
-    font-size: 85px;
-    margin: 20px;
-    animation: float 2s infinite;
-}
-
-.footer {
-    text-align: center;
-    padding: 20px;
-    color: rgba(255,241,213,.55);
-    font-size: 12px;
-}
-
-@media(max-width:650px) {
-    .container {
-        padding-top: 85px;
-    }
-
-    .panel {
-        padding: 28px 17px;
-    }
-
-    .choices {
-        grid-template-columns: 1fr;
-    }
-
-    .choice {
-        padding: 17px;
-    }
-
-    .stats {
-        gap: 15px;
-        font-size: 14px;
-    }
-
-    button {
-        font-size: 12px;
-    }
+@media(min-width:700px){
+    .controls{display:none}
 }
 </style>
 </head>
 
 <body>
 
-<div class="lights">
-    <span></span><span></span><span></span><span></span>
-    <span></span><span></span><span></span><span></span>
-    <span></span><span></span><span></span><span></span>
+<header>
+<h1>❄ Snowy Adventure ❄</h1>
+<p>THE LOST STARS · CHRISTMAS EDITION</p>
+</header>
+
+<div class="game">
+
+<div class="hud">
+    <span>⭐ STARS: <b id="score">0 / 5</b></span>
+    <span>❤️ LIVES: <b id="lives">♥ ♥ ♥</b></span>
+    <span>🏰 <b id="location">Snowy Village</b></span>
+    <button onclick="pauseGame()">Ⅱ PAUSE</button>
 </div>
 
-<div class="container">
+<div class="gamebox">
 
-    <!-- START SCREEN -->
+<canvas id="game" width="960" height="600"></canvas>
 
-    <section class="screen active" id="start">
-        <div class="panel">
+<div class="overlay" id="intro">
+    <div class="dialog">
+        <div class="icon">🏰</div>
+        <h2>Snowy Adventure</h2>
+        <p>
+        The Christmas Kingdom has lost its five magical stars.
+        The entire kingdom is covered in snow and the castle
+        has fallen asleep.<br><br>
+        Your adventure begins in a little snowy village.
+        Explore the world, collect the stars and discover
+        the secret of Christmas magic!
+        </p>
+        <button onclick="startGame()">START ADVENTURE ✨</button>
+    </div>
+</div>
 
-            <div class="castle">🏰</div>
+<div class="overlay hidden" id="pause">
+    <div class="dialog">
+        <div class="icon">❄️</div>
+        <h2>Adventure Paused</h2>
+        <p>Your adventure is waiting for you!</p>
+        <button onclick="resumeGame()">CONTINUE</button>
+    </div>
+</div>
 
-            <h1>The Lost<br>Christmas Kingdom</h1>
-
-            <p class="subtitle">
-                ✨ A magical Christmas adventure awaits... ✨
-            </p>
-
-            <p class="description">
-                Once upon a time, in a kingdom hidden beyond the snowy
-                mountains, Christmas magic disappeared.
-                The golden star that protected the kingdom was lost.
-                Only a brave adventurer can bring the magic back!
-            </p>
-
-            <p style="color:var(--gold); margin-top:20px;">
-                Are you ready for the adventure?
-            </p>
-
-            <button class="start-btn" onclick="startGame()">
-                ✨ START ADVENTURE ✨
-            </button>
-
-        </div>
-    </section>
-
-
-    <!-- STORY SCREEN -->
-
-    <section class="screen" id="story">
-        <div class="panel">
-
-            <div class="castle">🎅🏻</div>
-
-            <h2>A Message from Santa</h2>
-
-            <p class="description">
-                "Welcome, brave traveler! The Christmas star has vanished.
-                Without it, the kingdom will lose its magic forever.
-                You must travel through three mysterious places and
-                collect three magical stars.
-                Your journey begins now!"
-            </p>
-
-            <div class="stats">
-                <span>⭐ Stars: <b id="stars1">0</b>/3</span>
-                <span>🎁 Points: <b id="points1">0</b></span>
-            </div>
-
-            <button onclick="showScreen('paths')">
-                LET'S GO! ➜
-            </button>
-
-        </div>
-    </section>
-
-
-    <!-- PATH SCREEN -->
-
-    <section class="screen" id="paths">
-        <div class="panel">
-
-            <h2>Choose Your Path</h2>
-
-            <p class="description">
-                Three mysterious places are waiting for you.
-                Which one will you explore first?
-            </p>
-
-            <div class="choices">
-
-                <div class="choice" onclick="choosePath('forest')">
-                    <span class="emoji">🌲</span>
-                    <h3>Enchanted Forest</h3>
-                    <p>Follow the glowing lights between the trees.</p>
-                </div>
-
-                <div class="choice" onclick="choosePath('candy')">
-                    <span class="emoji">🍭</span>
-                    <h3>Candy Village</h3>
-                    <p>Discover the secrets of the sweet little village.</p>
-                </div>
-
-                <div class="choice" onclick="choosePath('cave')">
-                    <span class="emoji">❄️</span>
-                    <h3>Frozen Cave</h3>
-                    <p>Enter the mysterious cave of ice.</p>
-                </div>
-
-            </div>
-
-        </div>
-    </section>
-
-
-    <!-- CHALLENGE SCREEN -->
-
-    <section class="screen" id="challenge">
-        <div class="panel">
-
-            <div class="stats">
-                <span>⭐ Stars: <b id="stars2">0</b>/3</span>
-                <span>🎁 Points: <b id="points2">0</b></span>
-            </div>
-
-            <h2 id="challengeTitle">Magical Challenge</h2>
-
-            <div class="castle" id="challengeEmoji">🌲</div>
-
-            <p class="description" id="challengeStory"></p>
-
-            <div class="question">
-                <p id="questionText"></p>
-                <div id="answers"></div>
-                <div id="feedback"></div>
-            </div>
-
-            <div class="progress">
-                <div id="progressBar"></div>
-            </div>
-
-            <button id="nextBtn" onclick="nextChallenge()" style="display:none;">
-                CONTINUE ➜
-            </button>
-
-        </div>
-    </section>
-
-
-    <!-- TREASURE SCREEN -->
-
-    <section class="screen" id="treasure">
-        <div class="panel">
-
-            <div class="reward">🎁</div>
-
-            <h2>You Found a Treasure!</h2>
-
-            <p class="description" id="treasureText">
-                A magical star has been added to your collection!
-            </p>
-
-            <div class="stats">
-                <span>⭐ Stars: <b id="stars3">0</b>/3</span>
-                <span>🎁 Points: <b id="points3">0</b></span>
-            </div>
-
-            <button onclick="continueAdventure()">
-                CONTINUE ADVENTURE ➜
-            </button>
-
-        </div>
-    </section>
-
-
-    <!-- FINAL SCREEN -->
-
-    <section class="screen" id="ending">
-        <div class="panel">
-
-            <div class="castle">🎄</div>
-
-            <h1>Congratulations!</h1>
-
-            <p class="subtitle">
-                You saved the Christmas Kingdom!
-            </p>
-
-            <p class="description">
-                The golden star is shining once again.
-                The castle lights are glowing, the snow is sparkling,
-                and Christmas magic has returned!
-                Santa and all the kingdom's people thank you
-                for your bravery.
-            </p>
-
-            <div class="reward">⭐👑⭐</div>
-
-            <h2>Your Final Score</h2>
-
-            <div class="stats">
-                <span>⭐ Stars: <b id="finalStars">0</b>/3</span>
-                <span>🎁 Points: <b id="finalPoints">0</b></span>
-            </div>
-
-            <p id="finalMessage" style="color:var(--gold); margin:20px;"></p>
-
-            <button class="start-btn" onclick="restartGame()">
-                ↻ PLAY AGAIN
-            </button>
-
-        </div>
-    </section>
+<div class="overlay hidden" id="ending">
+    <div class="dialog">
+        <div class="icon">🎄</div>
+        <h2>The Christmas Miracle!</h2>
+        <p>
+        The castle gates open slowly...<br><br>
+        Inside, Santa is waiting with a golden box.<br><br>
+        "You found the stars, but there is something
+        you don't know. Every star represents a little
+        act of kindness. Together, they create the magic
+        of Christmas."<br><br>
+        Santa opens the box. Inside is a special golden
+        star with your name on it!<br><br>
+        You are now the Guardian of Christmas!<br><br>
+        <b>MERRY CHRISTMAS! ❤️</b>
+        </p>
+        <button onclick="restartGame()">PLAY AGAIN ↻</button>
+    </div>
+</div>
 
 </div>
 
-<div class="footer">
-    ✨ THE LOST CHRISTMAS KINGDOM ✨
-    <br><br>
-    A magical adventure made with love
+<div class="status" id="message">
+Collect five stars and reach the magical castle!
+</div>
+
+<div class="controls">
+    <div class="pad">
+        <button class="up" data-key="arrowup">▲</button>
+        <button class="left" data-key="arrowleft">◀</button>
+        <button class="down" data-key="arrowdown">▼</button>
+        <button class="right" data-key="arrowright">▶</button>
+    </div>
+</div>
+
+<p class="hint">
+Use W A S D or ARROW KEYS to move · ESC to pause
+<br>On mobile, use the direction buttons.
+</p>
+
 </div>
 
 
 <script>
 
-// SNOW ANIMATION
+// =================================
+// CANVAS AND GAME SETTINGS
+// =================================
 
-function createSnow() {
-    const snow = document.createElement("div");
-    snow.className = "snow";
-    snow.innerHTML = Math.random() > 0.5 ? "❄" : "✧";
+const canvas=document.getElementById("game");
+const ctx=canvas.getContext("2d");
 
-    snow.style.left = Math.random() * 100 + "vw";
-    snow.style.fontSize = (Math.random() * 15 + 8) + "px";
-    snow.style.animationDuration = (Math.random() * 5 + 5) + "s";
+const W=960,H=600;
+const WORLD_W=1900,WORLD_H=1500;
 
-    document.body.appendChild(snow);
+let running=false;
+let paused=false;
+let finished=false;
 
-    setTimeout(() => snow.remove(), 11000);
-}
+let score=0;
+let lives=3;
+let time=0;
+let lastTime=0;
 
-setInterval(createSnow, 180);
+let camera={x:0,y:0};
+let keys={};
 
-
-// GAME VARIABLES
-
-let stars = 0;
-let points = 0;
-let completed = [];
-let currentPath = "";
-let answered = false;
-
-
-// SCREEN NAVIGATION
-
-function showScreen(id) {
-    document.querySelectorAll(".screen").forEach(screen => {
-        screen.classList.remove("active");
-    });
-
-    document.getElementById(id).classList.add("active");
-
-    window.scrollTo({top: 0, behavior: "smooth"});
-}
-
-
-// START GAME
-
-function startGame() {
-    stars = 0;
-    points = 0;
-    completed = [];
-
-    updateStats();
-    showScreen("story");
-}
-
-
-// CHALLENGES
-
-const challenges = {
-
-    forest: {
-        title: "The Enchanted Forest",
-        emoji: "🌲",
-        story: "A little elf appears between the snowy trees. He will give you a magical star if you solve his riddle!",
-        question: "Which animal is traditionally associated with pulling Santa's sleigh?",
-        answers: ["Polar Bear", "Reindeer", "Penguin"],
-        correct: 1
-    },
-
-    candy: {
-        title: "The Candy Village",
-        emoji: "🍭",
-        story: "You arrive at a village made of sweets. A gingerbread baker has a question for you!",
-        question: "Which of these is a traditional Christmas decoration?",
-        answers: ["Christmas Wreath", "Beach Umbrella", "Summer Hat"],
-        correct: 0
-    },
-
-    cave: {
-        title: "The Frozen Cave",
-        emoji: "❄️",
-        story: "Inside the frozen cave, an ancient snow guardian protects a magical star. Answer correctly to earn it!",
-        question: "What do people traditionally place at the top of a Christmas tree?",
-        answers: ["A Shoe", "A Star", "A Book"],
-        correct: 1
-    }
-
+const player={
+    x:130,
+    y:150,
+    speed:245,
+    moving:false,
+    walk:0,
+    facing:0,
+    invincible:0
 };
 
+// =================================
+// WORLD OBJECTS
+// =================================
 
-// CHOOSE PATH
+const stars=[
+    {x:400,y:250,found:false},
+    {x:800,y:480,found:false},
+    {x:1250,y:270,found:false},
+    {x:1450,y:950,found:false},
+    {x:480,y:1120,found:false}
+];
 
-function choosePath(path) {
+const trees=[];
 
-    if (completed.includes(path)) {
-        alert("You have already completed this adventure! Choose another path.");
-        return;
+function createTrees(){
+
+    trees.length=0;
+
+    for(let i=0;i<100;i++){
+
+        const x=80+Math.random()*(WORLD_W-160);
+        const y=80+Math.random()*(WORLD_H-160);
+
+        if(Math.hypot(x-player.x,y-player.y)<100)continue;
+
+        trees.push({
+            x,y,
+            size:25+Math.random()*22
+        });
+    }
+}
+
+createTrees();
+
+const obstacles=[
+    {x:600,y:350,r:32,phase:0},
+    {x:1100,y:650,r:35,phase:1.7},
+    {x:1520,y:500,r:32,phase:3}
+];
+
+const castle={x:1710,y:1270};
+
+const houses=[
+    {x:180,y:390,color:"#9b3d36"},
+    {x:380,y:580,color:"#a56b3e"},
+    {x:690,y:170,color:"#315c69"},
+    {x:1200,y:1120,color:"#8d4541"},
+    {x:300,y:1260,color:"#436c5d"}
+];
+
+// =================================
+// INPUT
+// =================================
+
+window.addEventListener("keydown",e=>{
+
+    const k=e.key.toLowerCase();
+
+    if(["arrowup","arrowdown","arrowleft","arrowright"," "].includes(k)){
+        e.preventDefault();
     }
 
-    currentPath = path;
+    keys[k]=true;
 
-    const data = challenges[path];
+    if(k==="escape" && running){
+        pauseGame();
+    }
+});
 
-    document.getElementById("challengeTitle").textContent = data.title;
-    document.getElementById("challengeEmoji").textContent = data.emoji;
-    document.getElementById("challengeStory").textContent = data.story;
-    document.getElementById("questionText").textContent = data.question;
+window.addEventListener("keyup",e=>{
+    keys[e.key.toLowerCase()]=false;
+});
 
-    document.getElementById("feedback").textContent = "";
-    document.getElementById("nextBtn").style.display = "none";
-    document.getElementById("progressBar").style.width = "0%";
+window.addEventListener("blur",()=>{
+    keys={};
+});
 
-    answered = false;
+document.querySelectorAll("[data-key]").forEach(btn=>{
 
-    const answersDiv = document.getElementById("answers");
-    answersDiv.innerHTML = "";
+    const key=btn.dataset.key;
 
-    data.answers.forEach((answer, index) => {
-
-        const button = document.createElement("button");
-
-        button.className = "answer";
-        button.textContent = answer;
-
-        button.onclick = () => checkAnswer(index);
-
-        answersDiv.appendChild(button);
-
+    btn.addEventListener("pointerdown",e=>{
+        e.preventDefault();
+        keys[key]=true;
+        btn.setPointerCapture(e.pointerId);
     });
 
-    updateStats();
-    showScreen("challenge");
+    const release=()=>keys[key]=false;
+
+    btn.addEventListener("pointerup",release);
+    btn.addEventListener("pointercancel",release);
+    btn.addEventListener("lostpointercapture",release);
+});
+
+// =================================
+// START / RESTART
+// =================================
+
+function startGame(){
+
+    document.getElementById("intro").classList.add("hidden");
+
+    running=true;
+    paused=false;
+    lastTime=0;
+
+    requestAnimationFrame(loop);
 }
 
+function pauseGame(){
 
-// CHECK ANSWER
+    if(!running || finished)return;
 
-function checkAnswer(index) {
+    paused=true;
+    keys={};
 
-    if (answered) return;
+    document.getElementById("pause").classList.remove("hidden");
+}
 
-    answered = true;
+function resumeGame(){
 
-    const data = challenges[currentPath];
-    const buttons = document.querySelectorAll("#answers button");
+    paused=false;
+    lastTime=0;
 
-    buttons.forEach(button => button.disabled = true);
+    document.getElementById("pause").classList.add("hidden");
 
-    if (index === data.correct) {
+    requestAnimationFrame(loop);
+}
 
-        stars++;
-        points += 100;
+function restartGame(){
 
-        document.getElementById("feedback").textContent =
-            "✨ Correct! You earned a magical star!";
+    player.x=130;
+    player.y=150;
+    player.walk=0;
+    player.invincible=0;
 
-        buttons[index].style.background = "#176c48";
+    stars.forEach(s=>s.found=false);
 
-        document.getElementById("progressBar").style.width = "100%";
+    score=0;
+    lives=3;
+    time=0;
 
-    } else {
+    running=true;
+    paused=false;
+    finished=false;
+    lastTime=0;
 
-        points += 20;
+    updateHUD();
 
-        document.getElementById("feedback").textContent =
-            "Not quite! You can still continue your adventure.";
+    document.getElementById("ending").classList.add("hidden");
 
-        buttons[data.correct].style.background = "#176c48";
+    requestAnimationFrame(loop);
+}
 
+// =================================
+// COLLISION
+// =================================
+
+function distance(a,b){
+    return Math.hypot(a.x-b.x,a.y-b.y);
+}
+
+function blocked(x,y){
+
+    if(x<20||y<20||x>WORLD_W-20||y>WORLD_H-20){
+        return true;
     }
 
-    completed.push(currentPath);
+    for(const t of trees){
+        if(Math.hypot(x-t.x,y-t.y)<t.size*.75+12){
+            return true;
+        }
+    }
 
-    updateStats();
+    for(const h of houses){
+        if(Math.abs(x-h.x)<42 && Math.abs(y-h.y)<37){
+            return true;
+        }
+    }
 
-    document.getElementById("nextBtn").style.display = "inline-block";
-
+    return false;
 }
 
+// =================================
+// GAME UPDATE
+// =================================
 
-// UPDATE SCORES
+function update(dt){
 
-function updateStats() {
+    time+=dt;
 
-    ["stars1", "stars2", "stars3"].forEach(id => {
-        document.getElementById(id).textContent = stars;
+    let dx=0,dy=0;
+
+    if(keys["arrowleft"]||keys["a"])dx--;
+    if(keys["arrowright"]||keys["d"])dx++;
+    if(keys["arrowup"]||keys["w"])dy--;
+    if(keys["arrowdown"]||keys["s"])dy++;
+
+    player.moving=dx!==0||dy!==0;
+
+    if(player.moving){
+
+        const len=Math.hypot(dx,dy);
+
+        dx/=len;
+        dy/=len;
+
+        player.facing=Math.atan2(dy,dx);
+        player.walk+=dt*12;
+
+        const nx=player.x+dx*player.speed*dt;
+        const ny=player.y+dy*player.speed*dt;
+
+        if(!blocked(nx,player.y))player.x=nx;
+        if(!blocked(player.x,ny))player.y=ny;
+    }
+
+    // Stars
+
+    stars.forEach(s=>{
+
+        if(!s.found&&distance(player,s)<38){
+
+            s.found=true;
+            score++;
+
+            updateHUD();
+
+            document.getElementById("message").textContent=
+                "✨ A magical star has joined your collection!";
+
+        }
     });
 
-    ["points1", "points2", "points3"].forEach(id => {
-        document.getElementById(id).textContent = points;
+    // Moving snow creatures
+
+    obstacles.forEach((o,i)=>{
+
+        o.x=([600,1100,1520][i])+Math.sin(time*1.4+o.phase)*75;
+        o.y=([350,650,500][i])+Math.cos(time*1.1+o.phase)*65;
+
+        if(distance(player,o)<o.r+12&&player.invincible<=0){
+
+            lives--;
+            player.invincible=1.5;
+
+            player.x-=Math.cos(player.facing)*35;
+            player.y-=Math.sin(player.facing)*35;
+
+            updateHUD();
+
+            document.getElementById("message").textContent=
+                "❄️ Watch out! You bumped into a snow creature!";
+
+            if(lives<=0){
+                document.getElementById("message").textContent=
+                    "Your adventure ended. Try again!";
+                running=false;
+                setTimeout(restartGame,1600);
+                return;
+            }
+        }
     });
 
-}
+    player.invincible=Math.max(0,player.invincible-dt);
 
+    // Camera follows player
 
-// NEXT CHALLENGE
+    camera.x=Math.max(0,Math.min(WORLD_W-W,player.x-W/2));
+    camera.y=Math.max(0,Math.min(WORLD_H-H,player.y-H/2));
 
-function nextChallenge() {
+    // Castle entrance
 
-    document.getElementById("treasureText").textContent =
-        stars > 0
-        ? "You discovered a magical star! Your collection is growing. Keep going!"
-        : "You discovered a new part of the kingdom. Keep trying to collect the magical stars!";
-
-    updateStats();
-    showScreen("treasure");
-
-}
-
-
-// CONTINUE ADVENTURE
-
-function continueAdventure() {
-
-    if (completed.length === 3) {
+    if(score===5&&distance(player,castle)<85){
         finishGame();
-    } else {
-        showScreen("paths");
     }
 
+    // Location labels
+
+    let place="Snowy Village";
+
+    if(player.x>650&&player.y<650)place="Enchanted Forest";
+    if(player.x>1100&&player.y>600)place="Frozen Valley";
+    if(player.x>1450&&player.y>1000)place="Christmas Castle";
+
+    document.getElementById("location").textContent=place;
 }
 
+// =================================
+// DRAW SNOWY WORLD
+// =================================
 
-// FINISH GAME
+function drawWorld(){
 
-function finishGame() {
+    const g=ctx.createLinearGradient(0,0,0,WORLD_H);
 
-    document.getElementById("finalStars").textContent = stars;
-    document.getElementById("finalPoints").textContent = points;
+    g.addColorStop(0,"#dce9e8");
+    g.addColorStop(1,"#a6c6c8");
 
-    if (stars === 3) {
-        document.getElementById("finalMessage").textContent =
-            "🏆 Perfect! You are the Guardian of Christmas Magic!";
-    } else if (stars > 0) {
-        document.getElementById("finalMessage").textContent =
-            "✨ Wonderful adventure! You brought magic back to the kingdom!";
-    } else {
-        document.getElementById("finalMessage").textContent =
-            "🎄 You completed your journey! Every adventurer deserves a second chance.";
+    ctx.fillStyle=g;
+    ctx.fillRect(0,0,WORLD_W,WORLD_H);
+
+    // Snowy paths
+
+    ctx.strokeStyle="#f5f8f2";
+    ctx.lineWidth=95;
+    ctx.lineCap="round";
+
+    ctx.beginPath();
+    ctx.moveTo(100,150);
+    ctx.lineTo(350,250);
+    ctx.lineTo(800,480);
+    ctx.lineTo(1200,600);
+    ctx.lineTo(1500,900);
+    ctx.lineTo(1710,1270);
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.moveTo(800,480);
+    ctx.lineTo(800,850);
+    ctx.lineTo(480,1120);
+    ctx.lineTo(1710,1270);
+    ctx.stroke();
+
+    // Frozen lake
+
+    ctx.fillStyle="#9acbd6";
+    ctx.beginPath();
+    ctx.ellipse(1150,800,180,105,-.2,0,Math.PI*2);
+    ctx.fill();
+
+    ctx.strokeStyle="#e5f9f7";
+    ctx.lineWidth=5;
+    ctx.stroke();
+
+    // Snow sparkle
+
+    for(let i=0;i<120;i++){
+
+        const x=(i*193)%WORLD_W;
+        const y=(i*317)%WORLD_H;
+
+        ctx.fillStyle="rgba(255,255,255,.7)";
+        ctx.beginPath();
+        ctx.arc(x,y,1.5,0,Math.PI*2);
+        ctx.fill();
+    }
+}
+
+// =================================
+// DRAW TREES
+// =================================
+
+function drawTrees(){
+
+    trees.forEach(t=>{
+
+        ctx.save();
+        ctx.translate(t.x,t.y);
+
+        ctx.fillStyle="#70503c";
+        ctx.fillRect(-5,5,10,t.size);
+
+        ctx.fillStyle="#174c3b";
+
+        for(let i=0;i<3;i++){
+
+            ctx.beginPath();
+            ctx.moveTo(0,-t.size*1.8+i*t.size*.65);
+            ctx.lineTo(-t.size+i*4,t.size*.4+i*t.size*.35);
+            ctx.lineTo(t.size-i*4,t.size*.4+i*t.size*.35);
+            ctx.closePath();
+            ctx.fill();
+        }
+
+        ctx.fillStyle="#eaf4ef";
+
+        ctx.beginPath();
+        ctx.moveTo(0,-t.size*1.8);
+        ctx.lineTo(-7,-t.size*1.25);
+        ctx.lineTo(7,-t.size*1.25);
+        ctx.closePath();
+        ctx.fill();
+
+        // Christmas lights
+
+        for(let i=0;i<3;i++){
+
+            ctx.fillStyle=i%2===0?"#ffdc72":"#e94c55";
+            ctx.shadowColor=ctx.fillStyle;
+            ctx.shadowBlur=8;
+
+            ctx.beginPath();
+            ctx.arc((i-1)*10,t.size*.1+i*5,3,0,Math.PI*2);
+            ctx.fill();
+        }
+
+        ctx.restore();
+    });
+}
+
+// =================================
+// DRAW HOUSES
+// =================================
+
+function drawHouses(){
+
+    houses.forEach(h=>{
+
+        ctx.save();
+        ctx.translate(h.x,h.y);
+
+        // House shadow
+
+        ctx.fillStyle="#78999b";
+        ctx.fillRect(-38,0,80,50);
+
+        // Walls
+
+        ctx.fillStyle=h.color;
+        ctx.fillRect(-40,-35,80,70);
+
+        // Roof
+
+        ctx.fillStyle="#533c36";
+        ctx.beginPath();
+        ctx.moveTo(-52,-35);
+        ctx.lineTo(0,-85);
+        ctx.lineTo(52,-35);
+        ctx.closePath();
+        ctx.fill();
+
+        // Snow roof
+
+        ctx.strokeStyle="#f6fbf8";
+        ctx.lineWidth=9;
+        ctx.beginPath();
+        ctx.moveTo(-52,-35);
+        ctx.lineTo(0,-85);
+        ctx.lineTo(52,-35);
+        ctx.stroke();
+
+        // Windows
+
+        ctx.fillStyle="#ffd78b";
+        ctx.shadowColor="#ffcd6a";
+        ctx.shadowBlur=18;
+
+        ctx.fillRect(-29,-20,17,21);
+        ctx.fillRect(13,-20,17,21);
+
+        ctx.shadowBlur=0;
+
+        // Door
+
+        ctx.fillStyle="#493027";
+        ctx.fillRect(-9,5,20,30);
+
+        ctx.restore();
+    });
+}
+
+// =================================
+// DRAW STAR
+// =================================
+
+function drawStar(x,y){
+
+    ctx.save();
+    ctx.translate(x,y);
+
+    ctx.rotate(time*1.2);
+
+    ctx.shadowColor="#ffce58";
+    ctx.shadowBlur=28;
+
+    ctx.fillStyle="#ffdc68";
+    ctx.beginPath();
+
+    for(let i=0;i<10;i++){
+
+        const r=i%2===0?21:9;
+        const a=-Math.PI/2+i*Math.PI/5;
+
+        ctx.lineTo(Math.cos(a)*r,Math.sin(a)*r);
     }
 
-    showScreen("ending");
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.restore();
+}
+
+// =================================
+// DRAW MOVING SNOW CREATURES
+// =================================
+
+function drawCreatures(){
+
+    obstacles.forEach(o=>{
+
+        ctx.save();
+        ctx.translate(o.x,o.y);
+
+        ctx.shadowColor="#b7eaff";
+        ctx.shadowBlur=15;
+
+        ctx.fillStyle="#eaf6fa";
+
+        ctx.beginPath();
+        ctx.arc(0,0,24,0,Math.PI*2);
+        ctx.arc(-17,8,15,0,Math.PI*2);
+        ctx.arc(17,8,15,0,Math.PI*2);
+        ctx.fill();
+
+        ctx.shadowBlur=0;
+
+        ctx.fillStyle="#385b68";
+
+        ctx.beginPath();
+        ctx.arc(-7,-4,3,0,Math.PI*2);
+        ctx.arc(7,-4,3,0,Math.PI*2);
+        ctx.fill();
+
+        ctx.strokeStyle="#df8b46";
+        ctx.lineWidth=4;
+
+        ctx.beginPath();
+        ctx.moveTo(0,0);
+        ctx.lineTo(12,4);
+        ctx.stroke();
+
+        ctx.restore();
+    });
+}
+
+// =================================
+// DRAW CASTLE
+// =================================
+
+function drawCastle(){
+
+    ctx.save();
+    ctx.translate(castle.x,castle.y);
+
+    ctx.shadowColor="#ffd36b";
+    ctx.shadowBlur=score===5?35:12;
+
+    ctx.fillStyle="#344e68";
+
+    ctx.fillRect(-65,-85,130,100);
+    ctx.fillRect(-95,-125,40,140);
+    ctx.fillRect(55,-125,40,140);
+
+    ctx.fillStyle="#9e3440";
+
+    ctx.beginPath();
+    ctx.moveTo(-105,-125);
+    ctx.lineTo(-75,-185);
+    ctx.lineTo(-45,-125);
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.moveTo(45,-125);
+    ctx.lineTo(75,-185);
+    ctx.lineTo(105,-125);
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.moveTo(-70,-85);
+    ctx.lineTo(0,-155);
+    ctx.lineTo(70,-85);
+    ctx.fill();
+
+    // Windows
+
+    ctx.fillStyle="#ffda80";
+    ctx.shadowColor="#ffda80";
+    ctx.shadowBlur=20;
+
+    ctx.fillRect(-78,-105,12,35);
+    ctx.fillRect(66,-105,12,35);
+    ctx.fillRect(-14,-55,28,55);
+
+    ctx.shadowBlur=0;
+
+    ctx.restore();
+}
+
+// =================================
+// REALISTIC-STYLE PLAYER
+// =================================
+
+function drawPlayer(){
+
+    ctx.save();
+
+    ctx.translate(player.x,player.y);
+
+    // Blink when hit
+
+    if(player.invincible>0 && Math.floor(time*12)%2===0){
+        ctx.globalAlpha=.4;
+    }
+
+    const bounce=player.moving?Math.abs(Math.sin(player.walk))*4:0;
+
+    ctx.translate(0,bounce);
+
+    // Shadow
+
+    ctx.fillStyle="#344b50";
+    ctx.beginPath();
+    ctx.ellipse(0,19,24,10,0,0,Math.PI*2);
+    ctx.fill();
+
+    // Legs
+
+    const legMove=player.moving?Math.sin(player.walk)*7:0;
+
+    ctx.save();
+    ctx.translate(-8,5);
+
+    ctx.fillStyle="#292b34";
+    ctx.beginPath();
+    ctx.roundRect(-7,0,12,26,5);
+    ctx.fill();
+
+    ctx.fillStyle="#49352e";
+    ctx.beginPath();
+    ctx.ellipse(-2,26+legMove,10,6,0,0,Math.PI*2);
+    ctx.fill();
+
+    ctx.restore();
+
+    ctx.save();
+    ctx.translate(8,5);
+
+    ctx.fillStyle="#292b34";
+    ctx.beginPath();
+    ctx.roundRect(-5,0,12,26,5);
+    ctx.fill();
+
+    ctx.fillStyle="#49352e";
+    ctx.beginPath();
+    ctx.ellipse(2,26-legMove,10,6,0,0,Math.PI*2);
+    ctx.fill();
+
+    ctx.restore();
+
+    // Main winter coat
+
+    const coat=ctx.createLinearGradient(-20,0,20,0);
+    coat.addColorStop(0,"#751b29");
+    coat.addColorStop(.5,"#d34a50");
+    coat.addColorStop(1,"#81212d");
+
+    ctx.fillStyle=coat;
+
+    ctx.beginPath();
+    ctx.moveTo(-15,-21);
+    ctx.lineTo(15,-21);
+    ctx.lineTo(23,17);
+    ctx.lineTo(-23,17);
+    ctx.closePath();
+    ctx.fill();
+
+    // Coat fur
+
+    ctx.fillStyle="#f7eee1";
+    ctx.beginPath();
+    ctx.moveTo(-23,14);
+    ctx.lineTo(23,14);
+    ctx.lineTo(20,21);
+    ctx.lineTo(-20,21);
+    ctx.closePath();
+    ctx.fill();
+
+    // Coat belt
+
+    ctx.fillStyle="#4b352b";
+    ctx.fillRect(-18,1,36,5);
+
+    ctx.fillStyle="#e6c16e";
+    ctx.fillRect(-3,0,7,7);
+
+    // Arms
+
+    ctx.strokeStyle="#a72e39";
+    ctx.lineWidth=10;
+    ctx.lineCap="round";
+
+    ctx.beginPath();
+    ctx.moveTo(-13,-16);
+    ctx.lineTo(-22,2+legMove);
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.moveTo(13,-16);
+    ctx.lineTo(22,2-legMove);
+    ctx.stroke();
+
+    // Fur cuffs
+
+    ctx.fillStyle="#f5e8d9";
+    ctx.beginPath();
+    ctx.arc(-22,3+legMove,5,0,Math.PI*2);
+    ctx.arc(22,3-legMove,5,0,Math.PI*2);
+    ctx.fill();
+
+    // Neck
+
+    ctx.fillStyle="#e7b995";
+    ctx.fillRect(-5,-29,10,12);
+
+    // Hair
+
+    const hair=ctx.createLinearGradient(-14,-50,15,-20);
+    hair.addColorStop(0,"#3a211b");
+    hair.addColorStop(.5,"#75412c");
+    hair.addColorStop(1,"#2b1714");
+
+    ctx.fillStyle=hair;
+
+    ctx.beginPath();
+    ctx.ellipse(0,-40,14,17,0,0,Math.PI*2);
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.moveTo(-13,-44);
+    ctx.quadraticCurveTo(-20,-25,-16,-14);
+    ctx.lineTo(-9,-23);
+    ctx.lineTo(-8,-42);
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.moveTo(13,-44);
+    ctx.quadraticCurveTo(20,-25,16,-14);
+    ctx.lineTo(9,-23);
+    ctx.lineTo(8,-42);
+    ctx.fill();
+
+    // Face
+
+    ctx.fillStyle="#f0c6a6";
+    ctx.beginPath();
+    ctx.ellipse(0,-39,10,12,0,0,Math.PI*2);
+    ctx.fill();
+
+    // Hat
+
+    ctx.fillStyle="#a92234";
+
+    ctx.beginPath();
+    ctx.moveTo(-13,-45);
+    ctx.quadraticCurveTo(-10,-68,5,-66);
+    ctx.quadraticCurveTo(19,-64,14,-44);
+    ctx.closePath();
+    ctx.fill();
+
+    // Hat fur
+
+    ctx.fillStyle="#f8eee3";
+    ctx.beginPath();
+    ctx.ellipse(0,-46,14,4,0,0,Math.PI*2);
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.arc(7,-65,5,0,Math.PI*2);
+    ctx.fill();
+
+    // Scarf
+
+    ctx.strokeStyle="#e8c06a";
+    ctx.lineWidth=4;
+
+    ctx.beginPath();
+    ctx.moveTo(-9,-24);
+    ctx.lineTo(10,-24);
+    ctx.stroke();
+
+    ctx.restore();
+}
+
+// =================================
+// DRAW FRAME
+// =================================
+
+function draw(){
+
+    ctx.clearRect(0,0,W,H);
+
+    ctx.save();
+    ctx.translate(-camera.x,-camera.y);
+
+    drawWorld();
+    drawHouses();
+    drawTrees();
+    drawCastle();
+
+    stars.forEach(s=>{
+        if(!s.found)drawStar(s.x,s.y);
+    });
+
+    drawCreatures();
+    drawPlayer();
+
+    ctx.restore();
+
+    // Falling snow
+
+    for(let i=0;i<75;i++){
+
+        const x=(i*157+time*20)%W;
+        const y=(i*113+time*65)%(H+10);
+
+        ctx.fillStyle="rgba(255,255,255,.75)";
+
+        ctx.beginPath();
+        ctx.arc(x,y,1.5+(i%3),0,Math.PI*2);
+        ctx.fill();
+    }
+
+    // Mission
+
+    if(score===5){
+
+        ctx.fillStyle="#ffdf86";
+        ctx.font="bold 18px Nunito";
+        ctx.textAlign="center";
+
+        ctx.fillText("✨ THE CASTLE IS OPEN! ✨",W/2,35);
+    }
+}
+
+// =================================
+// UPDATE HUD
+// =================================
+
+function updateHUD(){
+
+    document.getElementById("score").textContent=score+" / 5";
+
+    document.getElementById("lives").textContent=
+        "♥ ".repeat(lives).trim()||"0";
 
 }
 
+// =================================
+// ENDING
+// =================================
 
-// RESTART
+function finishGame(){
 
-function restartGame() {
+    finished=true;
+    running=false;
 
-    stars = 0;
-    points = 0;
-    completed = [];
+    document.getElementById("ending").classList.remove("hidden");
 
-    updateStats();
-
-    showScreen("start");
+    document.getElementById("message").textContent=
+        "You have restored the Christmas Kingdom!";
 
 }
+
+// =================================
+// MAIN LOOP
+// =================================
+
+function loop(timestamp){
+
+    if(!running||paused||finished)return;
+
+    if(!lastTime)lastTime=timestamp;
+
+    const dt=Math.min((timestamp-lastTime)/1000,.04);
+
+    lastTime=timestamp;
+
+    update(dt);
+    draw();
+
+    if(running&&!paused&&!finished){
+        requestAnimationFrame(loop);
+    }
+}
+
+// Initial scene
+
+draw();
+updateHUD();
 
 </script>
 
