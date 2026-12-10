@@ -26,8 +26,7 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    background:
-      radial-gradient(ellipse at top, #24546a, #061b29 75%);
+    background: radial-gradient(ellipse at top, #24546a, #061b29 75%);
 }
 
 .game-box {
@@ -194,8 +193,8 @@ canvas {
             Run through the magical Christmas village,
             collect presents and avoid obstacles!<br><br>
             ← → Change lanes<br>
-            ↑ Jump<br>
-            ↓ Slide
+            ↑ Jump over obstacles<br>
+            ↓ Slide under wooden barriers
         </p>
         <button class="start-btn" onclick="startGame()">
             START ADVENTURE 🎁
@@ -243,12 +242,11 @@ let running = false;
 let lane = 1;
 let score = 0;
 let gifts = 0;
-let speed = 5;
+let speed = 3;
 let spawnTimer = 0;
 let giftTimer = 0;
 let obstacles = [];
 let presents = [];
-let particles = [];
 
 let jumpTime = 0;
 let slideTime = 0;
@@ -306,7 +304,7 @@ function drawBackground() {
     }
     ctx.globalAlpha = 1;
 
-    // Distant Christmas trees
+    // Distant Christmas trees - decoration only
     for (let i = 0; i < 12; i++) {
         let x = i * 90 - 20;
         drawTree(x, 340, .7);
@@ -363,7 +361,7 @@ function drawBackground() {
     drawTree(180, 370, .8);
     drawTree(720, 370, .8);
 
-    // Decorations
+    // Houses
     ctx.font = "35px Arial";
     ctx.fillText("🏠", 15, 300);
     ctx.fillText("🏠", 820, 300);
@@ -426,6 +424,7 @@ function drawPlayer() {
     if (sliding) {
         ctx.rotate(-.12);
         roundedRect(-35, -5, 70, 35, 15, "#d93443");
+
         ctx.fillStyle = "#ffdbb0";
         ctx.beginPath();
         ctx.arc(35, 2, 15, 0, Math.PI * 2);
@@ -480,6 +479,7 @@ function drawPlayer() {
         ctx.fill();
 
         roundedRect(-23, -45, 46, 9, 5, "#fff");
+
         ctx.fillStyle = "#fff";
         ctx.beginPath();
         ctx.arc(0, -73, 7, 0, Math.PI * 2);
@@ -493,60 +493,90 @@ function drawObstacle(o) {
     ctx.save();
     ctx.translate(laneX[o.lane], o.y);
 
+    // Snowman obstacle
     if (o.type === "snowman") {
         ctx.fillStyle = "#fff";
         ctx.beginPath();
-        ctx.arc(0, 12, 23, 0, Math.PI * 2);
-        ctx.arc(0, -18, 16, 0, Math.PI * 2);
+        ctx.arc(0, 12, 27, 0, Math.PI * 2);
+        ctx.arc(0, -23, 19, 0, Math.PI * 2);
         ctx.fill();
 
         ctx.fillStyle = "#252b35";
         ctx.beginPath();
-        ctx.arc(-6, -23, 2, 0, Math.PI * 2);
-        ctx.arc(6, -23, 2, 0, Math.PI * 2);
+        ctx.arc(-7, -28, 2.5, 0, Math.PI * 2);
+        ctx.arc(7, -28, 2.5, 0, Math.PI * 2);
         ctx.fill();
 
         ctx.fillStyle = "#ed7b27";
         ctx.beginPath();
-        ctx.moveTo(0, -18);
-        ctx.lineTo(15, -14);
-        ctx.lineTo(0, -12);
+        ctx.moveTo(0, -22);
+        ctx.lineTo(19, -17);
+        ctx.lineTo(0, -13);
         ctx.fill();
 
         ctx.fillStyle = "#b5273b";
-        ctx.fillRect(-18, -42, 36, 8);
-        ctx.fillRect(-12, -63, 24, 24);
+        ctx.fillRect(-21, -50, 42, 9);
+        ctx.fillRect(-14, -75, 28, 28);
+
+        ctx.fillStyle = "#333";
+        ctx.fillRect(-24, -2, 48, 5);
     }
 
+    // Gift obstacle
     if (o.type === "gift") {
-        roundedRect(-28, -25, 56, 50, 6, "#d52d48");
+        roundedRect(-33, -30, 66, 60, 7, "#d52d48");
+
         ctx.fillStyle = "#ffd34f";
-        ctx.fillRect(-5, -25, 10, 50);
-        ctx.fillRect(-28, -5, 56, 10);
+        ctx.fillRect(-6, -30, 12, 60);
+        ctx.fillRect(-33, -6, 66, 12);
 
         ctx.beginPath();
-        ctx.ellipse(-8, -30, 10, 6, -.5, 0, Math.PI * 2);
-        ctx.ellipse(8, -30, 10, 6, .5, 0, Math.PI * 2);
+        ctx.ellipse(-10, -36, 12, 7, -.5, 0, Math.PI * 2);
+        ctx.ellipse(10, -36, 12, 7, .5, 0, Math.PI * 2);
         ctx.fill();
     }
 
-    if (o.type === "tree") {
-        ctx.fillStyle = "#70452d";
-        ctx.fillRect(-9, 15, 18, 20);
+    // WOODEN BARRIER
+    if (o.type === "barrier") {
 
-        for (let i = 0; i < 3; i++) {
-            ctx.fillStyle = "#07834d";
-            ctx.beginPath();
-            ctx.moveTo(0, -65 + i * 30);
-            ctx.lineTo(-35 + i * 6, 5 + i * 30);
-            ctx.lineTo(35 - i * 6, 5 + i * 30);
-            ctx.fill();
-        }
+        // Wooden legs
+        ctx.fillStyle = "#59351f";
+        ctx.fillRect(-37, -2, 14, 55);
+        ctx.fillRect(23, -2, 14, 55);
 
-        ctx.fillStyle = "#ffd34f";
+        // Main wooden beam
+        roundedRect(-60, -35, 120, 31, 5, "#9b6035");
+
+        // Dark wood texture
+        ctx.strokeStyle = "#633b23";
+        ctx.lineWidth = 3;
+
         ctx.beginPath();
-        ctx.arc(0, -65, 7, 0, Math.PI * 2);
+        ctx.moveTo(-48, -26);
+        ctx.lineTo(48, -26);
+        ctx.moveTo(-38, -15);
+        ctx.lineTo(38, -15);
+        ctx.stroke();
+
+        // Lighter wood grain
+        ctx.strokeStyle = "#d49a5e";
+        ctx.lineWidth = 2;
+
+        ctx.beginPath();
+        ctx.moveTo(-43, -31);
+        ctx.lineTo(40, -31);
+        ctx.stroke();
+
+        // Snow on top
+        ctx.fillStyle = "#ffffff";
+        ctx.beginPath();
+        ctx.ellipse(0, -36, 62, 8, 0, Math.PI, Math.PI * 2);
         ctx.fill();
+
+        // Snow at the bottom
+        ctx.fillStyle = "#dff5ff";
+        ctx.fillRect(-35, 45, 10, 5);
+        ctx.fillRect(25, 45, 10, 5);
     }
 
     ctx.restore();
@@ -573,11 +603,11 @@ function drawPresent(p) {
 }
 
 function createObstacle() {
-    let types = ["snowman", "gift", "tree"];
+    const types = ["snowman", "gift", "barrier"];
 
     obstacles.push({
         lane: Math.floor(Math.random() * 3),
-        y: -80,
+        y: -110,
         type: types[Math.floor(Math.random() * types.length)],
         passed: false
     });
@@ -630,22 +660,25 @@ document.addEventListener("keydown", e => {
 function update() {
     if (!running) return;
 
-    score += 1;
-    speed = Math.min(12, 5 + score / 1800);
+    score++;
+
+    // Slower speed with gradual increase
+    speed = Math.min(6, 3 + score / 5000);
 
     if (jumpTime > 0) jumpTime--;
     if (slideTime > 0) slideTime--;
 
     spawnTimer++;
 
-    if (spawnTimer > Math.max(38, 95 - speed * 4)) {
+    // More space between obstacles
+    if (spawnTimer > Math.max(90, 145 - speed * 3)) {
         createObstacle();
         spawnTimer = 0;
     }
 
     giftTimer++;
 
-    if (giftTimer > 65) {
+    if (giftTimer > 85) {
         createPresent();
         giftTimer = 0;
     }
@@ -653,14 +686,21 @@ function update() {
     obstacles.forEach(o => {
         o.y += speed * 1.6;
 
-        if (o.lane === lane &&
-            o.y > 465 && o.y < 565 &&
-            !o.passed) {
-
+        if (
+            o.lane === lane &&
+            o.y > 465 &&
+            o.y < 565 &&
+            !o.passed
+        ) {
             let safe = false;
 
-            if (o.type === "gift") safe = jumpTime > 0;
-            else safe = jumpTime > 8 || slideTime > 5;
+            if (o.type === "snowman") {
+                safe = jumpTime > 8;
+            } else if (o.type === "gift") {
+                safe = jumpTime > 8;
+            } else if (o.type === "barrier") {
+                safe = jumpTime > 8 || slideTime > 5;
+            }
 
             if (!safe) {
                 endGame();
@@ -673,9 +713,12 @@ function update() {
     presents.forEach(p => {
         p.y += speed * 1.6;
 
-        if (p.lane === lane &&
-            p.y > 470 && p.y < 555 &&
-            !p.collected) {
+        if (
+            p.lane === lane &&
+            p.y > 470 &&
+            p.y < 555 &&
+            !p.collected
+        ) {
             p.collected = true;
             gifts++;
         }
@@ -719,13 +762,8 @@ function gameLoop() {
     obstacles.forEach(drawObstacle);
     presents.forEach(drawPresent);
 
-    if (running) {
-        drawPlayer();
-        update();
-    } else {
-        drawPlayer();
-    }
-
+    drawPlayer();
+    update();
     drawSnow();
 
     requestAnimationFrame(gameLoop);
@@ -735,7 +773,7 @@ function startGame() {
     lane = 1;
     score = 0;
     gifts = 0;
-    speed = 5;
+    speed = 3;
     spawnTimer = 0;
     giftTimer = 0;
     obstacles = [];
@@ -755,6 +793,8 @@ function startGame() {
 }
 
 function endGame() {
+    if (!running) return;
+
     running = false;
 
     let finalScore = Math.floor(score);
