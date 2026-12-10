@@ -191,10 +191,10 @@ canvas {
         <p>
             Santa needs your help! 🎅<br>
             Run through the magical Christmas village,
-            collect presents and avoid obstacles!<br><br>
+            collect presents and avoid wooden barriers!<br><br>
             ← → Change lanes<br>
-            ↑ Jump over obstacles<br>
-            ↓ Slide under wooden barriers
+            ↑ Jump over barriers<br>
+            ↓ Slide under barriers
         </p>
         <button class="start-btn" onclick="startGame()">
             START ADVENTURE 🎁
@@ -245,6 +245,7 @@ let gifts = 0;
 let speed = 3;
 let spawnTimer = 0;
 let giftTimer = 0;
+
 let obstacles = [];
 let presents = [];
 
@@ -259,9 +260,7 @@ const laneX = [340, 450, 560];
 
 const player = {
     x: 450,
-    y: 520,
-    width: 52,
-    height: 75
+    y: 520
 };
 
 let snow = Array.from({length: 100}, () => ({
@@ -493,91 +492,39 @@ function drawObstacle(o) {
     ctx.save();
     ctx.translate(laneX[o.lane], o.y);
 
-    // Snowman obstacle
-    if (o.type === "snowman") {
-        ctx.fillStyle = "#fff";
-        ctx.beginPath();
-        ctx.arc(0, 12, 27, 0, Math.PI * 2);
-        ctx.arc(0, -23, 19, 0, Math.PI * 2);
-        ctx.fill();
+    // Wooden legs
+    ctx.fillStyle = "#59351f";
+    ctx.fillRect(-37, -2, 14, 55);
+    ctx.fillRect(23, -2, 14, 55);
 
-        ctx.fillStyle = "#252b35";
-        ctx.beginPath();
-        ctx.arc(-7, -28, 2.5, 0, Math.PI * 2);
-        ctx.arc(7, -28, 2.5, 0, Math.PI * 2);
-        ctx.fill();
+    // Main wooden beam
+    roundedRect(-60, -35, 120, 31, 5, "#9b6035");
 
-        ctx.fillStyle = "#ed7b27";
-        ctx.beginPath();
-        ctx.moveTo(0, -22);
-        ctx.lineTo(19, -17);
-        ctx.lineTo(0, -13);
-        ctx.fill();
+    // Wood texture
+    ctx.strokeStyle = "#633b23";
+    ctx.lineWidth = 3;
 
-        ctx.fillStyle = "#b5273b";
-        ctx.fillRect(-21, -50, 42, 9);
-        ctx.fillRect(-14, -75, 28, 28);
+    ctx.beginPath();
+    ctx.moveTo(-48, -26);
+    ctx.lineTo(48, -26);
+    ctx.moveTo(-38, -15);
+    ctx.lineTo(38, -15);
+    ctx.stroke();
 
-        ctx.fillStyle = "#333";
-        ctx.fillRect(-24, -2, 48, 5);
-    }
+    // Lighter wood detail
+    ctx.strokeStyle = "#d49a5e";
+    ctx.lineWidth = 2;
 
-    // Gift obstacle
-    if (o.type === "gift") {
-        roundedRect(-33, -30, 66, 60, 7, "#d52d48");
+    ctx.beginPath();
+    ctx.moveTo(-43, -31);
+    ctx.lineTo(40, -31);
+    ctx.stroke();
 
-        ctx.fillStyle = "#ffd34f";
-        ctx.fillRect(-6, -30, 12, 60);
-        ctx.fillRect(-33, -6, 66, 12);
-
-        ctx.beginPath();
-        ctx.ellipse(-10, -36, 12, 7, -.5, 0, Math.PI * 2);
-        ctx.ellipse(10, -36, 12, 7, .5, 0, Math.PI * 2);
-        ctx.fill();
-    }
-
-    // WOODEN BARRIER
-    if (o.type === "barrier") {
-
-        // Wooden legs
-        ctx.fillStyle = "#59351f";
-        ctx.fillRect(-37, -2, 14, 55);
-        ctx.fillRect(23, -2, 14, 55);
-
-        // Main wooden beam
-        roundedRect(-60, -35, 120, 31, 5, "#9b6035");
-
-        // Dark wood texture
-        ctx.strokeStyle = "#633b23";
-        ctx.lineWidth = 3;
-
-        ctx.beginPath();
-        ctx.moveTo(-48, -26);
-        ctx.lineTo(48, -26);
-        ctx.moveTo(-38, -15);
-        ctx.lineTo(38, -15);
-        ctx.stroke();
-
-        // Lighter wood grain
-        ctx.strokeStyle = "#d49a5e";
-        ctx.lineWidth = 2;
-
-        ctx.beginPath();
-        ctx.moveTo(-43, -31);
-        ctx.lineTo(40, -31);
-        ctx.stroke();
-
-        // Snow on top
-        ctx.fillStyle = "#ffffff";
-        ctx.beginPath();
-        ctx.ellipse(0, -36, 62, 8, 0, Math.PI, Math.PI * 2);
-        ctx.fill();
-
-        // Snow at the bottom
-        ctx.fillStyle = "#dff5ff";
-        ctx.fillRect(-35, 45, 10, 5);
-        ctx.fillRect(25, 45, 10, 5);
-    }
+    // Snow on top
+    ctx.fillStyle = "#ffffff";
+    ctx.beginPath();
+    ctx.ellipse(0, -36, 62, 8, 0, Math.PI, Math.PI * 2);
+    ctx.fill();
 
     ctx.restore();
 }
@@ -603,12 +550,9 @@ function drawPresent(p) {
 }
 
 function createObstacle() {
-    const types = ["snowman", "gift", "barrier"];
-
     obstacles.push({
         lane: Math.floor(Math.random() * 3),
         y: -110,
-        type: types[Math.floor(Math.random() * types.length)],
         passed: false
     });
 }
@@ -662,7 +606,7 @@ function update() {
 
     score++;
 
-    // Slower speed with gradual increase
+    // Slow speed with gradual increase
     speed = Math.min(6, 3 + score / 5000);
 
     if (jumpTime > 0) jumpTime--;
@@ -670,7 +614,7 @@ function update() {
 
     spawnTimer++;
 
-    // More space between obstacles
+    // Wooden barriers appear with enough space between them
     if (spawnTimer > Math.max(90, 145 - speed * 3)) {
         createObstacle();
         spawnTimer = 0;
@@ -678,6 +622,7 @@ function update() {
 
     giftTimer++;
 
+    // Presents are collectible rewards, never obstacles
     if (giftTimer > 85) {
         createPresent();
         giftTimer = 0;
@@ -692,15 +637,7 @@ function update() {
             o.y < 565 &&
             !o.passed
         ) {
-            let safe = false;
-
-            if (o.type === "snowman") {
-                safe = jumpTime > 8;
-            } else if (o.type === "gift") {
-                safe = jumpTime > 8;
-            } else if (o.type === "barrier") {
-                safe = jumpTime > 8 || slideTime > 5;
-            }
+            let safe = jumpTime > 8 || slideTime > 5;
 
             if (!safe) {
                 endGame();
