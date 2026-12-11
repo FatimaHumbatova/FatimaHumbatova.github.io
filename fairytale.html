@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Snow Rush - The Final Run</title>
+<title>Fatima's Winter Adventure ❄️</title>
 
 <style>
 * {
@@ -37,24 +37,96 @@ canvas {
 
 .hud {
     position: absolute;
-    top: 18px;
-    left: 18px;
-    right: 18px;
+    top: 15px;
+    left: 15px;
+    right: 15px;
     display: flex;
     justify-content: space-between;
-    align-items: center;
+    gap: 6px;
     z-index: 5;
     pointer-events: none;
 }
 
 .stat {
-    background: rgba(5, 22, 45, .72);
-    border: 1px solid rgba(255,255,255,.25);
-    border-radius: 15px;
-    padding: 10px 15px;
+    background: rgba(5,22,45,.78);
+    border: 1px solid #ffffff55;
+    border-radius: 13px;
+    padding: 10px 13px;
     font-weight: bold;
-    font-size: 15px;
+    font-size: 14px;
     backdrop-filter: blur(8px);
+}
+
+#progress {
+    position: absolute;
+    top: 65px;
+    left: 18px;
+    right: 18px;
+    height: 7px;
+    background: #ffffff66;
+    border-radius: 20px;
+    z-index: 5;
+    overflow: hidden;
+}
+
+#progressFill {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg,#53dfff,#fff2a3);
+}
+
+#chapter {
+    position: absolute;
+    top: 80px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-size: 12px;
+    color: white;
+    text-shadow: 0 2px 5px #000;
+    z-index: 5;
+}
+
+#hint {
+    position: absolute;
+    top: 103px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-size: 12px;
+    color: white;
+    text-shadow: 0 2px 5px #000;
+    z-index: 5;
+    pointer-events: none;
+}
+
+.controls {
+    position: absolute;
+    bottom: 20px;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    z-index: 6;
+}
+
+.control-btn {
+    width: 58px;
+    height: 58px;
+    border-radius: 18px;
+    border: 1px solid #ffffff88;
+    background: #0a254bbd;
+    color: white;
+    font-size: 24px;
+    font-weight: bold;
+    cursor: pointer;
+    touch-action: none;
+}
+
+.control-btn:active {
+    background: #42bfff;
+    transform: scale(.94);
 }
 
 #overlay {
@@ -64,122 +136,106 @@ canvas {
     display: flex;
     justify-content: center;
     align-items: center;
-    background: rgba(3, 16, 35, .66);
-    padding: 20px;
+    background: rgba(3,16,35,.72);
+    padding: 15px;
+    overflow-y: auto;
 }
 
 .panel {
-    width: min(430px, 94vw);
-    padding: 32px 24px;
+    width: min(460px,95vw);
+    padding: 30px 24px;
     text-align: center;
     border-radius: 25px;
-    background: linear-gradient(145deg, #14375b, #071a32);
-    border: 2px solid rgba(255,255,255,.3);
+    background: linear-gradient(145deg,#173d60,#071a32);
+    border: 2px solid #ffffff55;
     box-shadow: 0 20px 70px #0008;
-    animation: appear .7s ease;
+    animation: appear .6s ease;
+    max-height: 90vh;
+    overflow-y: auto;
 }
 
 @keyframes appear {
-    from { transform: scale(.75) translateY(30px); opacity: 0; }
-    to { transform: scale(1) translateY(0); opacity: 1; }
+    from {transform:scale(.8);opacity:0}
+    to {transform:scale(1);opacity:1}
 }
 
 .panel h1 {
-    font-size: clamp(30px, 7vw, 48px);
-    margin-bottom: 12px;
-    color: #fff;
+    font-size: clamp(27px,7vw,43px);
+    margin: 10px 0;
+    color: white;
     text-shadow: 0 0 20px #75d8ff;
 }
 
 .panel p {
     color: #d5eaff;
     line-height: 1.7;
-    margin-bottom: 20px;
+    margin: 15px 0;
+    font-size: 14px;
 }
 
 .main-btn {
     border: none;
     border-radius: 30px;
-    padding: 14px 32px;
-    background: linear-gradient(90deg, #42c9ff, #7b9dff);
+    padding: 14px 30px;
+    background: linear-gradient(90deg,#42c9ff,#7b9dff);
     color: #06203d;
     font-weight: 900;
-    font-size: 17px;
+    font-size: 16px;
     cursor: pointer;
-    box-shadow: 0 6px 25px #42c9ff55;
+    margin-top: 8px;
     transition: .2s;
 }
 
 .main-btn:hover {
-    transform: scale(1.06);
+    transform: scale(1.05);
 }
 
-.controls {
-    position: absolute;
-    bottom: 22px;
-    left: 0;
-    right: 0;
-    display: flex;
-    justify-content: center;
-    gap: 15px;
-    z-index: 6;
-}
-
-.control-btn {
-    width: 62px;
-    height: 62px;
-    border-radius: 20px;
+.secondary-btn {
+    background: transparent;
+    color: white;
     border: 1px solid #ffffff77;
-    background: #0a254bbd;
-    color: white;
-    font-size: 25px;
-    font-weight: bold;
-    backdrop-filter: blur(8px);
+    padding: 11px 22px;
+    border-radius: 25px;
+    margin: 8px 4px 0;
     cursor: pointer;
-    user-select: none;
-    touch-action: none;
 }
 
-.control-btn:active {
-    background: #42bfff;
-    transform: scale(.94);
+.interest-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+    margin: 18px 0;
 }
 
-#progress {
-    position: absolute;
-    top: 68px;
-    left: 18px;
-    right: 18px;
-    height: 7px;
-    background: #ffffff55;
-    border-radius: 20px;
-    z-index: 5;
-    overflow: hidden;
+.interest {
+    background: #ffffff12;
+    border: 1px solid #ffffff33;
+    border-radius: 12px;
+    padding: 12px 5px;
+    font-size: 13px;
 }
 
-#progressFill {
-    width: 0%;
-    height: 100%;
-    background: linear-gradient(90deg, #53dfff, #fff);
-    border-radius: 20px;
+.interest span {
+    display: block;
+    font-size: 24px;
+    margin-bottom: 5px;
 }
 
-#hint {
-    position: absolute;
-    top: 90px;
-    left: 0;
-    right: 0;
-    text-align: center;
-    color: white;
-    font-size: 12px;
-    text-shadow: 0 2px 5px #000;
-    pointer-events: none;
-}
+@media(max-width:500px) {
+    .stat {
+        font-size: 11px;
+        padding: 9px 8px;
+    }
 
-@media (min-width: 800px) {
-    .controls { opacity: .65; }
-}
+    .control-btn {
+        width: 53px;
+        height: 53px;
+    }
 
+    .panel {
+        padding: 23px 17px;
+    }
+}
 </style>
 </head>
 
@@ -187,41 +243,62 @@ canvas {
 
 <div id="game">
 
-    <canvas id="canvas"></canvas>
+<canvas id="canvas"></canvas>
 
-    <div class="hud">
-        <div class="stat">⭐ <span id="score">0</span></div>
-        <div class="stat">🎁 <span id="gifts">0</span></div>
-        <div class="stat">📍 <span id="distance">0</span> m</div>
+<div class="hud">
+    <div class="stat">⭐ <span id="score">0</span></div>
+    <div class="stat">🎒 <span id="memories">0</span></div>
+    <div class="stat">📍 <span id="distance">0</span> m</div>
+</div>
+
+<div id="progress">
+    <div id="progressFill"></div>
+</div>
+
+<div id="chapter">CHAPTER 1: THE BEGINNING</div>
+
+<div id="hint">
+    ← → Move &nbsp; | &nbsp; ↑ Jump &nbsp; | &nbsp; ↓ Slide
+</div>
+
+<div class="controls">
+    <button class="control-btn" id="left">←</button>
+    <button class="control-btn" id="jump">↑</button>
+    <button class="control-btn" id="slide">↓</button>
+    <button class="control-btn" id="right">→</button>
+</div>
+
+<div id="overlay">
+    <div class="panel">
+        <div style="font-size:55px">❄️👩🏻‍💻✨</div>
+
+        <h1>FATIMA'S<br>WINTER ADVENTURE</h1>
+
+        <p>
+            Welcome to my little world!
+
+            <br><br>
+
+            I'm Fatima, an IT student who loves travelling,
+            discovering new experiences, playing football
+            and enjoying good food.
+
+            <br><br>
+
+            Join me on a magical winter adventure.
+            Collect memories, explore my interests
+            and discover my story!
+
+            <br><br>
+
+            <b>Reach 1000 meters to unlock my About Me story!</b>
+        </p>
+
+        <button class="main-btn" id="startBtn">
+            START MY ADVENTURE ▶
+        </button>
     </div>
-
-    <div id="progress">
-        <div id="progressFill"></div>
-    </div>
-
-    <div id="hint">← → Move &nbsp; | &nbsp; ↑ Jump &nbsp; | &nbsp; ↓ Slide</div>
-
-    <div class="controls">
-        <button class="control-btn" id="left">←</button>
-        <button class="control-btn" id="jump">↑</button>
-        <button class="control-btn" id="slide">↓</button>
-        <button class="control-btn" id="right">→</button>
-    </div>
-
-    <div id="overlay">
-        <div class="panel">
-            <div style="font-size:55px">❄️🏃‍♂️🎄</div>
-            <h1>SNOW RUSH</h1>
-            <p>
-                The winter festival has lost its magic stars!
-                Run through the snowy city, avoid obstacles,
-                collect gifts and bring the stars back.
-                <br><br>
-                <b>Reach 1000 meters to finish your adventure!</b>
-            </p>
-            <button class="main-btn" id="startBtn">START RUN ▶</button>
-        </div>
-    </div>
+</div>
 
 </div>
 
@@ -229,31 +306,38 @@ canvas {
 const canvas = document.getElementById("canvas");
 const ctx = canvas.getContext("2d");
 
-let W, H;
+let W, H, dpr;
 
 function resize() {
-    W = canvas.width = window.innerWidth * devicePixelRatio;
-    H = canvas.height = window.innerHeight * devicePixelRatio;
-    ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+
     W = window.innerWidth;
     H = window.innerHeight;
+
+    canvas.width = W * dpr;
+    canvas.height = H * dpr;
+
+    ctx.setTransform(dpr,0,0,dpr,0,0);
 }
-window.addEventListener("resize", resize);
+
+window.addEventListener("resize",resize);
 resize();
 
 const $ = id => document.getElementById(id);
 
 let running = false;
-let finished = false;
 let score = 0;
-let gifts = 0;
+let memories = 0;
 let distance = 0;
 let speed = 6;
 let frame = 0;
+
 let objects = [];
 let particles = [];
 let snowflakes = [];
 let trees = [];
+
+const lanes = [-1,0,1];
 
 const player = {
     lane: 0,
@@ -264,237 +348,267 @@ const player = {
     anim: 0
 };
 
-const lanes = [-1, 0, 1];
+// Collectibles related to Fatima's About Me page
+const collectibles = [
+    {type:"laptop", icon:"💻", name:"IT & Programming"},
+    {type:"passport", icon:"✈️", name:"Travel"},
+    {type:"football", icon:"⚽", name:"Football"},
+    {type:"food", icon:"🍕", name:"Good Food"},
+    {type:"star", icon:"✨", name:"New Experiences"}
+];
 
-function laneX(lane, depth) {
-    const roadCenter = W / 2;
-    const roadWidth = Math.min(W * .9, 720);
-    const perspective = .35 + depth * .65;
-    return roadCenter + lane * roadWidth * .25 * perspective;
+function laneX(lane,depth) {
+    const roadWidth = Math.min(W*.9,720);
+    return W/2 + lane*roadWidth*.25*(.35+depth*.65);
 }
 
 function roadY(depth) {
-    return H * .40 + depth * H * .68;
+    return H*.40+depth*H*.68;
 }
 
 function addObject() {
-    const lane = lanes[Math.floor(Math.random() * 3)];
-    const typeRoll = Math.random();
+    const lane = lanes[Math.floor(Math.random()*3)];
 
-    let type = "barrier";
+    let type;
 
-    if (typeRoll < .35) type = "gift";
-    else if (typeRoll < .52) type = "star";
-    else if (typeRoll < .72) type = "barrier";
-    else if (typeRoll < .86) type = "snowman";
-    else type = "arch";
+    if (Math.random()<.62) {
+        type = collectibles[
+            Math.floor(Math.random()*collectibles.length)
+        ].type;
+    } else {
+        const obstacles = ["barrier","snowman","arch"];
+        type = obstacles[
+            Math.floor(Math.random()*obstacles.length)
+        ];
+    }
 
     objects.push({
         lane,
-        depth: 0,
+        depth:0,
         type,
-        collected: false
+        collected:false
     });
 }
 
 function resetGame() {
     score = 0;
-    gifts = 0;
+    memories = 0;
     distance = 0;
     speed = 6;
     frame = 0;
+
     objects = [];
     particles = [];
+    trees = [];
+
     player.lane = 0;
     player.xLane = 0;
     player.jump = 0;
     player.jumpVelocity = 0;
     player.sliding = 0;
     player.anim = 0;
-    finished = false;
+
     updateHUD();
 }
 
 function updateHUD() {
     $("score").textContent = score;
-    $("gifts").textContent = gifts;
+    $("memories").textContent = memories;
     $("distance").textContent = Math.floor(distance);
+
     $("progressFill").style.width =
-        Math.min(distance / 1000 * 100, 100) + "%";
+        Math.min(distance/1000*100,100)+"%";
+
+    if(distance<300) {
+        $("chapter").textContent="CHAPTER 1: THE BEGINNING";
+    } else if(distance<650) {
+        $("chapter").textContent="CHAPTER 2: DISCOVER YOUR WORLD";
+    } else {
+        $("chapter").textContent="CHAPTER 3: THE FINAL ADVENTURE";
+    }
 }
 
 function moveLeft() {
-    if (!running) return;
-    player.lane = Math.max(-1, player.lane - 1);
+    if(running)
+        player.lane=Math.max(-1,player.lane-1);
 }
 
 function moveRight() {
-    if (!running) return;
-    player.lane = Math.min(1, player.lane + 1);
+    if(running)
+        player.lane=Math.min(1,player.lane+1);
 }
 
 function jump() {
-    if (!running || player.jump > 0) return;
-    player.jumpVelocity = 15;
+    if(!running || player.jump>0) return;
+    player.jumpVelocity=15;
 }
 
 function slide() {
-    if (!running) return;
-    player.sliding = 38;
+    if(running) player.sliding=38;
 }
 
-document.addEventListener("keydown", e => {
-    if (["ArrowLeft", "a", "A"].includes(e.key)) moveLeft();
-    if (["ArrowRight", "d", "D"].includes(e.key)) moveRight();
-    if (["ArrowUp", "w", "W", " "].includes(e.key)) {
+document.addEventListener("keydown",e=>{
+    if(["ArrowLeft","a","A"].includes(e.key)) moveLeft();
+    if(["ArrowRight","d","D"].includes(e.key)) moveRight();
+
+    if(["ArrowUp","w","W"," "].includes(e.key)) {
         e.preventDefault();
         jump();
     }
-    if (["ArrowDown", "s", "S"].includes(e.key)) slide();
+
+    if(["ArrowDown","s","S"].includes(e.key)) slide();
 });
 
-function bindButton(id, action) {
-    const el = $(id);
-    el.addEventListener("pointerdown", e => {
+function bindButton(id,action) {
+    $(id).addEventListener("pointerdown",e=>{
         e.preventDefault();
         action();
     });
 }
 
-bindButton("left", moveLeft);
-bindButton("right", moveRight);
-bindButton("jump", jump);
-bindButton("slide", slide);
+bindButton("left",moveLeft);
+bindButton("right",moveRight);
+bindButton("jump",jump);
+bindButton("slide",slide);
 
-let touchStartX = 0;
-let touchStartY = 0;
+let touchX=0;
+let touchY=0;
 
-canvas.addEventListener("touchstart", e => {
-    touchStartX = e.changedTouches[0].clientX;
-    touchStartY = e.changedTouches[0].clientY;
-}, { passive: true });
+canvas.addEventListener("touchstart",e=>{
+    touchX=e.changedTouches[0].clientX;
+    touchY=e.changedTouches[0].clientY;
+},{passive:true});
 
-canvas.addEventListener("touchend", e => {
-    if (!running) return;
+canvas.addEventListener("touchend",e=>{
+    if(!running) return;
 
-    const dx = e.changedTouches[0].clientX - touchStartX;
-    const dy = e.changedTouches[0].clientY - touchStartY;
+    const dx=e.changedTouches[0].clientX-touchX;
+    const dy=e.changedTouches[0].clientY-touchY;
 
-    if (Math.abs(dx) > Math.abs(dy)) {
-        if (dx > 25) moveRight();
-        if (dx < -25) moveLeft();
+    if(Math.abs(dx)>Math.abs(dy)) {
+        if(dx>25) moveRight();
+        if(dx< -25) moveLeft();
     } else {
-        if (dy < -25) jump();
-        if (dy > 25) slide();
+        if(dy< -25) jump();
+        if(dy>25) slide();
     }
-}, { passive: true });
+},{passive:true});
+
+// Background
 
 function drawBackground() {
-    const sky = ctx.createLinearGradient(0, 0, 0, H);
-    sky.addColorStop(0, "#102d50");
-    sky.addColorStop(.55, "#8ab9da");
-    sky.addColorStop(1, "#e8f8ff");
+    const sky=ctx.createLinearGradient(0,0,0,H);
 
-    ctx.fillStyle = sky;
-    ctx.fillRect(0, 0, W, H);
+    sky.addColorStop(0,"#102d50");
+    sky.addColorStop(.55,"#8ab9da");
+    sky.addColorStop(1,"#e8f8ff");
+
+    ctx.fillStyle=sky;
+    ctx.fillRect(0,0,W,H);
 
     // Moon
-    ctx.fillStyle = "#fff4cc";
+    ctx.fillStyle="#fff4cc";
     ctx.beginPath();
-    ctx.arc(W * .78, H * .15, 34, 0, Math.PI * 2);
+    ctx.arc(W*.78,H*.15,34,0,Math.PI*2);
     ctx.fill();
 
-    // Distant mountains
-    ctx.fillStyle = "#d6edfa";
+    // Mountains
+    ctx.fillStyle="#d6edfa";
     ctx.beginPath();
-    ctx.moveTo(0, H * .43);
-    for (let x = 0; x <= W; x += 70) {
-        ctx.lineTo(x, H * (.27 + Math.sin(x * .015) * .08));
+    ctx.moveTo(0,H*.43);
+
+    for(let x=0;x<=W;x+=60) {
+        ctx.lineTo(x,H*(.27+Math.sin(x*.015)*.08));
     }
-    ctx.lineTo(W, H);
-    ctx.lineTo(0, H);
+
+    ctx.lineTo(W,H);
+    ctx.lineTo(0,H);
     ctx.fill();
 
-    // City buildings
-    for (let i = 0; i < 12; i++) {
-        let x = i * W / 10;
-        let height = 65 + (i * 37 % 100);
+    // City
+    for(let i=0;i<12;i++) {
+        const x=i*W/10;
+        const height=65+(i*37%100);
 
-        ctx.fillStyle = i % 2 ? "#315779" : "#426a8c";
-        ctx.fillRect(x, H * .40 - height, W / 14, height);
+        ctx.fillStyle=i%2?"#315779":"#426a8c";
+        ctx.fillRect(x,H*.40-height,W/14,height);
 
-        for (let wy = H * .40 - height + 12; wy < H * .40 - 10; wy += 22) {
-            ctx.fillStyle = "#ffe8a5";
-            ctx.fillRect(x + 10, wy, 7, 9);
-            ctx.fillRect(x + 26, wy, 7, 9);
+        for(let wy=H*.40-height+12;wy<H*.40-10;wy+=22) {
+            ctx.fillStyle="#ffe8a5";
+            ctx.fillRect(x+10,wy,7,9);
+            ctx.fillRect(x+26,wy,7,9);
         }
     }
 }
 
-function drawRoad() {
-    const top = H * .40;
-    const bottom = H * 1.1;
+// Road
 
-    ctx.fillStyle = "#d9effa";
+function drawRoad() {
+    const top=H*.40;
+    const bottom=H*1.1;
+
+    ctx.fillStyle="#d9effa";
     ctx.beginPath();
-    ctx.moveTo(W * .35, top);
-    ctx.lineTo(W * .65, top);
-    ctx.lineTo(W * 1.05, bottom);
-    ctx.lineTo(-W * .05, bottom);
+    ctx.moveTo(W*.35,top);
+    ctx.lineTo(W*.65,top);
+    ctx.lineTo(W*1.05,bottom);
+    ctx.lineTo(-W*.05,bottom);
     ctx.closePath();
     ctx.fill();
 
-    // Three road lanes
-    for (let i = 0; i < 3; i++) {
-        const leftTop = W * (.35 + i * .10);
-        const rightTop = W * (.45 + i * .10);
-        const leftBottom = W * (-.05 + i * .366);
-        const rightBottom = W * (.316 + i * .366);
+    for(let i=0;i<3;i++) {
+        const lt=W*(.35+i*.10);
+        const rt=W*(.45+i*.10);
+        const lb=W*(-.05+i*.366);
+        const rb=W*(.316+i*.366);
 
-        ctx.fillStyle = i % 2 === 0 ? "#b5d5e8" : "#c5e1f0";
+        ctx.fillStyle=i%2===0?"#b5d5e8":"#c5e1f0";
+
         ctx.beginPath();
-        ctx.moveTo(leftTop, top);
-        ctx.lineTo(rightTop, top);
-        ctx.lineTo(rightBottom, bottom);
-        ctx.lineTo(leftBottom, bottom);
+        ctx.moveTo(lt,top);
+        ctx.lineTo(rt,top);
+        ctx.lineTo(rb,bottom);
+        ctx.lineTo(lb,bottom);
         ctx.closePath();
         ctx.fill();
     }
 
-    // Lane markings
-    const shift = (frame * speed * .7) % 65;
+    const shift=(frame*speed*.7)%65;
 
-    ctx.strokeStyle = "#ffffffaa";
-    ctx.lineWidth = 3;
+    ctx.strokeStyle="#ffffffaa";
+    ctx.lineWidth=3;
 
-    for (let lane = 1; lane <= 2; lane++) {
-        for (let i = -1; i < 15; i++) {
-            let y = top + ((i * 65 + shift) % (H * .7));
-            let depth = (y - top) / (H * .7);
-            let x = W / 2 + (lane - 1.5) * W * .1 * (.35 + depth * .65);
+    for(let lane=1;lane<=2;lane++) {
+        for(let i=-1;i<15;i++) {
+            let y=top+((i*65+shift)%(H*.7));
+            let depth=(y-top)/(H*.7);
+            let x=W/2+(lane-1.5)*W*.1*(.35+depth*.65);
 
             ctx.beginPath();
-            ctx.moveTo(x, y);
-            ctx.lineTo(x, y + 12 + depth * 25);
+            ctx.moveTo(x,y);
+            ctx.lineTo(x,y+12+depth*25);
             ctx.stroke();
         }
     }
 }
 
-function drawTree(x, y, scale) {
+// Trees
+
+function drawTree(x,y,scale) {
     ctx.save();
-    ctx.translate(x, y);
-    ctx.scale(scale, scale);
+    ctx.translate(x,y);
+    ctx.scale(scale,scale);
 
-    ctx.fillStyle = "#704b38";
-    ctx.fillRect(-5, 0, 10, 30);
+    ctx.fillStyle="#704b38";
+    ctx.fillRect(-5,0,10,30);
 
-    for (let i = 0; i < 3; i++) {
-        ctx.fillStyle = ["#174b42", "#20634e", "#2b7858"][i];
+    for(let i=0;i<3;i++) {
+        ctx.fillStyle=["#174b42","#20634e","#2b7858"][i];
+
         ctx.beginPath();
-        ctx.moveTo(0, -75 + i * 25);
-        ctx.lineTo(-28 + i * 6, -15 + i * 20);
-        ctx.lineTo(28 - i * 6, -15 + i * 20);
+        ctx.moveTo(0,-75+i*25);
+        ctx.lineTo(-28+i*6,-15+i*20);
+        ctx.lineTo(28-i*6,-15+i*20);
         ctx.closePath();
         ctx.fill();
     }
@@ -503,390 +617,485 @@ function drawTree(x, y, scale) {
 }
 
 function drawScenery() {
-    // Trees moving towards the player
-    if (frame % 18 === 0) {
+    if(frame%18===0) {
         trees.push({
-            side: Math.random() > .5 ? -1 : 1,
-            depth: 0
+            side:Math.random()>.5?-1:1,
+            depth:0
         });
     }
 
-    trees.forEach(t => {
-        t.depth += .012 * speed / 6;
+    trees.forEach(t=>{
+        t.depth+=.012*speed/6;
 
-        const perspective = .3 + t.depth * 1.5;
-        const x = W / 2 + t.side * (W * .28 + t.depth * W * .40);
-        const y = H * .39 + t.depth * H * .72;
+        const perspective=.3+t.depth*1.5;
+        const x=W/2+t.side*(W*.28+t.depth*W*.40);
+        const y=H*.39+t.depth*H*.72;
 
-        drawTree(x, y, perspective * .8);
+        drawTree(x,y,perspective*.8);
     });
 
-    trees = trees.filter(t => t.depth < 1.3);
+    trees=trees.filter(t=>t.depth<1.3);
 }
 
+// Fatima character
+
 function drawPlayer() {
-    const targetX = laneX(player.lane, 1);
-    player.xLane += (targetX - player.xLane) * .23;
+    const targetX=laneX(player.lane,1);
 
-    const x = player.xLane;
-    const groundY = H * .82;
-    const y = groundY - player.jump;
+    player.xLane+=(targetX-player.xLane)*.23;
 
-    player.anim += .23;
+    const x=player.xLane;
+    const groundY=H*.82;
+    const y=groundY-player.jump;
 
-    // Shadow
-    ctx.fillStyle = "#31536c55";
+    player.anim+=.23;
+
+    ctx.fillStyle="#31536c55";
     ctx.beginPath();
-    ctx.ellipse(x, groundY + 10, 28, 9, 0, 0, Math.PI * 2);
+    ctx.ellipse(x,groundY+10,28,9,0,0,Math.PI*2);
     ctx.fill();
 
     ctx.save();
-    ctx.translate(x, y);
+    ctx.translate(x,y);
 
-    if (player.sliding > 0) {
-        ctx.rotate(-.15);
+    if(player.sliding>0) {
+        ctx.fillStyle="#315d9c";
+        ctx.fillRect(-24,-22,48,24);
 
-        // Sliding character
-        ctx.fillStyle = "#e54b4b";
-        ctx.fillRect(-24, -22, 48, 24);
-
-        ctx.fillStyle = "#f0c39b";
+        ctx.fillStyle="#f0c39b";
         ctx.beginPath();
-        ctx.arc(25, -19, 14, 0, Math.PI * 2);
+        ctx.arc(25,-19,14,0,Math.PI*2);
         ctx.fill();
 
-        ctx.fillStyle = "#253f60";
-        ctx.fillRect(-28, 0, 27, 9);
-        ctx.fillRect(5, 0, 27, 9);
+        ctx.fillStyle="#253f60";
+        ctx.fillRect(-28,0,27,9);
+        ctx.fillRect(5,0,27,9);
     } else {
-        const legMove = Math.sin(player.anim) * 11;
-        const armMove = Math.cos(player.anim) * 10;
+        const legMove=Math.sin(player.anim)*11;
+        const armMove=Math.cos(player.anim)*10;
 
         // Legs
-        ctx.strokeStyle = "#263e65";
-        ctx.lineWidth = 10;
-        ctx.lineCap = "round";
+        ctx.strokeStyle="#263e65";
+        ctx.lineWidth=10;
+        ctx.lineCap="round";
 
         ctx.beginPath();
-        ctx.moveTo(-8, 25);
-        ctx.lineTo(-12 + legMove, 52);
+        ctx.moveTo(-8,25);
+        ctx.lineTo(-12+legMove,52);
         ctx.stroke();
 
         ctx.beginPath();
-        ctx.moveTo(8, 25);
-        ctx.lineTo(12 - legMove, 52);
+        ctx.moveTo(8,25);
+        ctx.lineTo(12-legMove,52);
         ctx.stroke();
 
         // Shoes
-        ctx.fillStyle = "#ffffff";
-        ctx.fillRect(-22 + legMove, 48, 18, 8);
-        ctx.fillRect(5 - legMove, 48, 18, 8);
+        ctx.fillStyle="#ffffff";
+        ctx.fillRect(-22+legMove,48,18,8);
+        ctx.fillRect(5-legMove,48,18,8);
 
-        // Body / jacket
-        ctx.fillStyle = "#e94e58";
+        // Jacket
+        ctx.fillStyle="#b73548";
         ctx.beginPath();
-        ctx.roundRect(-18, -12, 36, 43, 10);
+        ctx.roundRect(-18,-12,36,43,10);
         ctx.fill();
 
         // Scarf
-        ctx.fillStyle = "#f8d34c";
-        ctx.fillRect(-16, -4, 32, 7);
-        ctx.fillRect(8, 0, 7, 22);
+        ctx.fillStyle="#f8d34c";
+        ctx.fillRect(-16,-4,32,7);
+        ctx.fillRect(8,0,7,22);
 
         // Arms
-        ctx.strokeStyle = "#e94e58";
-        ctx.lineWidth = 9;
+        ctx.strokeStyle="#b73548";
+        ctx.lineWidth=9;
 
         ctx.beginPath();
-        ctx.moveTo(-16, -5);
-        ctx.lineTo(-27, 12 + armMove);
+        ctx.moveTo(-16,-5);
+        ctx.lineTo(-27,12+armMove);
         ctx.stroke();
 
         ctx.beginPath();
-        ctx.moveTo(16, -5);
-        ctx.lineTo(27, 12 - armMove);
+        ctx.moveTo(16,-5);
+        ctx.lineTo(27,12-armMove);
         ctx.stroke();
 
-        // Head
-        ctx.fillStyle = "#f0c39b";
+        // Face
+        ctx.fillStyle="#f0c39b";
         ctx.beginPath();
-        ctx.arc(0, -27, 17, 0, Math.PI * 2);
+        ctx.arc(0,-27,17,0,Math.PI*2);
         ctx.fill();
 
         // Hair
-        ctx.fillStyle = "#4a3026";
+        ctx.fillStyle="#4a3026";
         ctx.beginPath();
-        ctx.arc(0, -34, 17, Math.PI, Math.PI * 2);
+        ctx.arc(0,-34,17,Math.PI,Math.PI*2);
         ctx.fill();
+
+        ctx.fillRect(-16,-34,5,27);
+        ctx.fillRect(11,-34,5,27);
 
         // Winter hat
-        ctx.fillStyle = "#e93d55";
+        ctx.fillStyle="#b73548";
         ctx.beginPath();
-        ctx.roundRect(-17, -47, 34, 10, 5);
+        ctx.roundRect(-17,-47,34,10,5);
         ctx.fill();
 
         ctx.beginPath();
-        ctx.arc(0, -48, 7, 0, Math.PI * 2);
-        ctx.fillStyle = "#fff";
+        ctx.arc(0,-48,7,0,Math.PI*2);
+        ctx.fillStyle="#fff";
         ctx.fill();
 
         // Face
-        ctx.fillStyle = "#24364d";
+        ctx.fillStyle="#24364d";
         ctx.beginPath();
-        ctx.arc(-6, -27, 2, 0, Math.PI * 2);
-        ctx.arc(6, -27, 2, 0, Math.PI * 2);
+        ctx.arc(-6,-27,2,0,Math.PI*2);
+        ctx.arc(6,-27,2,0,Math.PI*2);
         ctx.fill();
     }
 
     ctx.restore();
+
+    // Character name
+    ctx.font="bold 12px Arial";
+    ctx.textAlign="center";
+    ctx.fillStyle="white";
+    ctx.shadowColor="#102d50";
+    ctx.shadowBlur=5;
+    ctx.fillText("FATIMA",x,groundY+31);
+    ctx.shadowBlur=0;
 }
+
+// Objects
 
 function drawObject(obj) {
-    const depth = obj.depth;
-    const x = laneX(obj.lane, depth);
-    const y = roadY(depth);
-    const scale = .25 + depth * 1.1;
+    const scale=.25+obj.depth*1.1;
+    const x=laneX(obj.lane,obj.depth);
+    const y=roadY(obj.depth);
 
     ctx.save();
-    ctx.translate(x, y);
-    ctx.scale(scale, scale);
+    ctx.translate(x,y);
+    ctx.scale(scale,scale);
 
-    if (obj.type === "gift") {
-        ctx.fillStyle = "#e83e50";
-        ctx.fillRect(-17, -30, 34, 30);
-        ctx.fillStyle = "#ffe36d";
-        ctx.fillRect(-4, -30, 8, 30);
-        ctx.fillRect(-17, -19, 34, 6);
-        ctx.fillStyle = "#ffe36d";
+    if(["laptop","passport","football","food","star"].includes(obj.type)) {
+        const icons={
+            laptop:"💻",
+            passport:"✈️",
+            football:"⚽",
+            food:"🍕",
+            star:"✨"
+        };
+
+        ctx.font="43px Arial";
+        ctx.textAlign="center";
+        ctx.shadowColor="#ffe45e";
+        ctx.shadowBlur=18;
+        ctx.fillText(icons[obj.type],0,-15);
+    }
+
+    if(obj.type==="barrier") {
+        ctx.fillStyle="#a14e3d";
+        ctx.fillRect(-32,-35,64,35);
+        ctx.fillStyle="#f5d8b1";
+        ctx.fillRect(-32,-30,64,8);
+    }
+
+    if(obj.type==="snowman") {
+        ctx.fillStyle="white";
+
         ctx.beginPath();
-        ctx.arc(-6, -35, 7, 0, Math.PI * 2);
-        ctx.arc(6, -35, 7, 0, Math.PI * 2);
-        ctx.fill();
-    }
-
-    if (obj.type === "star") {
-        ctx.fillStyle = "#ffe45e";
-        ctx.shadowColor = "#ffe45e";
-        ctx.shadowBlur = 20;
-        ctx.font = "42px Arial";
-        ctx.textAlign = "center";
-        ctx.fillText("⭐", 0, -8);
-    }
-
-    if (obj.type === "barrier") {
-        ctx.fillStyle = "#a14e3d";
-        ctx.fillRect(-32, -35, 64, 35);
-        ctx.fillStyle = "#f5d8b1";
-        ctx.fillRect(-32, -30, 64, 8);
-        ctx.fillStyle = "#d3a78b";
-        ctx.fillRect(-32, -35, 8, 35);
-        ctx.fillRect(24, -35, 8, 35);
-    }
-
-    if (obj.type === "snowman") {
-        ctx.fillStyle = "#fff";
-        ctx.beginPath();
-        ctx.arc(0, -18, 22, 0, Math.PI * 2);
-        ctx.arc(0, -48, 15, 0, Math.PI * 2);
+        ctx.arc(0,-18,22,0,Math.PI*2);
+        ctx.arc(0,-48,15,0,Math.PI*2);
         ctx.fill();
 
-        ctx.fillStyle = "#252f44";
-        ctx.fillRect(-13, -70, 26, 7);
-        ctx.fillRect(-9, -87, 18, 18);
+        ctx.fillStyle="#252f44";
+        ctx.fillRect(-13,-70,26,7);
+        ctx.fillRect(-9,-87,18,18);
 
-        ctx.fillStyle = "#e75b43";
-        ctx.fillRect(-2, -45, 4, 14);
+        ctx.fillStyle="#e75b43";
+        ctx.fillRect(-2,-45,4,14);
     }
 
-    if (obj.type === "arch") {
-        ctx.fillStyle = "#3a8c9d";
-        ctx.fillRect(-34, -75, 10, 75);
-        ctx.fillRect(24, -75, 10, 75);
-        ctx.fillRect(-34, -75, 68, 12);
-        ctx.fillStyle = "#fff";
-        ctx.font = "bold 13px Arial";
-        ctx.textAlign = "center";
-        ctx.fillText("SLIDE!", 0, -48);
+    if(obj.type==="arch") {
+        ctx.fillStyle="#3a8c9d";
+        ctx.fillRect(-34,-75,10,75);
+        ctx.fillRect(24,-75,10,75);
+        ctx.fillRect(-34,-75,68,12);
+
+        ctx.fillStyle="white";
+        ctx.font="bold 13px Arial";
+        ctx.textAlign="center";
+        ctx.fillText("SLIDE!",0,-48);
     }
 
     ctx.restore();
 }
 
+// Snow
+
 function createSnow() {
-    for (let i = 0; i < 85; i++) {
+    snowflakes=[];
+
+    for(let i=0;i<85;i++) {
         snowflakes.push({
-            x: Math.random() * W,
-            y: Math.random() * H,
-            r: Math.random() * 3 + 1,
-            speed: Math.random() * 2 + .5
+            x:Math.random()*W,
+            y:Math.random()*H,
+            r:Math.random()*3+1,
+            speed:Math.random()*2+.5
         });
     }
 }
 
 function drawSnow() {
-    ctx.fillStyle = "white";
+    ctx.fillStyle="white";
 
-    snowflakes.forEach(s => {
-        s.y += s.speed;
-        s.x += Math.sin(frame * .01 + s.y) * .4;
+    snowflakes.forEach(s=>{
+        s.y+=s.speed;
+        s.x+=Math.sin(frame*.01+s.y)*.4;
 
-        if (s.y > H) {
-            s.y = -5;
-            s.x = Math.random() * W;
+        if(s.y>H) {
+            s.y=-5;
+            s.x=Math.random()*W;
         }
 
-        ctx.globalAlpha = .7;
+        ctx.globalAlpha=.7;
         ctx.beginPath();
-        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
         ctx.fill();
     });
 
-    ctx.globalAlpha = 1;
+    ctx.globalAlpha=1;
 }
 
-function addSparkles(x, y) {
-    for (let i = 0; i < 12; i++) {
+// Sparkles
+
+function addSparkles(x,y) {
+    for(let i=0;i<14;i++) {
         particles.push({
-            x, y,
-            vx: (Math.random() - .5) * 6,
-            vy: (Math.random() - .5) * 6,
-            life: 30
+            x,y,
+            vx:(Math.random()-.5)*6,
+            vy:(Math.random()-.5)*6,
+            life:30
         });
     }
 }
 
 function drawParticles() {
-    particles.forEach(p => {
-        p.x += p.vx;
-        p.y += p.vy;
+    particles.forEach(p=>{
+        p.x+=p.vx;
+        p.y+=p.vy;
         p.life--;
 
-        ctx.globalAlpha = p.life / 30;
-        ctx.fillStyle = "#ffe66d";
+        ctx.globalAlpha=p.life/30;
+        ctx.fillStyle="#ffe66d";
+
         ctx.beginPath();
-        ctx.arc(p.x, p.y, 3, 0, Math.PI * 2);
+        ctx.arc(p.x,p.y,3,0,Math.PI*2);
         ctx.fill();
     });
 
-    ctx.globalAlpha = 1;
-    particles = particles.filter(p => p.life > 0);
+    ctx.globalAlpha=1;
+    particles=particles.filter(p=>p.life>0);
 }
 
+// Ending
+
 function endGame(won) {
-    running = false;
-    finished = won;
+    if(!running) return;
 
-    const panel = $("overlay");
-    panel.style.display = "flex";
+    running=false;
 
-    if (won) {
-        panel.innerHTML = `
+    const panel=$("overlay");
+    panel.style.display="flex";
+
+    if(won) {
+        panel.innerHTML=`
         <div class="panel">
-            <div style="font-size:65px">🏆✨🎄</div>
+
+            <div style="font-size:65px">🏆❄️✨</div>
+
             <h1>YOU DID IT!</h1>
+
             <p>
-                You reached the end of the snowy city!
+                Congratulations!
+
+                You completed Fatima's Winter Adventure
+                and collected memories from her world.
+
+                <br><br>
+
+                ⭐ Points: ${score}
                 <br>
-                The magical stars are back and the winter festival is saved.
-                <br><br>
-                ⭐ Stars: ${score}<br>
-                🎁 Gifts: ${gifts}<br>
+                🎒 Memories: ${memories}
+                <br>
                 📍 Distance: 1000 m
+
                 <br><br>
-                <b>You are the Snow Rush Champion!</b>
+
+                <b>Now it's time to discover the person
+                behind the adventure!</b>
             </p>
-            <button class="main-btn" onclick="startGame()">PLAY AGAIN ↻</button>
+
+            <div class="interest-list">
+                <div class="interest">
+                    <span>💻</span>
+                    Information Technology
+                </div>
+
+                <div class="interest">
+                    <span>✈️</span>
+                    Travelling
+                </div>
+
+                <div class="interest">
+                    <span>⚽</span>
+                    Football
+                </div>
+
+                <div class="interest">
+                    <span>🍕</span>
+                    Good Food
+                </div>
+
+                <div class="interest">
+                    <span>🎢</span>
+                    New Adventures
+                </div>
+
+                <div class="interest">
+                    <span>✨</span>
+                    Creativity
+                </div>
+            </div>
+
+            <button class="main-btn" onclick="window.location.href='about.html'">
+                DISCOVER MY ABOUT ME PAGE ↗
+            </button>
+
+            <br>
+
+            <button class="secondary-btn" onclick="startGame()">
+                PLAY AGAIN ↻
+            </button>
+
         </div>`;
     } else {
-        panel.innerHTML = `
+        panel.innerHTML=`
         <div class="panel">
-            <div style="font-size:65px">❄️💫</div>
-            <h1>RUN OVER!</h1>
+
+            <div style="font-size:60px">❄️💫</div>
+
+            <h1>ADVENTURE PAUSED!</h1>
+
             <p>
-                You ran ${Math.floor(distance)} meters!
-                <br>
-                Collected ${score} stars and ${gifts} gifts.
+                Your adventure isn't over yet!
+
                 <br><br>
-                Try again and save the winter festival!
+
+                You travelled ${Math.floor(distance)} meters
+                and collected ${memories} memories.
+
+                <br><br>
+
+                Try again and discover more of Fatima's world!
             </p>
-            <button class="main-btn" onclick="startGame()">TRY AGAIN ↻</button>
+
+            <button class="main-btn" onclick="startGame()">
+                TRY AGAIN ↻
+            </button>
+
         </div>`;
     }
 }
 
+// Game update
+
 function update() {
-    if (!running) return;
+    if(!running) return;
 
     frame++;
 
-    // Medium starting speed, then a gentle increase
-    speed = Math.min(6 + distance / 400, 9.5);
+    speed=Math.min(6+distance/400,9.5);
+    distance+=speed*.075;
 
-    distance += speed * .075;
-
-    if (distance >= 1000) {
-        distance = 1000;
+    if(distance>=1000) {
+        distance=1000;
         updateHUD();
         endGame(true);
         return;
     }
 
-    if (frame % 58 === 0) addObject();
+    if(frame%58===0) addObject();
 
     // Jump physics
-    if (player.jump > 0 || player.jumpVelocity > 0) {
-        player.jump += player.jumpVelocity;
-        player.jumpVelocity -= .85;
+    if(player.jump>0 || player.jumpVelocity>0) {
+        player.jump+=player.jumpVelocity;
+        player.jumpVelocity-=.85;
 
-        if (player.jump <= 0) {
-            player.jump = 0;
-            player.jumpVelocity = 0;
+        if(player.jump<=0) {
+            player.jump=0;
+            player.jumpVelocity=0;
         }
     }
 
-    if (player.sliding > 0) player.sliding--;
+    if(player.sliding>0) player.sliding--;
 
-    objects.forEach(obj => {
-        obj.depth += speed * .0019;
+    objects.forEach(obj=>{
+        obj.depth+=speed*.0019;
 
-        if (obj.depth > .90 && obj.depth < 1.03 && !obj.collected) {
-            if (obj.lane === player.lane) {
-                if (obj.type === "gift" || obj.type === "star") {
-                    obj.collected = true;
+        if(obj.depth>.90 && obj.depth<1.03 && !obj.collected) {
+            if(obj.lane===player.lane) {
 
-                    if (obj.type === "gift") gifts++;
-                    else score += 10;
+                const isCollectible=[
+                    "laptop","passport","football","food","star"
+                ].includes(obj.type);
 
-                    addSparkles(W / 2, H * .75);
+                if(isCollectible) {
+                    obj.collected=true;
+
+                    memories++;
+                    score+=20;
+
+                    const icons={
+                        laptop:"💻",
+                        passport:"✈️",
+                        football:"⚽",
+                        food:"🍕",
+                        star:"✨"
+                    };
+
+                    const x=laneX(obj.lane,1);
+                    addSparkles(x,H*.75);
                 } else {
-                    let avoided = false;
+                    let avoided=false;
 
-                    if (obj.type === "barrier" || obj.type === "snowman") {
-                        avoided = player.jump > 45;
+                    if(obj.type==="barrier" || obj.type==="snowman") {
+                        avoided=player.jump>45;
                     }
 
-                    if (obj.type === "arch") {
-                        avoided = player.sliding > 0;
+                    if(obj.type==="arch") {
+                        avoided=player.sliding>0;
                     }
 
-                    if (!avoided) {
+                    if(!avoided) {
                         endGame(false);
                         return;
                     }
 
-                    obj.collected = true;
+                    obj.collected=true;
                 }
             }
         }
     });
 
-    objects = objects.filter(o => o.depth < 1.18 && !o.collected);
+    objects=objects.filter(o=>o.depth<1.18&&!o.collected);
 
     updateHUD();
 }
 
+// Rendering
+
 function render() {
-    ctx.clearRect(0, 0, W, H);
+    ctx.clearRect(0,0,W,H);
 
     drawBackground();
     drawScenery();
@@ -894,7 +1103,7 @@ function render() {
 
     objects
         .slice()
-        .sort((a, b) => a.depth - b.depth)
+        .sort((a,b)=>a.depth-b.depth)
         .forEach(drawObject);
 
     drawPlayer();
@@ -910,15 +1119,16 @@ function loop() {
 
 function startGame() {
     resetGame();
-    $("overlay").style.display = "none";
-    running = true;
+    $("overlay").style.display="none";
+    running=true;
 }
 
-$("startBtn").addEventListener("click", startGame);
+$("startBtn").addEventListener("click",startGame);
 
 createSnow();
 loop();
 
 </script>
+
 </body>
 </html>
