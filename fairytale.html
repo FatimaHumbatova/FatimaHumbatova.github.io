@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Christmas Rush 🎄</title>
+<title>Glamour Studio 💄</title>
 
 <style>
 * {
@@ -14,159 +14,383 @@
 }
 
 body {
-    background: #061b29;
-    font-family: 'Segoe UI', sans-serif;
-    color: white;
-    overflow: hidden;
+    font-family: 'Trebuchet MS', sans-serif;
+    background: linear-gradient(135deg, #ffe1ef, #e9d9ff, #fff0f5);
+    min-height: 100vh;
+    color: #603c60;
 }
 
-.game-container {
-    width: 100%;
-    height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: radial-gradient(ellipse at top, #24546a, #061b29 75%);
+header {
+    text-align: center;
+    padding: 25px 15px;
 }
 
-.game-box {
-    position: relative;
-    width: min(100%, 950px);
-    height: min(100vh, 650px);
-    overflow: hidden;
-    border: 3px solid #d8f5ff;
-    border-radius: 18px;
-    box-shadow: 0 0 35px #4bbbdc55;
-    background: #163f50;
+header h1 {
+    font-size: 36px;
+    color: #d34e91;
+    letter-spacing: 2px;
 }
 
-canvas {
-    display: block;
-    width: 100%;
-    height: 100%;
+header p {
+    margin-top: 8px;
+    color: #96658c;
 }
 
-.hud {
-    position: absolute;
-    top: 15px;
-    left: 18px;
-    right: 18px;
-    display: flex;
-    justify-content: space-between;
-    z-index: 3;
-    pointer-events: none;
-}
-
-.stat {
-    background: #071e2ccc;
-    border: 1px solid #ffffff55;
-    padding: 10px 17px;
-    border-radius: 12px;
-    font-weight: bold;
-    font-size: 17px;
-}
-
-.overlay {
-    position: absolute;
-    inset: 0;
-    z-index: 5;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: #041b29b9;
-    padding: 20px;
+.game {
+    max-width: 1100px;
+    margin: auto;
+    padding: 15px;
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 22px;
 }
 
 .panel {
+    background: rgba(255,255,255,.85);
+    border-radius: 25px;
+    padding: 22px;
+    box-shadow: 0 10px 35px #bd83b833;
+}
+
+h2 {
+    color: #cf5295;
+    margin-bottom: 18px;
     text-align: center;
-    max-width: 430px;
-    width: 100%;
-    padding: 32px 24px;
-    border: 2px solid #b8eaff;
-    border-radius: 24px;
-    background: linear-gradient(145deg, #15516b, #092b42);
-    box-shadow: 0 0 35px #7de3ff55;
 }
 
-.panel h1 {
-    font-size: clamp(28px, 6vw, 43px);
-    color: #fff2bd;
-    margin-bottom: 12px;
-    text-shadow: 0 3px 10px #000;
+.preview {
+    background: linear-gradient(180deg,#fce3f1,#eadcff);
+    border-radius: 22px;
+    min-height: 530px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
 }
 
-.panel p {
-    line-height: 1.7;
-    color: #e4f7ff;
+.preview::before {
+    content: "✦";
+    position: absolute;
+    top: 35px;
+    left: 35px;
+    font-size: 35px;
+    color: white;
+}
+
+.preview::after {
+    content: "✧";
+    position: absolute;
+    bottom: 70px;
+    right: 35px;
+    font-size: 45px;
+    color: white;
+}
+
+.model {
+    position: relative;
+    width: 210px;
+    height: 420px;
+    margin-top: 45px;
+}
+
+.hair-back {
+    position: absolute;
+    top: 12px;
+    left: 25px;
+    width: 160px;
+    height: 190px;
+    background: #563321;
+    border-radius: 48% 48% 40% 40%;
+    z-index: 1;
+}
+
+.head {
+    position: absolute;
+    top: 35px;
+    left: 53px;
+    width: 105px;
+    height: 125px;
+    background: #f5c5a8;
+    border-radius: 48% 48% 45% 45%;
+    z-index: 3;
+}
+
+.fringe {
+    position: absolute;
+    top: 17px;
+    left: 48px;
+    width: 112px;
+    height: 65px;
+    background: #563321;
+    border-radius: 55% 55% 35% 15%;
+    z-index: 4;
+}
+
+.eye {
+    position: absolute;
+    top: 75px;
+    width: 12px;
+    height: 7px;
+    border-radius: 50%;
+    background: #30212b;
+    z-index: 5;
+}
+
+.eye.left { left: 74px; }
+.eye.right { left: 125px; }
+
+.eyeshadow {
+    position: absolute;
+    top: 67px;
+    width: 22px;
+    height: 12px;
+    border-radius: 50%;
+    z-index: 4;
+    opacity: .7;
+}
+
+.eyeshadow.left { left: 69px; }
+.eyeshadow.right { left: 120px; }
+
+.nose {
+    position: absolute;
+    top: 87px;
+    left: 102px;
+    width: 5px;
+    height: 9px;
+    border-right: 1px solid #c78b79;
+    z-index: 5;
+}
+
+.blush {
+    position: absolute;
+    top: 100px;
+    width: 20px;
+    height: 10px;
+    background: #ed849d;
+    border-radius: 50%;
+    opacity: .55;
+    z-index: 4;
+}
+
+.blush.left { left: 63px; }
+.blush.right { left: 130px; }
+
+.lips {
+    position: absolute;
+    top: 115px;
+    left: 93px;
+    width: 22px;
+    height: 9px;
+    background: #d94c76;
+    border-radius: 50%;
+    z-index: 5;
+}
+
+.ear {
+    position: absolute;
+    top: 83px;
+    width: 15px;
+    height: 23px;
+    background: #f5c5a8;
+    border-radius: 50%;
+    z-index: 2;
+}
+
+.ear.left { left: 44px; }
+.ear.right { left: 153px; }
+
+.neck {
+    position: absolute;
+    top: 148px;
+    left: 91px;
+    width: 35px;
+    height: 50px;
+    background: #f5c5a8;
+    z-index: 2;
+}
+
+.body {
+    position: absolute;
+    top: 175px;
+    left: 30px;
+    width: 150px;
+    height: 225px;
+    z-index: 3;
+}
+
+.shoulders {
+    position: absolute;
+    top: 0;
+    left: 25px;
+    width: 100px;
+    height: 65px;
+    background: #f5c5a8;
+    border-radius: 45% 45% 10% 10%;
+}
+
+.dress {
+    position: absolute;
+    top: 35px;
+    left: 0;
+    width: 150px;
+    height: 170px;
+    background: #ed70a8;
+    clip-path: polygon(35% 0,65% 0,100% 100%,0 100%);
+    border-radius: 10px;
+}
+
+.necklace {
+    position: absolute;
+    top: 28px;
+    left: 60px;
+    width: 30px;
+    height: 28px;
+    border: 2px solid gold;
+    border-top: none;
+    border-radius: 0 0 50% 50%;
+    z-index: 5;
+}
+
+.crown {
+    position: absolute;
+    top: 5px;
+    left: 77px;
+    font-size: 28px;
+    z-index: 6;
+    display: none;
+}
+
+.earrings {
+    position: absolute;
+    top: 105px;
+    left: 45px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: gold;
+    box-shadow: 110px 0 gold;
+    z-index: 6;
+    display: none;
+}
+
+.tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
     margin-bottom: 20px;
 }
 
-.start-btn {
+.tab {
+    flex: 1;
+    min-width: 75px;
     border: none;
-    background: linear-gradient(135deg, #e83d50, #b71935);
-    color: white;
-    font-size: 19px;
+    padding: 11px 5px;
+    border-radius: 13px;
+    background: #f8e4f0;
+    color: #a34d82;
     font-weight: bold;
-    padding: 14px 35px;
-    border-radius: 30px;
     cursor: pointer;
-    box-shadow: 0 5px 0 #781527;
+}
+
+.tab.active {
+    background: #dc70a9;
+    color: white;
+}
+
+.section {
+    display: none;
+}
+
+.section.active {
+    display: block;
+}
+
+.section h3 {
+    margin: 15px 0 10px;
+    color: #9b568b;
+}
+
+.options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.option {
+    border: 2px solid #f2d5e8;
+    background: #fff7fc;
+    padding: 11px;
+    min-width: 60px;
+    border-radius: 13px;
+    cursor: pointer;
+    color: #774b72;
     transition: .2s;
 }
 
-.start-btn:hover {
+.option:hover {
+    background: #f8d8eb;
     transform: translateY(-3px);
 }
 
-.controls {
-    position: absolute;
-    bottom: 18px;
-    left: 0;
-    right: 0;
-    display: flex;
-    justify-content: space-between;
-    padding: 0 20px;
-    z-index: 4;
-    pointer-events: none;
+.option.selected {
+    border-color: #d34e91;
+    background: #fbe0ef;
 }
 
-.control-group {
-    display: flex;
-    gap: 9px;
-    pointer-events: auto;
-}
-
-.control-btn {
-    width: 52px;
-    height: 52px;
-    border: 2px solid #ffffffaa;
-    border-radius: 14px;
-    background: #092b42cc;
-    color: white;
-    font-size: 23px;
+.color {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 3px solid white;
+    outline: 1px solid #e8b9d8;
     cursor: pointer;
-    touch-action: none;
 }
 
-.control-btn:active {
-    background: #e83d50;
-    transform: scale(.93);
+input[type=color] {
+    width: 48px;
+    height: 40px;
+    border: none;
+    cursor: pointer;
+    background: transparent;
 }
 
-.hidden {
-    display: none !important;
+.save {
+    width: 100%;
+    padding: 15px;
+    margin-top: 20px;
+    background: linear-gradient(90deg,#dc66a4,#aa79df);
+    color: white;
+    border: none;
+    border-radius: 15px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
 }
 
-@media (max-width: 550px) {
-    .game-box {
-        border-radius: 0;
-        border: none;
-        height: 100vh;
+.save:hover {
+    opacity: .85;
+}
+
+#message {
+    text-align: center;
+    margin-top: 12px;
+    color: #bd4f91;
+    font-weight: bold;
+}
+
+@media(max-width:750px) {
+    .game {
+        grid-template-columns: 1fr;
     }
 
-    .stat {
-        font-size: 13px;
-        padding: 8px 10px;
+    .preview {
+        min-height: 480px;
+    }
+
+    header h1 {
+        font-size: 28px;
     }
 }
 </style>
@@ -174,581 +398,312 @@ canvas {
 
 <body>
 
-<div class="game-container">
-<div class="game-box">
+<header>
+    <h1>💗 GLAMOUR STUDIO 💗</h1>
+    <p>Your beauty, your style, your fashion story!</p>
+</header>
 
-<canvas id="game" width="900" height="650"></canvas>
+<div class="game">
 
-<div class="hud">
-    <div class="stat">🎁 Gifts: <span id="gifts">0</span></div>
-    <div class="stat">⭐ Score: <span id="score">0</span></div>
-    <div class="stat">🏆 Best: <span id="best">0</span></div>
-</div>
-
-<div class="overlay" id="startScreen">
     <div class="panel">
-        <h1>🎄 Christmas Rush</h1>
-        <p>
-            Santa needs your help! 🎅<br>
-            Run through the magical Christmas village,
-            collect presents and avoid wooden barriers!<br><br>
-            ← → Change lanes<br>
-            ↑ Jump over barriers<br>
-            ↓ Slide under barriers
-        </p>
-        <button class="start-btn" onclick="startGame()">
-            START ADVENTURE 🎁
-        </button>
-    </div>
-</div>
+        <h2>✨ Your Model</h2>
 
-<div class="overlay hidden" id="gameOver">
+        <div class="preview">
+            <div class="model">
+
+                <div class="hair-back" id="hairBack"></div>
+                <div class="ear left"></div>
+                <div class="ear right"></div>
+                <div class="head"></div>
+                <div class="fringe" id="fringe"></div>
+
+                <div class="eyeshadow left" id="shadowLeft"></div>
+                <div class="eyeshadow right" id="shadowRight"></div>
+
+                <div class="eye left"></div>
+                <div class="eye right"></div>
+                <div class="nose"></div>
+
+                <div class="blush left" id="blushLeft"></div>
+                <div class="blush right" id="blushRight"></div>
+
+                <div class="lips" id="lips"></div>
+
+                <div class="crown" id="crown">👑</div>
+                <div class="earrings" id="earrings"></div>
+
+                <div class="neck"></div>
+
+                <div class="body">
+                    <div class="shoulders"></div>
+                    <div class="necklace" id="necklace"></div>
+                    <div class="dress" id="dress"></div>
+                </div>
+
+            </div>
+        </div>
+
+        <button class="save" onclick="finishLook()">
+            📸 Finish My Look
+        </button>
+
+        <div id="message"></div>
+    </div>
+
     <div class="panel">
-        <h1>Oh No! ☃️</h1>
-        <p>
-            Your Christmas adventure is over!<br>
-            Score: <b id="finalScore">0</b><br>
-            Gifts collected: <b id="finalGifts">0</b>
-        </p>
-        <button class="start-btn" onclick="startGame()">
-            PLAY AGAIN 🔄
-        </button>
-    </div>
-</div>
+        <h2>💄 Beauty & Fashion</h2>
 
-<div class="controls">
-    <div class="control-group">
-        <button class="control-btn" id="left">◀</button>
-        <button class="control-btn" id="right">▶</button>
-    </div>
+        <div class="tabs">
+            <button class="tab active" onclick="openTab('makeup',this)">💋 Makeup</button>
+            <button class="tab" onclick="openTab('hair',this)">💇 Hair</button>
+            <button class="tab" onclick="openTab('outfit',this)">👗 Outfit</button>
+            <button class="tab" onclick="openTab('accessories',this)">💍 Extras</button>
+        </div>
 
-    <div class="control-group">
-        <button class="control-btn" id="jump">⬆</button>
-        <button class="control-btn" id="slide">⬇</button>
-    </div>
-</div>
+        <!-- MAKEUP -->
 
-</div>
+        <div class="section active" id="makeup">
+
+            <h3>💄 Lipstick</h3>
+            <div class="options">
+                <button class="option" onclick="lip('#e64b76',this)">Rose</button>
+                <button class="option" onclick="lip('#a8204d',this)">Cherry</button>
+                <button class="option" onclick="lip('#c75a42',this)">Coral</button>
+                <button class="option" onclick="lip('#9d548c',this)">Purple</button>
+                <button class="option" onclick="lip('#ef91a8',this)">Pink</button>
+            </div>
+
+            <h3>🎨 Eyeshadow</h3>
+            <div class="options">
+                <button class="option" onclick="shadow('#d68ac4',this)">Pink</button>
+                <button class="option" onclick="shadow('#b29be9',this)">Lavender</button>
+                <button class="option" onclick="shadow('#c6a16b',this)">Gold</button>
+                <button class="option" onclick="shadow('#8ba8b8',this)">Blue</button>
+                <button class="option" onclick="shadow('#e8a7a7',this)">Peach</button>
+            </div>
+
+            <h3>🌸 Blush</h3>
+            <div class="options">
+                <button class="option" onclick="blush('#f08b9d',this)">Pink</button>
+                <button class="option" onclick="blush('#e7a16e',this)">Peach</button>
+                <button class="option" onclick="blush('#bd7c9f',this)">Berry</button>
+                <button class="option" onclick="blush('transparent',this)">None</button>
+            </div>
+
+        </div>
+
+        <!-- HAIR -->
+
+        <div class="section" id="hair">
+
+            <h3>💇 Hair Color</h3>
+            <div class="options">
+                <button class="color" style="background:#563321" onclick="hairColor('#563321')"></button>
+                <button class="color" style="background:#17121c" onclick="hairColor('#17121c')"></button>
+                <button class="color" style="background:#b87935" onclick="hairColor('#b87935')"></button>
+                <button class="color" style="background:#d8a1a0" onclick="hairColor('#d8a1a0')"></button>
+                <button class="color" style="background:#b16ab4" onclick="hairColor('#b16ab4')"></button>
+                <button class="color" style="background:#d9a7c6" onclick="hairColor('#d9a7c6')"></button>
+            </div>
+
+            <h3>✨ Hair Style</h3>
+            <div class="options">
+                <button class="option" onclick="hairStyle('long',this)">Long</button>
+                <button class="option" onclick="hairStyle('short',this)">Short</button>
+                <button class="option" onclick="hairStyle('curly',this)">Curly</button>
+                <button class="option" onclick="hairStyle('bun',this)">Bun</button>
+            </div>
+
+        </div>
+
+        <!-- OUTFIT -->
+
+        <div class="section" id="outfit">
+
+            <h3>👗 Choose Your Outfit</h3>
+            <div class="options">
+                <button class="option" onclick="outfit('#ed70a8','dress',this)">💗 Pink Dress</button>
+                <button class="option" onclick="outfit('#9d7ce8','dress',this)">💜 Purple Dress</button>
+                <button class="option" onclick="outfit('#75b8dc','dress',this)">💙 Blue Dress</button>
+                <button class="option" onclick="outfit('#b5a0a0','dress',this)">🤍 Silver Dress</button>
+                <button class="option" onclick="outfit('#d9b14d','dress',this)">💛 Golden Dress</button>
+                <button class="option" onclick="outfit('#d85b60','dress',this)">❤️ Red Dress</button>
+            </div>
+
+            <h3>🎨 Custom Outfit Color</h3>
+            <div class="options">
+                <input type="color" value="#ed70a8" onchange="customOutfit(this.value)">
+            </div>
+
+        </div>
+
+        <!-- ACCESSORIES -->
+
+        <div class="section" id="accessories">
+
+            <h3>👑 Accessories</h3>
+            <div class="options">
+                <button class="option" onclick="accessory('crown',this)">👑 Crown</button>
+                <button class="option" onclick="accessory('earrings',this)">💎 Earrings</button>
+                <button class="option" onclick="accessory('necklace',this)">📿 Necklace</button>
+            </div>
+
+            <h3>👜 Your Style</h3>
+            <div class="options">
+                <button class="option" onclick="accessory('bag',this)">👜 Bag</button>
+                <button class="option" onclick="accessory('none',this)">Remove Bag</button>
+            </div>
+
+        </div>
+
+    </div>
 </div>
 
 <script>
-const canvas = document.getElementById("game");
-const ctx = canvas.getContext("2d");
 
-const W = 900;
-const H = 650;
+function openTab(id,button) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
 
-let running = false;
-let lane = 1;
-let score = 0;
-let gifts = 0;
-let speed = 3;
-let spawnTimer = 0;
-let giftTimer = 0;
-
-let obstacles = [];
-let presents = [];
-
-let jumpTime = 0;
-let slideTime = 0;
-
-let best = Number(localStorage.getItem("christmasBest")) || 0;
-
-document.getElementById("best").textContent = best;
-
-const laneX = [340, 450, 560];
-
-const player = {
-    x: 450,
-    y: 520
-};
-
-let snow = Array.from({length: 100}, () => ({
-    x: Math.random() * W,
-    y: Math.random() * H,
-    size: Math.random() * 3 + 1,
-    speed: Math.random() * 2 + 1
-}));
-
-function roundedRect(x, y, w, h, r, color) {
-    ctx.fillStyle = color;
-    ctx.beginPath();
-    ctx.roundRect(x, y, w, h, r);
-    ctx.fill();
+    document.getElementById(id).classList.add('active');
+    button.classList.add('active');
 }
 
-function drawBackground() {
-    let sky = ctx.createLinearGradient(0, 0, 0, H);
-    sky.addColorStop(0, "#102d52");
-    sky.addColorStop(.55, "#28617a");
-    sky.addColorStop(1, "#b7e5e8");
+function lip(color,button) {
+    document.getElementById('lips').style.background = color;
+    select(button);
+}
 
-    ctx.fillStyle = sky;
-    ctx.fillRect(0, 0, W, H);
+function shadow(color,button) {
+    document.getElementById('shadowLeft').style.background = color;
+    document.getElementById('shadowRight').style.background = color;
+    select(button);
+}
 
-    // Moon
-    ctx.fillStyle = "#fff1bd";
-    ctx.beginPath();
-    ctx.arc(735, 100, 39, 0, Math.PI * 2);
-    ctx.fill();
+function blush(color,button) {
+    document.getElementById('blushLeft').style.background = color;
+    document.getElementById('blushRight').style.background = color;
+    select(button);
+}
 
-    // Stars
-    for (let i = 0; i < 35; i++) {
-        let x = (i * 137) % W;
-        let y = (i * 67) % 250;
+function hairColor(color) {
+    document.getElementById('hairBack').style.background = color;
+    document.getElementById('fringe').style.background = color;
+}
 
-        ctx.fillStyle = "#fff8d5";
-        ctx.globalAlpha = .5 + Math.sin(Date.now() / 500 + i) * .3;
-        ctx.fillRect(x, y, 3, 3);
-    }
-    ctx.globalAlpha = 1;
+function hairStyle(style,button) {
+    const back = document.getElementById('hairBack');
+    const fringe = document.getElementById('fringe');
 
-    // Distant Christmas trees - decoration only
-    for (let i = 0; i < 12; i++) {
-        let x = i * 90 - 20;
-        drawTree(x, 340, .7);
+    back.style.width = '160px';
+    back.style.left = '25px';
+    back.style.height = '190px';
+    back.style.borderRadius = '48% 48% 40% 40%';
+
+    fringe.style.height = '65px';
+    fringe.style.borderRadius = '55% 55% 35% 15%';
+
+    if(style === 'short') {
+        back.style.height = '145px';
+        back.style.borderRadius = '48% 48% 15% 15%';
     }
 
-    // Snowy road
-    ctx.fillStyle = "#e9f6f7";
-    ctx.beginPath();
-    ctx.moveTo(270, 260);
-    ctx.lineTo(630, 260);
-    ctx.lineTo(850, 650);
-    ctx.lineTo(50, 650);
-    ctx.closePath();
-    ctx.fill();
-
-    // Road
-    ctx.fillStyle = "#435d6b";
-    ctx.beginPath();
-    ctx.moveTo(295, 260);
-    ctx.lineTo(605, 260);
-    ctx.lineTo(800, 650);
-    ctx.lineTo(100, 650);
-    ctx.closePath();
-    ctx.fill();
-
-    // Road edges
-    ctx.strokeStyle = "#ffffff";
-    ctx.lineWidth = 9;
-    ctx.beginPath();
-    ctx.moveTo(295, 260);
-    ctx.lineTo(100, 650);
-    ctx.moveTo(605, 260);
-    ctx.lineTo(800, 650);
-    ctx.stroke();
-
-    // Moving lane markers
-    for (let i = 0; i < 9; i++) {
-        let y = ((i * 90 + Date.now() * speed / 30) % 430) + 240;
-        let perspective = (y - 240) / 410;
-        let x1 = 450 - 155 * perspective;
-        let x2 = 450 + 155 * perspective;
-
-        ctx.strokeStyle = "#d5e5e9";
-        ctx.lineWidth = 3 + perspective * 3;
-        ctx.beginPath();
-        ctx.moveTo(x1, y);
-        ctx.lineTo(x2, y);
-        ctx.stroke();
+    if(style === 'curly') {
+        back.style.height = '210px';
+        back.style.borderRadius = '45% 55% 45% 45%';
+        back.style.width = '175px';
+        back.style.left = '17px';
     }
 
-    // Trees on the sides
-    drawTree(65, 470, 1.1);
-    drawTree(830, 470, 1.1);
-    drawTree(180, 370, .8);
-    drawTree(720, 370, .8);
-
-    // Houses
-    ctx.font = "35px Arial";
-    ctx.fillText("🏠", 15, 300);
-    ctx.fillText("🏠", 820, 300);
-}
-
-function drawTree(x, y, s) {
-    ctx.save();
-    ctx.translate(x, y);
-    ctx.scale(s, s);
-
-    ctx.fillStyle = "#70452d";
-    ctx.fillRect(-8, 0, 16, 40);
-
-    for (let i = 0; i < 3; i++) {
-        ctx.fillStyle = i % 2 === 0 ? "#08734d" : "#0b9259";
-        ctx.beginPath();
-        ctx.moveTo(0, -95 + i * 32);
-        ctx.lineTo(-38 + i * 5, -25 + i * 32);
-        ctx.lineTo(38 - i * 5, -25 + i * 32);
-        ctx.closePath();
-        ctx.fill();
+    if(style === 'bun') {
+        back.style.height = '130px';
+        back.style.borderRadius = '50% 50% 35% 35%';
+        fringe.style.height = '45px';
     }
 
-    ctx.fillStyle = "#fff";
-    ctx.beginPath();
-    ctx.arc(0, -90, 5, 0, Math.PI * 2);
-    ctx.fill();
-
-    ctx.fillStyle = "#ffda55";
-    ctx.beginPath();
-    ctx.arc(0, -96, 7, 0, Math.PI * 2);
-    ctx.fill();
-
-    ctx.restore();
+    select(button);
 }
 
-function drawPlayer() {
-    let x = laneX[lane];
-    player.x += (x - player.x) * .22;
+function outfit(color,type,button) {
+    document.getElementById('dress').style.background = color;
+    document.getElementById('dress').style.clipPath =
+        'polygon(35% 0,65% 0,100% 100%,0 100%)';
 
-    let y = player.y;
+    select(button);
+}
 
-    if (jumpTime > 0) {
-        y -= Math.sin((jumpTime / 40) * Math.PI) * 115;
+function customOutfit(color) {
+    document.getElementById('dress').style.background = color;
+}
+
+let bagVisible = false;
+
+function accessory(item,button) {
+    const crown = document.getElementById('crown');
+    const earrings = document.getElementById('earrings');
+    const necklace = document.getElementById('necklace');
+
+    if(item === 'crown') {
+        crown.style.display = crown.style.display === 'block' ? 'none' : 'block';
     }
 
-    let sliding = slideTime > 0;
-
-    ctx.save();
-    ctx.translate(player.x, y);
-
-    // Shadow
-    ctx.fillStyle = "#132a35";
-    ctx.globalAlpha = .35;
-    ctx.beginPath();
-    ctx.ellipse(0, 35, 35, 9, 0, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.globalAlpha = 1;
-
-    if (sliding) {
-        ctx.rotate(-.12);
-        roundedRect(-35, -5, 70, 35, 15, "#d93443");
-
-        ctx.fillStyle = "#ffdbb0";
-        ctx.beginPath();
-        ctx.arc(35, 2, 15, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.fillStyle = "#fff";
-        ctx.fillRect(-30, 20, 30, 9);
-    } else {
-        // Legs
-        roundedRect(-19, 25, 15, 27, 6, "#253b55");
-        roundedRect(5, 25, 15, 27, 6, "#253b55");
-
-        // Boots
-        roundedRect(-23, 45, 24, 11, 5, "#492c26");
-        roundedRect(3, 45, 24, 11, 5, "#492c26");
-
-        // Body
-        roundedRect(-24, -14, 48, 48, 13, "#c6283c");
-
-        // White jacket detail
-        ctx.fillStyle = "#fff";
-        ctx.fillRect(-23, -3, 46, 7);
-        ctx.fillRect(-5, -12, 9, 45);
-
-        // Belt
-        ctx.fillStyle = "#292b31";
-        ctx.fillRect(-23, 15, 46, 7);
-
-        ctx.fillStyle = "#ffd75c";
-        ctx.fillRect(-5, 14, 10, 9);
-
-        // Face
-        ctx.fillStyle = "#f4c49c";
-        ctx.beginPath();
-        ctx.arc(0, -29, 19, 0, Math.PI * 2);
-        ctx.fill();
-
-        // Eyes
-        ctx.fillStyle = "#263c4d";
-        ctx.beginPath();
-        ctx.arc(-7, -31, 2, 0, Math.PI * 2);
-        ctx.arc(7, -31, 2, 0, Math.PI * 2);
-        ctx.fill();
-
-        // Hat
-        ctx.fillStyle = "#d82d40";
-        ctx.beginPath();
-        ctx.moveTo(-20, -42);
-        ctx.lineTo(19, -42);
-        ctx.lineTo(0, -72);
-        ctx.closePath();
-        ctx.fill();
-
-        roundedRect(-23, -45, 46, 9, 5, "#fff");
-
-        ctx.fillStyle = "#fff";
-        ctx.beginPath();
-        ctx.arc(0, -73, 7, 0, Math.PI * 2);
-        ctx.fill();
+    if(item === 'earrings') {
+        earrings.style.display = earrings.style.display === 'block' ? 'none' : 'block';
     }
 
-    ctx.restore();
-}
-
-function drawObstacle(o) {
-    ctx.save();
-    ctx.translate(laneX[o.lane], o.y);
-
-    // Wooden legs
-    ctx.fillStyle = "#59351f";
-    ctx.fillRect(-37, -2, 14, 55);
-    ctx.fillRect(23, -2, 14, 55);
-
-    // Main wooden beam
-    roundedRect(-60, -35, 120, 31, 5, "#9b6035");
-
-    // Wood texture
-    ctx.strokeStyle = "#633b23";
-    ctx.lineWidth = 3;
-
-    ctx.beginPath();
-    ctx.moveTo(-48, -26);
-    ctx.lineTo(48, -26);
-    ctx.moveTo(-38, -15);
-    ctx.lineTo(38, -15);
-    ctx.stroke();
-
-    // Lighter wood detail
-    ctx.strokeStyle = "#d49a5e";
-    ctx.lineWidth = 2;
-
-    ctx.beginPath();
-    ctx.moveTo(-43, -31);
-    ctx.lineTo(40, -31);
-    ctx.stroke();
-
-    // Snow on top
-    ctx.fillStyle = "#ffffff";
-    ctx.beginPath();
-    ctx.ellipse(0, -36, 62, 8, 0, Math.PI, Math.PI * 2);
-    ctx.fill();
-
-    ctx.restore();
-}
-
-function drawPresent(p) {
-    ctx.save();
-    ctx.translate(laneX[p.lane], p.y);
-
-    ctx.shadowBlur = 15;
-    ctx.shadowColor = "#ffdf5a";
-
-    ctx.fillStyle = "#ffcf45";
-    ctx.beginPath();
-    ctx.arc(0, 0, 16, 0, Math.PI * 2);
-    ctx.fill();
-
-    ctx.shadowBlur = 0;
-    ctx.font = "23px Arial";
-    ctx.textAlign = "center";
-    ctx.fillText("🎁", 0, 8);
-
-    ctx.restore();
-}
-
-function createObstacle() {
-    obstacles.push({
-        lane: Math.floor(Math.random() * 3),
-        y: -110,
-        passed: false
-    });
-}
-
-function createPresent() {
-    presents.push({
-        lane: Math.floor(Math.random() * 3),
-        y: -40,
-        collected: false
-    });
-}
-
-function moveLeft() {
-    if (running) lane = Math.max(0, lane - 1);
-}
-
-function moveRight() {
-    if (running) lane = Math.min(2, lane + 1);
-}
-
-function jump() {
-    if (running && jumpTime <= 0 && slideTime <= 0) {
-        jumpTime = 40;
-    }
-}
-
-function slide() {
-    if (running && slideTime <= 0 && jumpTime <= 0) {
-        slideTime = 35;
-    }
-}
-
-document.getElementById("left").addEventListener("pointerdown", moveLeft);
-document.getElementById("right").addEventListener("pointerdown", moveRight);
-document.getElementById("jump").addEventListener("pointerdown", jump);
-document.getElementById("slide").addEventListener("pointerdown", slide);
-
-document.addEventListener("keydown", e => {
-    if (["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", " "].includes(e.key)) {
-        e.preventDefault();
+    if(item === 'necklace') {
+        necklace.style.display = necklace.style.display === 'none' ? 'block' : 'none';
     }
 
-    if (e.key === "ArrowLeft" || e.key.toLowerCase() === "a") moveLeft();
-    if (e.key === "ArrowRight" || e.key.toLowerCase() === "d") moveRight();
-    if (e.key === "ArrowUp" || e.key === " ") jump();
-    if (e.key === "ArrowDown" || e.key.toLowerCase() === "s") slide();
-});
+    if(item === 'bag') {
+        bagVisible = !bagVisible;
+        let bag = document.getElementById('bag');
 
-function update() {
-    if (!running) return;
-
-    score++;
-
-    // Slow speed with gradual increase
-    speed = Math.min(6, 3 + score / 5000);
-
-    if (jumpTime > 0) jumpTime--;
-    if (slideTime > 0) slideTime--;
-
-    spawnTimer++;
-
-    // Wooden barriers appear with enough space between them
-    if (spawnTimer > Math.max(90, 145 - speed * 3)) {
-        createObstacle();
-        spawnTimer = 0;
-    }
-
-    giftTimer++;
-
-    // Presents are collectible rewards, never obstacles
-    if (giftTimer > 85) {
-        createPresent();
-        giftTimer = 0;
-    }
-
-    obstacles.forEach(o => {
-        o.y += speed * 1.6;
-
-        if (
-            o.lane === lane &&
-            o.y > 465 &&
-            o.y < 565 &&
-            !o.passed
-        ) {
-            let safe = jumpTime > 8 || slideTime > 5;
-
-            if (!safe) {
-                endGame();
-            }
-
-            o.passed = true;
+        if(bagVisible && !bag) {
+            bag = document.createElement('div');
+            bag.id = 'bag';
+            bag.innerHTML = '👜';
+            bag.style.position = 'absolute';
+            bag.style.top = '310px';
+            bag.style.left = '165px';
+            bag.style.fontSize = '35px';
+            bag.style.zIndex = '8';
+            document.querySelector('.model').appendChild(bag);
+        } else if(!bagVisible && bag) {
+            bag.remove();
         }
-    });
-
-    presents.forEach(p => {
-        p.y += speed * 1.6;
-
-        if (
-            p.lane === lane &&
-            p.y > 470 &&
-            p.y < 555 &&
-            !p.collected
-        ) {
-            p.collected = true;
-            gifts++;
-        }
-    });
-
-    obstacles = obstacles.filter(o => o.y < 750);
-    presents = presents.filter(p => p.y < 750 && !p.collected);
-
-    // Snow
-    snow.forEach(s => {
-        s.y += s.speed + speed * .15;
-        s.x -= .5;
-
-        if (s.y > H) {
-            s.y = -10;
-            s.x = Math.random() * W;
-        }
-    });
-
-    document.getElementById("score").textContent = score;
-    document.getElementById("gifts").textContent = gifts;
-}
-
-function drawSnow() {
-    snow.forEach(s => {
-        ctx.fillStyle = "#fff";
-        ctx.globalAlpha = .8;
-        ctx.beginPath();
-        ctx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
-        ctx.fill();
-    });
-
-    ctx.globalAlpha = 1;
-}
-
-function gameLoop() {
-    ctx.clearRect(0, 0, W, H);
-
-    drawBackground();
-
-    obstacles.forEach(drawObstacle);
-    presents.forEach(drawPresent);
-
-    drawPlayer();
-    update();
-    drawSnow();
-
-    requestAnimationFrame(gameLoop);
-}
-
-function startGame() {
-    lane = 1;
-    score = 0;
-    gifts = 0;
-    speed = 3;
-    spawnTimer = 0;
-    giftTimer = 0;
-    obstacles = [];
-    presents = [];
-    jumpTime = 0;
-    slideTime = 0;
-
-    player.x = 450;
-
-    document.getElementById("score").textContent = 0;
-    document.getElementById("gifts").textContent = 0;
-
-    document.getElementById("startScreen").classList.add("hidden");
-    document.getElementById("gameOver").classList.add("hidden");
-
-    running = true;
-}
-
-function endGame() {
-    if (!running) return;
-
-    running = false;
-
-    let finalScore = Math.floor(score);
-
-    if (finalScore > best) {
-        best = finalScore;
-        localStorage.setItem("christmasBest", best);
     }
 
-    document.getElementById("best").textContent = best;
-    document.getElementById("finalScore").textContent = finalScore;
-    document.getElementById("finalGifts").textContent = gifts;
+    if(item === 'none') {
+        bagVisible = false;
+        document.getElementById('bag')?.remove();
+    }
 
-    document.getElementById("gameOver").classList.remove("hidden");
+    select(button);
 }
 
-gameLoop();
+function select(button) {
+    const parent = button.parentElement;
+
+    parent.querySelectorAll('.option').forEach(o => {
+        o.classList.remove('selected');
+    });
+
+    button.classList.add('selected');
+}
+
+function finishLook() {
+    document.getElementById('message').innerHTML =
+        '✨ Your look is ready! You are a fashion star! 💖';
+
+    document.querySelector('.preview').style.boxShadow =
+        'inset 0 0 35px #e8a3d7';
+
+    setTimeout(() => {
+        document.querySelector('.preview').style.boxShadow = '';
+    }, 1200);
+}
+
 </script>
 
 </body>
