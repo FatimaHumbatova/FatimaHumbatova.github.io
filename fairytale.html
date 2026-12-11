@@ -1,8 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#071426">
 <title>The Last Christmas Star ✨</title>
 
 <style>
@@ -10,21 +12,27 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
 }
 
-body {
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
     background: #071426;
     color: white;
     font-family: Georgia, serif;
-    overflow: hidden;
-    height: 100vh;
+    overscroll-behavior: none;
+    touch-action: none;
 }
 
 .game-shell {
     width: 100%;
+    height: 100dvh;
     height: 100vh;
     display: flex;
     flex-direction: column;
+    overflow: hidden;
     background: #071426;
 }
 
@@ -44,6 +52,7 @@ body {
     font-size: 19px;
     color: #f6d98b;
     letter-spacing: 1px;
+    white-space: nowrap;
 }
 
 .hud {
@@ -63,12 +72,14 @@ body {
     flex: 1;
     min-height: 0;
     overflow: hidden;
+    touch-action: none;
 }
 
 canvas {
     display: block;
     width: 100%;
     height: 100%;
+    touch-action: none;
 }
 
 .overlay {
@@ -85,6 +96,8 @@ canvas {
 
 .panel {
     width: min(520px, 95%);
+    max-height: 90%;
+    overflow-y: auto;
     padding: 38px 30px;
     text-align: center;
     background: linear-gradient(145deg, #193954, #10243c);
@@ -99,7 +112,7 @@ canvas {
     to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
-.panel .big-icon {
+.big-icon {
     font-size: 65px;
     margin-bottom: 15px;
     animation: float 3s ease-in-out infinite;
@@ -137,7 +150,7 @@ canvas {
 }
 
 .panel button:hover {
-    transform: scale(1.07);
+    transform: scale(1.05);
     box-shadow: 0 0 25px #e6c77d;
 }
 
@@ -163,6 +176,8 @@ canvas {
     font-family: Arial, sans-serif;
     font-size: 11px;
     letter-spacing: 1px;
+    text-align: center;
+    padding: 5px;
 }
 
 /* MOBILE CONTROLS */
@@ -170,7 +185,7 @@ canvas {
 .mobile-controls {
     display: none;
     position: absolute;
-    bottom: 16px;
+    bottom: max(18px, env(safe-area-inset-bottom));
     left: 0;
     right: 0;
     padding: 0 18px;
@@ -186,19 +201,21 @@ canvas {
 }
 
 .game-control {
-    width: 55px;
-    height: 55px;
-    border-radius: 15px;
+    width: 58px;
+    height: 58px;
+    border-radius: 17px;
     border: 1px solid rgba(255,255,255,.5);
-    background: rgba(18, 47, 72, .8);
+    background: rgba(18, 47, 72, .82);
     color: white;
-    font-size: 23px;
+    font-size: 24px;
     pointer-events: auto;
     touch-action: none;
+    box-shadow: 0 5px 15px #0005;
 }
 
 .game-control:active {
     background: #b58f4c;
+    transform: scale(.93);
 }
 
 @media (pointer: coarse), (max-width: 700px) {
@@ -212,17 +229,59 @@ canvas {
     }
 
     .logo {
-        font-size: 13px;
+        font-size: 11px;
+        letter-spacing: 0;
     }
 
     .hud {
         gap: 9px;
-        font-size: 10px;
+        font-size: 9px;
     }
 
     .bottom-bar {
         min-height: 30px;
-        font-size: 9px;
+        font-size: 8px;
+    }
+
+    .game-control {
+        width: 53px;
+        height: 53px;
+    }
+
+    .panel {
+        padding: 25px 18px;
+    }
+
+    .big-icon {
+        font-size: 48px;
+    }
+}
+
+@media (max-height: 500px) {
+    .topbar {
+        min-height: 42px;
+    }
+
+    .bottom-bar {
+        min-height: 23px;
+    }
+
+    .panel {
+        padding: 15px;
+    }
+
+    .big-icon {
+        font-size: 35px;
+        margin-bottom: 5px;
+    }
+
+    .panel p {
+        margin-bottom: 10px;
+    }
+
+    .game-control {
+        width: 45px;
+        height: 45px;
     }
 }
 </style>
@@ -232,100 +291,140 @@ canvas {
 
 <div class="game-shell">
 
-    <header class="topbar">
-        <div class="logo">❄ THE LAST CHRISTMAS STAR</div>
+<header class="topbar">
+    <div class="logo">❄ THE LAST CHRISTMAS STAR</div>
 
-        <div class="hud">
-            <div>WORLD: <span id="world">01</span></div>
-            <div>CRYSTALS: <span id="crystals">0 / 3</span></div>
-            <div>STARS: <span id="score">0</span></div>
-        </div>
-    </header>
+    <div class="hud">
+        <div>WORLD: <span id="world">01</span></div>
+        <div>CRYSTALS: <span id="crystals">0 / 9</span></div>
+        <div>STARS: <span id="score">0</span></div>
+    </div>
+</header>
 
-    <main class="game-area">
+<main class="game-area">
 
-        <canvas id="game"></canvas>
+<canvas id="game"></canvas>
 
-        <!-- START SCREEN -->
-        <div class="overlay" id="startScreen">
-            <div class="panel">
-                <div class="big-icon">🌟</div>
-                <h1>The Last Christmas Star</h1>
-                <p>
-                    A magical kingdom has lost its final Christmas star.
-                    The lights are fading, and the enchanted castle
-                    is slowly falling asleep.
-                    <br><br>
-                    Your adventure begins now.
-                </p>
-                <button onclick="startGame()">START ADVENTURE ✨</button>
-                <p class="instructions">
-                    ARROW KEYS / A-D to move · SPACE to jump
-                    <br>
-                    Collect crystals and find the magical portal.
-                </p>
-            </div>
-        </div>
+<!-- START SCREEN -->
+<div class="overlay" id="startScreen">
+    <div class="panel">
+        <div class="big-icon">🌟</div>
+        <h1>The Last Christmas Star</h1>
 
-        <!-- LEVEL MESSAGE -->
-        <div class="overlay hidden" id="levelScreen">
-            <div class="panel">
-                <div class="big-icon" id="levelIcon">🌲</div>
-                <h1 id="levelTitle">A New World</h1>
-                <p id="levelDescription"></p>
-                <button onclick="continueGame()">CONTINUE JOURNEY →</button>
-            </div>
-        </div>
+        <p>
+            A magical kingdom has lost its final Christmas star.
+            Run through the enchanted forest, escape the icy obstacles
+            and collect magical crystals.
+            <br><br>
+            Three magical worlds are waiting for you!
+        </p>
 
-        <!-- FINAL SCREEN -->
-        <div class="overlay hidden" id="winScreen">
-            <div class="panel">
-                <div class="big-icon">🌟</div>
-                <h1>The Kingdom Is Saved!</h1>
-                <p>
-                    You found the Last Christmas Star!
-                    <br><br>
-                    The castle is glowing again. Snowflakes dance
-                    through the sky, the village lights are shining,
-                    and the kingdom has its magic back.
-                    <br><br>
-                    You are the hero of this winter tale.
-                    <br><br>
-                    <strong id="finalScore" style="color:#f6d98b"></strong>
-                </p>
-                <button onclick="restartGame()">PLAY AGAIN ↻</button>
-            </div>
-        </div>
+        <button onclick="startGame()">START ADVENTURE ✨</button>
 
-        <!-- MOBILE CONTROLS -->
-        <div class="mobile-controls" id="mobileControls">
-            <div class="control-group">
-                <button class="game-control" id="leftBtn">◀</button>
-                <button class="game-control" id="rightBtn">▶</button>
-            </div>
-            <button class="game-control" id="jumpBtn">⬆</button>
-        </div>
+        <p class="instructions">
+            ← → Move between lanes
+            <br>
+            ↑ Jump · ↓ Slide
+            <br>
+            On mobile: Swipe in any direction!
+        </p>
+    </div>
+</div>
 
-    </main>
+<!-- WORLD SCREEN -->
+<div class="overlay hidden" id="levelScreen">
+    <div class="panel">
+        <div class="big-icon" id="levelIcon">🌲</div>
+        <h1 id="levelTitle">A New World</h1>
+        <p id="levelDescription"></p>
+        <button onclick="continueGame()">CONTINUE JOURNEY →</button>
+    </div>
+</div>
 
-    <footer class="bottom-bar">
-        A WINTER ADVENTURE · THREE WORLDS · ONE MAGICAL DESTINY
-    </footer>
+<!-- GAME OVER -->
+<div class="overlay hidden" id="gameOverScreen">
+    <div class="panel">
+        <div class="big-icon">❄️</div>
+        <h1>The Journey Ends!</h1>
+        <p>
+            You encountered an icy obstacle!
+            <br><br>
+            Your magical journey can begin again.
+            <br><br>
+            <strong id="gameOverScore" style="color:#f6d98b"></strong>
+        </p>
+        <button onclick="restartGame()">TRY AGAIN ↻</button>
+    </div>
+</div>
+
+<!-- WIN SCREEN -->
+<div class="overlay hidden" id="winScreen">
+    <div class="panel">
+        <div class="big-icon">🌟</div>
+        <h1>The Kingdom Is Saved!</h1>
+        <p>
+            You found the Last Christmas Star!
+            <br><br>
+            The castle is glowing again. Snowflakes dance
+            through the sky, and the kingdom has its magic back.
+            <br><br>
+            You are the hero of this winter tale.
+            <br><br>
+            <strong id="finalScore" style="color:#f6d98b"></strong>
+        </p>
+        <button onclick="restartGame()">PLAY AGAIN ↻</button>
+    </div>
+</div>
+
+<!-- MOBILE BUTTONS -->
+<div class="mobile-controls" id="mobileControls">
+    <div class="control-group">
+        <button class="game-control" id="leftBtn">◀</button>
+        <button class="game-control" id="rightBtn">▶</button>
+    </div>
+
+    <div class="control-group">
+        <button class="game-control" id="slideBtn">⬇</button>
+        <button class="game-control" id="jumpBtn">⬆</button>
+    </div>
+</div>
+
+</main>
+
+<footer class="bottom-bar">
+    A WINTER ADVENTURE · THREE WORLDS · ONE MAGICAL DESTINY
+</footer>
 
 </div>
 
 <script>
 const canvas = document.getElementById("game");
-const ctx = canvas.getContext("2d");
+const ctx = canvas.getContext("2d", { alpha: false });
 
-let W, H;
+const gameArea = document.querySelector(".game-area");
+
+let W = 0;
+let H = 0;
+let DPR = 1;
+
 let running = false;
-let animation;
+let animation = null;
 let currentLevel = 0;
+
 let totalScore = 0;
-let camera = 0;
+let totalCrystals = 0;
+let distance = 0;
+let speed = 0.42;
 let frame = 0;
+let spawnTimer = 0;
+
+let objects = [];
 let particles = [];
+let stars = [];
+
+let lastTime = 0;
+
+const lanePositions = [-1, 0, 1];
 
 const worldNames = [
     "THE ENCHANTED FOREST",
@@ -336,138 +435,109 @@ const worldNames = [
 const worldIcons = ["🌲", "❄️", "🏰"];
 
 const worldDescriptions = [
-    "The ancient forest is full of secrets. Collect all three crystals and find the glowing portal.",
-    "The frozen lake is full of moving ice platforms. Keep moving and collect the magical crystals.",
-    "You have reached the Ice Castle. Find the final crystals and restore the Last Christmas Star!"
+    "Welcome to the Enchanted Forest! Run through the snowy trees and collect the magical crystals.",
+    "The Frozen Lake awaits! The path is getting faster. Keep running and avoid the icy obstacles!",
+    "You have reached the Ice Castle! This is your final challenge. Find the Last Christmas Star!"
 ];
-
-const keys = {
-    left: false,
-    right: false,
-    jump: false
-};
-
-let player;
-let platforms = [];
-let crystals = [];
-let enemies = [];
-let portal;
-let worldLength = 2300;
 
 const themes = [
     {
         sky1: "#102e4d",
         sky2: "#426e8c",
-        ground: "#dceaf0",
-        groundTop: "#ffffff",
-        platform: "#d7e9ed",
-        accent: "#b8e8ff"
+        road: "#263e58",
+        edge: "#b7d8e8",
+        accent: "#b8e8ff",
+        mountain: "#244762"
     },
     {
         sky1: "#091f42",
         sky2: "#315b86",
-        ground: "#d7e8f7",
-        groundTop: "#ffffff",
-        platform: "#a9cce5",
-        accent: "#7de8ff"
+        road: "#243d5c",
+        edge: "#d7e8f7",
+        accent: "#7de8ff",
+        mountain: "#1b3b64"
     },
     {
         sky1: "#171b4a",
         sky2: "#554e86",
-        ground: "#e7e9f4",
-        groundTop: "#ffffff",
-        platform: "#c6d4ed",
-        accent: "#f0caff"
+        road: "#353b63",
+        edge: "#e7e9f4",
+        accent: "#f0caff",
+        mountain: "#414b76"
     }
 ];
 
+const player = {
+    lane: 0,
+    visualLane: 0,
+    jump: 0,
+    jumpVelocity: 0,
+    slide: 0,
+    alive: true
+};
+
 function resize() {
-    const rect = canvas.getBoundingClientRect();
-    W = canvas.width = rect.width * devicePixelRatio;
-    H = canvas.height = rect.height * devicePixelRatio;
-    ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
+    const rect = gameArea.getBoundingClientRect();
+
     W = rect.width;
     H = rect.height;
+
+    // High-resolution canvas for phones and retina displays
+    DPR = Math.min(window.devicePixelRatio || 1, 2.5);
+
+    canvas.width = Math.round(W * DPR);
+    canvas.height = Math.round(H * DPR);
+
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+
+    createStars();
+}
+
+function createStars() {
+    stars = [];
+
+    for (let i = 0; i < 75; i++) {
+        stars.push({
+            x: Math.random() * W,
+            y: Math.random() * H * .55,
+            size: Math.random() * 2 + .5,
+            phase: Math.random() * 6
+        });
+    }
 }
 
 window.addEventListener("resize", resize);
+window.addEventListener("orientationchange", () => {
+    setTimeout(resize, 150);
+});
+
 resize();
+
+// --------------------------------------------------
+// GAME INITIALIZATION
+// --------------------------------------------------
+
+function resetPlayer() {
+    player.lane = 0;
+    player.visualLane = 0;
+    player.jump = 0;
+    player.jumpVelocity = 0;
+    player.slide = 0;
+    player.alive = true;
+}
 
 function createLevel(level) {
     currentLevel = level;
-    camera = 0;
+
+    distance = 0;
+    speed = .42 + level * .06;
     frame = 0;
+    spawnTimer = 0;
+
+    objects = [];
     particles = [];
 
-    const floorY = H - 85;
-
-    player = {
-        x: 80,
-        y: floorY - 55,
-        w: 34,
-        h: 48,
-        vx: 0,
-        vy: 0,
-        speed: 4.4,
-        jumpPower: -12.5,
-        grounded: false,
-        face: 1
-    };
-
-    platforms = [
-        {x: 0, y: floorY, w: 450, h: 120},
-        {x: 530, y: floorY - 55, w: 190, h: 150},
-        {x: 800, y: floorY - 105, w: 170, h: 200},
-        {x: 1050, y: floorY - 45, w: 220, h: 140},
-        {x: 1360, y: floorY - 100, w: 180, h: 200},
-        {x: 1640, y: floorY - 55, w: 220, h: 150},
-        {x: 1940, y: floorY, w: 360, h: 120}
-    ];
-
-    if (level === 1) {
-        platforms.push(
-            {x: 450, y: floorY - 20, w: 85, h: 20},
-            {x: 720, y: floorY - 100, w: 80, h: 20},
-            {x: 970, y: floorY - 35, w: 80, h: 20},
-            {x: 1270, y: floorY - 90, w: 90, h: 20},
-            {x: 1540, y: floorY - 25, w: 100, h: 20},
-            {x: 1860, y: floorY - 100, w: 80, h: 20}
-        );
-    }
-
-    if (level === 2) {
-        platforms.push(
-            {x: 430, y: floorY - 65, w: 100, h: 20},
-            {x: 720, y: floorY - 120, w: 80, h: 20},
-            {x: 970, y: floorY - 65, w: 80, h: 20},
-            {x: 1270, y: floorY - 120, w: 90, h: 20},
-            {x: 1540, y: floorY - 65, w: 100, h: 20},
-            {x: 1860, y: floorY - 120, w: 80, h: 20}
-        );
-    }
-
-    crystals = [
-        {x: 350, y: floorY - 125, collected: false},
-        {x: 900, y: floorY - 175, collected: false},
-        {x: 1500, y: floorY - 170, collected: false}
-    ];
-
-    enemies = [
-        {x: 650, y: floorY - 30, start: 590, end: 700, dir: 1, speed: 1.5},
-        {x: 1160, y: floorY - 30, start: 1090, end: 1230, dir: -1, speed: 1.8},
-        {x: 1750, y: floorY - 30, start: 1680, end: 1810, dir: 1, speed: 1.4}
-    ];
-
-    if (level === 2) {
-        enemies.forEach(e => e.speed = 2.2);
-    }
-
-    portal = {
-        x: 2090,
-        y: floorY - 105,
-        w: 65,
-        h: 105
-    };
+    resetPlayer();
 
     document.getElementById("world").textContent =
         String(level + 1).padStart(2, "0");
@@ -476,43 +546,65 @@ function createLevel(level) {
 }
 
 function updateHUD() {
-    const collected = crystals.filter(c => c.collected).length;
     document.getElementById("crystals").textContent =
-        collected + " / 3";
-    document.getElementById("score").textContent = totalScore;
+        totalCrystals + " / 9";
+
+    document.getElementById("score").textContent =
+        totalScore;
 }
 
 function startGame() {
     document.getElementById("startScreen").classList.add("hidden");
+
+    totalScore = 0;
+    totalCrystals = 0;
+
     createLevel(0);
+
     running = true;
+    lastTime = 0;
+
+    cancelAnimationFrame(animation);
+    loop();
+}
+
+function restartGame() {
+    document.getElementById("winScreen").classList.add("hidden");
+    document.getElementById("gameOverScreen").classList.add("hidden");
+    document.getElementById("levelScreen").classList.add("hidden");
+
+    totalScore = 0;
+    totalCrystals = 0;
+
+    createLevel(0);
+
+    running = true;
+    lastTime = 0;
+
     cancelAnimationFrame(animation);
     loop();
 }
 
 function continueGame() {
     document.getElementById("levelScreen").classList.add("hidden");
-    createLevel(currentLevel);
-    running = true;
-    loop();
-}
 
-function restartGame() {
-    document.getElementById("winScreen").classList.add("hidden");
-    totalScore = 0;
-    createLevel(0);
+    createLevel(currentLevel);
+
     running = true;
+    lastTime = 0;
+
     loop();
 }
 
 function nextLevel() {
     running = false;
 
-    if (currentLevel === 2) {
+    if (currentLevel >= 2) {
         document.getElementById("finalScore").textContent =
             "FINAL SCORE: " + totalScore + " ✨";
 
         document.getElementById("winScreen").classList.remove("hidden");
+
         createCelebration();
         return;
     }
@@ -531,26 +623,136 @@ function nextLevel() {
     document.getElementById("levelScreen").classList.remove("hidden");
 }
 
-function createCelebration() {
-    for (let i = 0; i < 100; i++) {
-        particles.push({
-            x: Math.random() * W,
-            y: Math.random() * H,
-            vx: (Math.random() - .5) * 4,
-            vy: -Math.random() * 5 - 1,
-            life: 150 + Math.random() * 100,
-            color: ["#ffe49a", "#a7e9ff", "#ffffff", "#d6b7ff"][
-                Math.floor(Math.random() * 4)
-            ],
-            size: 3 + Math.random() * 5
-        });
+function gameOver() {
+    if (!running) return;
+
+    running = false;
+    player.alive = false;
+
+    document.getElementById("gameOverScore").textContent =
+        "YOUR SCORE: " + totalScore + " ✨";
+
+    document.getElementById("gameOverScreen").classList.remove("hidden");
+}
+
+// --------------------------------------------------
+// PLAYER CONTROLS
+// --------------------------------------------------
+
+function moveLeft() {
+    if (!running) return;
+
+    player.lane = Math.max(-1, player.lane - 1);
+}
+
+function moveRight() {
+    if (!running) return;
+
+    player.lane = Math.min(1, player.lane + 1);
+}
+
+function jump() {
+    if (!running) return;
+
+    if (player.jump === 0 && player.slide <= 0) {
+        player.jumpVelocity = 13;
     }
 }
+
+function slide() {
+    if (!running) return;
+
+    if (player.jump === 0) {
+        player.slide = 35;
+    }
+}
+
+// Keyboard
+window.addEventListener("keydown", e => {
+    const key = e.key.toLowerCase();
+
+    if ([
+        "arrowleft", "arrowright",
+        "arrowup", "arrowdown", " "
+    ].includes(key)) {
+        e.preventDefault();
+    }
+
+    if (key === "arrowleft" || key === "a") {
+        moveLeft();
+    }
+
+    if (key === "arrowright" || key === "d") {
+        moveRight();
+    }
+
+    if (key === "arrowup" || key === "w" || key === " ") {
+        jump();
+    }
+
+    if (key === "arrowdown" || key === "s") {
+        slide();
+    }
+});
+
+// Mobile buttons
+function setupButton(id, action) {
+    const button = document.getElementById(id);
+
+    button.addEventListener("pointerdown", e => {
+        e.preventDefault();
+        action();
+    });
+}
+
+setupButton("leftBtn", moveLeft);
+setupButton("rightBtn", moveRight);
+setupButton("jumpBtn", jump);
+setupButton("slideBtn", slide);
+
+// Swipe controls
+let touchStartX = 0;
+let touchStartY = 0;
+let touchStartTime = 0;
+
+gameArea.addEventListener("touchstart", e => {
+    if (!running) return;
+
+    const t = e.changedTouches[0];
+
+    touchStartX = t.clientX;
+    touchStartY = t.clientY;
+    touchStartTime = Date.now();
+}, { passive: false });
+
+gameArea.addEventListener("touchend", e => {
+    if (!running) return;
+
+    const t = e.changedTouches[0];
+
+    const dx = t.clientX - touchStartX;
+    const dy = t.clientY - touchStartY;
+
+    if (Math.max(Math.abs(dx), Math.abs(dy)) < 25) return;
+
+    if (Math.abs(dx) > Math.abs(dy)) {
+        if (dx > 0) moveRight();
+        else moveLeft();
+    } else {
+        if (dy < 0) jump();
+        else slide();
+    }
+}, { passive: false });
+
+// --------------------------------------------------
+// BACKGROUND
+// --------------------------------------------------
 
 function drawBackground() {
     const theme = themes[currentLevel];
 
     const gradient = ctx.createLinearGradient(0, 0, 0, H);
+
     gradient.addColorStop(0, theme.sky1);
     gradient.addColorStop(1, theme.sky2);
 
@@ -558,53 +760,73 @@ function drawBackground() {
     ctx.fillRect(0, 0, W, H);
 
     // Moon
-    ctx.beginPath();
-    ctx.arc(W - 100, 95, 38, 0, Math.PI * 2);
-    ctx.fillStyle = "#fff1cb";
+    ctx.save();
+
     ctx.shadowColor = "#fff1cb";
     ctx.shadowBlur = 35;
+
+    ctx.fillStyle = "#fff1cb";
+    ctx.beginPath();
+    ctx.arc(W * .82, H * .16, Math.min(37, W * .08), 0, Math.PI * 2);
     ctx.fill();
-    ctx.shadowBlur = 0;
 
-    // Distant mountains
-    for (let i = 0; i < 9; i++) {
-        const x = i * 270 - (camera * .15 % 270);
+    ctx.restore();
 
-        ctx.fillStyle = currentLevel === 2 ? "#414b76" : "#244762";
+    // Stars
+    stars.forEach(s => {
+        ctx.globalAlpha = .45 + Math.sin(frame * .025 + s.phase) * .4;
+
+        ctx.fillStyle = "#ffffff";
         ctx.beginPath();
-        ctx.moveTo(x - 80, H - 85);
-        ctx.lineTo(x + 100, H * .34);
-        ctx.lineTo(x + 280, H - 85);
+        ctx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
+        ctx.fill();
+    });
+
+    ctx.globalAlpha = 1;
+
+    // Mountains
+    for (let i = 0; i < 8; i++) {
+        let x = i * (W / 4) - (distance * .12 % (W / 4));
+
+        ctx.fillStyle = theme.mountain;
+
+        ctx.beginPath();
+        ctx.moveTo(x - W * .2, H * .64);
+        ctx.lineTo(x + W * .15, H * .25);
+        ctx.lineTo(x + W * .5, H * .64);
         ctx.closePath();
         ctx.fill();
 
-        ctx.fillStyle = "#e4f1f6";
+        ctx.fillStyle = "#e8f4fa";
+
         ctx.beginPath();
-        ctx.moveTo(x + 65, H * .43);
-        ctx.lineTo(x + 100, H * .34);
-        ctx.lineTo(x + 135, H * .43);
+        ctx.moveTo(x + W * .08, H * .33);
+        ctx.lineTo(x + W * .15, H * .25);
+        ctx.lineTo(x + W * .22, H * .33);
         ctx.closePath();
         ctx.fill();
     }
 
-    // Trees
-    for (let i = 0; i < 15; i++) {
-        const x = i * 190 - (camera * .4 % 190);
+    // Forest
+    for (let i = 0; i < 13; i++) {
+        const spacing = W / 6;
+        const x = i * spacing - (distance * .24 % spacing);
 
-        if (currentLevel !== 2) {
-            drawTree(x, H - 85, 0.7 + (i % 3) * .15);
+        const scale = .6 + (i % 3) * .15;
+
+        if (currentLevel === 2) {
+            drawCastleTower(x, H * .68, scale);
         } else {
-            drawCastleTower(x, H - 85);
+            drawTree(x, H * .67, scale);
         }
     }
 
     // Snow
-    ctx.fillStyle = "rgba(255,255,255,.8)";
-
-    for (let i = 0; i < 65; i++) {
+    for (let i = 0; i < 70; i++) {
         const x = (i * 137 + frame * (i % 3 + 1)) % W;
         const y = (i * 83 + frame * (i % 2 + 1)) % H;
 
+        ctx.fillStyle = "rgba(255,255,255,.75)";
         ctx.beginPath();
         ctx.arc(x, y, i % 3 + 1, 0, Math.PI * 2);
         ctx.fill();
@@ -633,14 +855,16 @@ function drawTree(x, y, scale) {
     ctx.restore();
 }
 
-function drawCastleTower(x, y) {
+function drawCastleTower(x, y, scale) {
     ctx.save();
     ctx.translate(x, y);
+    ctx.scale(scale, scale);
 
     ctx.fillStyle = "#8d9fc4";
     ctx.fillRect(-28, -130, 56, 130);
 
     ctx.fillStyle = "#b9c9e3";
+
     ctx.beginPath();
     ctx.moveTo(-35, -130);
     ctx.lineTo(0, -185);
@@ -653,487 +877,618 @@ function drawCastleTower(x, y) {
     ctx.restore();
 }
 
-function drawPlatforms() {
+// --------------------------------------------------
+// THREE LANE RUNNER ROAD
+// --------------------------------------------------
+
+function roadGeometry(z) {
+    const horizon = H * .36;
+    const bottom = H * 1.12;
+
+    const depth = Math.max(0, Math.min(1, z));
+
+    const roadTop = W * .12;
+    const roadBottom = W * .83;
+
+    const roadWidth = roadTop + (roadBottom - roadTop) * depth;
+
+    const center = W / 2;
+
+    return {
+        horizon,
+        y: horizon + (bottom - horizon) * depth,
+        left: center - roadWidth / 2,
+        right: center + roadWidth / 2,
+        width: roadWidth,
+        laneWidth: roadWidth / 3,
+        center
+    };
+}
+
+function drawRoad() {
     const theme = themes[currentLevel];
 
-    platforms.forEach(p => {
-        const x = p.x - camera;
+    const g = roadGeometry(0);
+    const bottom = roadGeometry(1);
 
-        if (x + p.w < 0 || x > W) return;
+    // Road
+    ctx.fillStyle = theme.road;
 
-        ctx.fillStyle = theme.platform;
-        ctx.fillRect(x, p.y, p.w, p.h);
+    ctx.beginPath();
+    ctx.moveTo(g.left, g.y);
+    ctx.lineTo(g.right, g.y);
+    ctx.lineTo(bottom.right, bottom.y);
+    ctx.lineTo(bottom.left, bottom.y);
+    ctx.closePath();
+    ctx.fill();
 
-        ctx.fillStyle = theme.groundTop;
-        ctx.fillRect(x, p.y, p.w, 9);
+    // Road borders
+    ctx.strokeStyle = theme.edge;
+    ctx.lineWidth = 4;
 
-        ctx.fillStyle = "rgba(76,122,156,.2)";
+    ctx.beginPath();
+    ctx.moveTo(g.left, g.y);
+    ctx.lineTo(bottom.left, bottom.y);
+    ctx.moveTo(g.right, g.y);
+    ctx.lineTo(bottom.right, bottom.y);
+    ctx.stroke();
 
-        for (let i = 10; i < p.w - 10; i += 35) {
-            ctx.fillRect(x + i, p.y + 22, 14, 3);
-        }
+    // Lane dividers
+    for (let i = 1; i <= 2; i++) {
+        const topX = g.left + g.width * i / 3;
+        const bottomX = bottom.left + bottom.width * i / 3;
+
+        ctx.strokeStyle = "rgba(235,246,255,.5)";
+        ctx.lineWidth = 2;
+
+        ctx.setLineDash([12, 15]);
+
+        const offset = (frame * 1.7) % 27;
+
+        ctx.lineDashOffset = -offset;
+
+        ctx.beginPath();
+        ctx.moveTo(topX, g.y);
+        ctx.lineTo(bottomX, bottom.y);
+        ctx.stroke();
+
+        ctx.setLineDash([]);
+    }
+
+    // Snowy sides
+    ctx.fillStyle = "#dceaf0";
+
+    ctx.beginPath();
+    ctx.moveTo(0, H * .68);
+    ctx.lineTo(g.left, g.y);
+    ctx.lineTo(bottom.left, H);
+    ctx.lineTo(0, H);
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.moveTo(W, H * .68);
+    ctx.lineTo(g.right, g.y);
+    ctx.lineTo(bottom.right, H);
+    ctx.lineTo(W, H);
+    ctx.fill();
+
+    // Road shine
+    ctx.fillStyle = "rgba(255,255,255,.09)";
+
+    ctx.beginPath();
+    ctx.moveTo(W * .48, H * .37);
+    ctx.lineTo(W * .52, H * .37);
+    ctx.lineTo(W * .65, H);
+    ctx.lineTo(W * .35, H);
+    ctx.closePath();
+    ctx.fill();
+}
+
+// --------------------------------------------------
+// OBJECT GENERATION
+// --------------------------------------------------
+
+function spawnObject() {
+    const lane = lanePositions[Math.floor(Math.random() * 3)];
+
+    const random = Math.random();
+
+    let type;
+
+    if (random < .48) {
+        type = "crystal";
+    } else if (random < .72) {
+        type = "barrier";
+    } else if (random < .87) {
+        type = "snowman";
+    } else {
+        type = "arch";
+    }
+
+    objects.push({
+        lane,
+        z: 0,
+        type,
+        collected: false
     });
 }
 
-function drawPlayer() {
-    const x = player.x - camera;
-    const y = player.y;
+function updateObjects(dt) {
+    const movement = speed * dt;
 
-    ctx.save();
-    ctx.translate(x + player.w / 2, y + player.h / 2);
+    objects.forEach(obj => {
+        obj.z += movement * .00085;
 
-    if (player.face < 0) ctx.scale(-1, 1);
+        if (obj.z > .91 && obj.z < 1.03) {
+            if (obj.lane === player.lane && !obj.collected) {
 
-    // Shadow
-    ctx.fillStyle = "rgba(0,0,0,.2)";
-    ctx.beginPath();
-    ctx.ellipse(0, 28, 19, 5, 0, 0, Math.PI * 2);
-    ctx.fill();
+                if (obj.type === "crystal") {
+                    obj.collected = true;
 
-    // Body
-    ctx.fillStyle = "#a94356";
-    ctx.beginPath();
-    ctx.roundRect(-13, -3, 26, 30, 8);
-    ctx.fill();
+                    totalScore += 100;
+                    totalCrystals++;
 
-    // Coat
-    ctx.fillStyle = "#e4c57f";
-    ctx.fillRect(-3, 0, 6, 24);
+                    createSparkles(W / 2, H * .75);
+                    updateHUD();
+                }
 
-    // Head
-    ctx.fillStyle = "#f2cba7";
-    ctx.beginPath();
-    ctx.arc(0, -15, 13, 0, Math.PI * 2);
-    ctx.fill();
+                if (obj.type === "barrier" && player.jump < 35) {
+                    gameOver();
+                }
 
-    // Hair
-    ctx.fillStyle = "#573a32";
-    ctx.beginPath();
-    ctx.arc(0, -21, 13, Math.PI, Math.PI * 2);
-    ctx.fill();
+                if (obj.type === "arch" && player.slide <= 0) {
+                    gameOver();
+                }
 
-    // Hat
-    ctx.fillStyle = "#b73548";
-    ctx.beginPath();
-    ctx.moveTo(-14, -25);
-    ctx.lineTo(0, -42);
-    ctx.lineTo(14, -25);
-    ctx.fill();
+                if (obj.type === "snowman" && player.jump < 30) {
+                    gameOver();
+                }
+            }
+        }
+    });
 
-    ctx.fillStyle = "#fff";
-    ctx.beginPath();
-    ctx.arc(0, -42, 5, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Face
-    ctx.fillStyle = "#302d39";
-    ctx.beginPath();
-    ctx.arc(5, -15, 1.5, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Legs
-    ctx.fillStyle = "#263c59";
-    ctx.fillRect(-10, 24, 8, 9);
-    ctx.fillRect(3, 24, 8, 9);
-
-    ctx.restore();
+    objects = objects.filter(obj => obj.z < 1.12);
 }
 
-function drawCrystals() {
-    crystals.forEach(c => {
-        if (c.collected) return;
+function drawObjects() {
+    objects.forEach(obj => {
+        if (obj.z < .01) return;
 
-        const x = c.x - camera;
-        const y = c.y + Math.sin(frame * .07 + c.x) * 7;
+        const g = roadGeometry(obj.z);
+
+        const x = g.center + obj.lane * g.laneWidth / 1.5;
+        const y = g.y;
+
+        const scale = .12 + obj.z * 1.15;
 
         ctx.save();
         ctx.translate(x, y);
-        ctx.rotate(frame * .025);
+        ctx.scale(scale, scale);
 
-        ctx.shadowColor = "#7de8ff";
-        ctx.shadowBlur = 22;
+        if (obj.type === "crystal") {
+            if (!obj.collected) {
+                ctx.translate(0, -45 - Math.sin(frame * .08) * 5);
+                ctx.rotate(frame * .025);
 
-        ctx.fillStyle = "#b6f5ff";
-        ctx.beginPath();
-        ctx.moveTo(0, -17);
-        ctx.lineTo(12, 0);
-        ctx.lineTo(0, 17);
-        ctx.lineTo(-12, 0);
-        ctx.closePath();
-        ctx.fill();
+                ctx.shadowColor = "#7de8ff";
+                ctx.shadowBlur = 25;
 
-        ctx.fillStyle = "#ffffff";
-        ctx.beginPath();
-        ctx.moveTo(0, -11);
-        ctx.lineTo(4, 0);
-        ctx.lineTo(0, 8);
-        ctx.lineTo(-4, 0);
-        ctx.closePath();
-        ctx.fill();
+                ctx.fillStyle = "#a9f4ff";
+
+                ctx.beginPath();
+                ctx.moveTo(0, -23);
+                ctx.lineTo(17, 0);
+                ctx.lineTo(0, 23);
+                ctx.lineTo(-17, 0);
+                ctx.closePath();
+                ctx.fill();
+
+                ctx.fillStyle = "#ffffff";
+
+                ctx.beginPath();
+                ctx.moveTo(0, -15);
+                ctx.lineTo(6, 0);
+                ctx.lineTo(0, 12);
+                ctx.lineTo(-6, 0);
+                ctx.closePath();
+                ctx.fill();
+            }
+        }
+
+        if (obj.type === "barrier") {
+            // Ice barrier
+            ctx.shadowColor = "#75caff";
+            ctx.shadowBlur = 10;
+
+            ctx.fillStyle = "#8bbbd3";
+            ctx.fillRect(-36, -55, 72, 55);
+
+            ctx.fillStyle = "#d9f4ff";
+            ctx.fillRect(-36, -55, 72, 9);
+
+            ctx.fillStyle = "#527c9b";
+            ctx.fillRect(-28, -45, 8, 45);
+            ctx.fillRect(20, -45, 8, 45);
+
+            ctx.fillStyle = "#ffffff";
+            ctx.font = "20px Arial";
+            ctx.textAlign = "center";
+            ctx.fillText("❄", 0, -20);
+        }
+
+        if (obj.type === "snowman") {
+            ctx.shadowColor = "#9de7ff";
+            ctx.shadowBlur = 12;
+
+            ctx.fillStyle = "#f0f7fa";
+
+            ctx.beginPath();
+            ctx.arc(0, -20, 23, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.beginPath();
+            ctx.arc(0, -53, 16, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.shadowBlur = 0;
+
+            ctx.fillStyle = "#24384c";
+
+            ctx.beginPath();
+            ctx.arc(-6, -56, 2.5, 0, Math.PI * 2);
+            ctx.arc(6, -56, 2.5, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = "#e78a55";
+
+            ctx.beginPath();
+            ctx.moveTo(0, -50);
+            ctx.lineTo(13, -47);
+            ctx.lineTo(0, -44);
+            ctx.fill();
+
+            ctx.fillStyle = "#a63850";
+            ctx.fillRect(-17, -74, 34, 8);
+            ctx.fillRect(-10, -95, 20, 23);
+        }
+
+        if (obj.type === "arch") {
+            ctx.shadowColor = "#a9e7ff";
+            ctx.shadowBlur = 12;
+
+            ctx.fillStyle = "#9ac5e4";
+
+            ctx.fillRect(-40, -90, 14, 90);
+            ctx.fillRect(26, -90, 14, 90);
+            ctx.fillRect(-40, -90, 80, 14);
+
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(-35, -90, 70, 5);
+        }
 
         ctx.restore();
     });
 }
 
-function drawEnemies() {
-    enemies.forEach(e => {
-        const x = e.x - camera;
+// --------------------------------------------------
+// PLAYER
+// --------------------------------------------------
 
-        if (x < -50 || x > W + 50) return;
+function updatePlayer(dt) {
+    player.visualLane +=
+        (player.lane - player.visualLane) * Math.min(1, .018 * dt);
 
-        ctx.save();
-        ctx.translate(x, e.y);
+    if (player.jumpVelocity !== 0 || player.jump > 0) {
+        player.jump += player.jumpVelocity * dt * .06;
+        player.jumpVelocity -= .65 * dt * .06;
 
-        // Magical snow creature
-        ctx.fillStyle = "#a9dce8";
-        ctx.shadowColor = "#8ce7ff";
-        ctx.shadowBlur = 13;
+        if (player.jump <= 0) {
+            player.jump = 0;
+            player.jumpVelocity = 0;
+        }
+    }
 
-        ctx.beginPath();
-        ctx.arc(0, 0, 18, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.shadowBlur = 0;
-
-        ctx.fillStyle = "#24384c";
-        ctx.beginPath();
-        ctx.arc(-6, -3, 2, 0, Math.PI * 2);
-        ctx.arc(6, -3, 2, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.strokeStyle = "#24384c";
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.arc(0, 3, 5, .2, Math.PI - .2);
-        ctx.stroke();
-
-        ctx.restore();
-    });
+    if (player.slide > 0) {
+        player.slide -= dt * .06;
+    }
 }
 
-function drawPortal() {
-    const x = portal.x - camera;
+function drawPlayer() {
+    const lane = player.visualLane;
+    const g = roadGeometry(1);
 
-    if (x < -100 || x > W + 100) return;
+    const x = g.center + lane * g.laneWidth / 1.5;
+    const groundY = H * .86;
 
-    const ready = crystals.every(c => c.collected);
+    const jumpOffset = player.jump * 2.5;
+
+    const size = Math.min(1.1, W / 420);
 
     ctx.save();
+    ctx.translate(x, groundY - jumpOffset);
+    ctx.scale(size, size);
 
-    ctx.shadowColor = ready ? "#f6d98b" : "#6386b1";
-    ctx.shadowBlur = ready ? 35 : 15;
-
-    ctx.fillStyle = ready ? "#f3d88d" : "#55799f";
+    // Shadow
+    ctx.fillStyle = "rgba(0,0,0,.25)";
 
     ctx.beginPath();
-    ctx.ellipse(
-        x + 32,
-        portal.y + 52,
-        30,
-        51,
-        0,
-        0,
-        Math.PI * 2
-    );
+    ctx.ellipse(0, 8 + jumpOffset * .2, 24, 7, 0, 0, Math.PI * 2);
     ctx.fill();
 
-    ctx.fillStyle = "#142e4b";
-    ctx.beginPath();
-    ctx.ellipse(
-        x + 32,
-        portal.y + 52,
-        22,
-        43,
-        0,
-        0,
-        Math.PI * 2
-    );
-    ctx.fill();
+    if (player.slide > 0) {
+        // Sliding pose
+        ctx.rotate(-.3);
 
-    ctx.fillStyle = ready ? "#fff2b9" : "#a6d8ff";
-    ctx.font = "24px Arial";
-    ctx.textAlign = "center";
-    ctx.fillText("✦", x + 32, portal.y + 60);
+        ctx.fillStyle = "#a94356";
+        ctx.beginPath();
+        ctx.roundRect(-28, -28, 57, 28, 12);
+        ctx.fill();
+
+        ctx.fillStyle = "#f2cba7";
+        ctx.beginPath();
+        ctx.arc(27, -28, 13, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = "#573a32";
+        ctx.beginPath();
+        ctx.arc(27, -34, 13, Math.PI, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = "#263c59";
+        ctx.fillRect(-30, -5, 23, 7);
+        ctx.fillRect(0, -5, 24, 7);
+
+    } else {
+        // Running legs
+        const legSwing = Math.sin(frame * .25) * 9;
+
+        ctx.fillStyle = "#263c59";
+
+        ctx.fillRect(-10 + legSwing, 19, 9, 22);
+        ctx.fillRect(3 - legSwing, 19, 9, 22);
+
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(-12 + legSwing, 38, 15, 7);
+        ctx.fillRect(1 - legSwing, 38, 15, 7);
+
+        // Body
+        ctx.fillStyle = "#a94356";
+
+        ctx.beginPath();
+        ctx.roundRect(-15, -16, 30, 42, 9);
+        ctx.fill();
+
+        // Coat
+        ctx.fillStyle = "#e4c57f";
+        ctx.fillRect(-3, -10, 6, 30);
+
+        // Arms
+        ctx.strokeStyle = "#a94356";
+        ctx.lineWidth = 8;
+        ctx.lineCap = "round";
+
+        ctx.beginPath();
+        ctx.moveTo(-13, -8);
+        ctx.lineTo(-22, 9 + legSwing);
+        ctx.moveTo(13, -8);
+        ctx.lineTo(22, 9 - legSwing);
+        ctx.stroke();
+
+        // Head
+        ctx.fillStyle = "#f2cba7";
+
+        ctx.beginPath();
+        ctx.arc(0, -31, 14, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Hair
+        ctx.fillStyle = "#573a32";
+
+        ctx.beginPath();
+        ctx.arc(0, -37, 14, Math.PI, Math.PI * 2);
+        ctx.fill();
+
+        // Hat
+        ctx.fillStyle = "#b73548";
+
+        ctx.beginPath();
+        ctx.moveTo(-15, -42);
+        ctx.lineTo(0, -61);
+        ctx.lineTo(15, -42);
+        ctx.fill();
+
+        ctx.fillStyle = "#fff";
+
+        ctx.beginPath();
+        ctx.arc(0, -61, 5, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Face
+        ctx.fillStyle = "#302d39";
+
+        ctx.beginPath();
+        ctx.arc(5, -31, 1.7, 0, Math.PI * 2);
+        ctx.fill();
+    }
 
     ctx.restore();
-
-    ctx.fillStyle = "#ffffff";
-    ctx.font = "12px Arial";
-    ctx.textAlign = "center";
-    ctx.fillText(
-        ready ? "ENTER PORTAL" : "3 CRYSTALS NEEDED",
-        x + 32,
-        portal.y - 12
-    );
 }
 
-function drawParticles() {
-    particles.forEach(p => {
-        ctx.globalAlpha = Math.max(0, p.life / 180);
-        ctx.fillStyle = p.color;
-        ctx.fillRect(p.x, p.y, p.size, p.size);
-        p.x += p.vx;
-        p.y += p.vy;
-        p.vy += .06;
-        p.life--;
-    });
-
-    ctx.globalAlpha = 1;
-    particles = particles.filter(p => p.life > 0);
-}
+// --------------------------------------------------
+// PARTICLES
+// --------------------------------------------------
 
 function createSparkles(x, y) {
-    for (let i = 0; i < 15; i++) {
+    for (let i = 0; i < 16; i++) {
         particles.push({
-            x: x,
-            y: y,
+            x,
+            y,
             vx: (Math.random() - .5) * 7,
             vy: (Math.random() - .5) * 7,
-            life: 35,
-            color: "#ffe59a",
+            life: 40,
+            color: ["#ffe59a", "#a7e9ff", "#ffffff"][i % 3],
             size: 3 + Math.random() * 4
         });
     }
 }
 
-function collision(a, b) {
-    return (
-        a.x < b.x + b.w &&
-        a.x + a.w > b.x &&
-        a.y < b.y + b.h &&
-        a.y + a.h > b.y
-    );
+function drawParticles(dt) {
+    particles.forEach(p => {
+        ctx.globalAlpha = Math.max(0, p.life / 40);
+
+        ctx.fillStyle = p.color;
+        ctx.fillRect(p.x, p.y, p.size, p.size);
+
+        p.x += p.vx * dt * .06;
+        p.y += p.vy * dt * .06;
+
+        p.life -= dt * .06;
+    });
+
+    ctx.globalAlpha = 1;
+
+    particles = particles.filter(p => p.life > 0);
 }
 
-function update() {
+function createCelebration() {
+    for (let i = 0; i < 130; i++) {
+        particles.push({
+            x: Math.random() * W,
+            y: Math.random() * H,
+            vx: (Math.random() - .5) * 4,
+            vy: -Math.random() * 5 - 1,
+            life: 150 + Math.random() * 100,
+            color: ["#ffe49a", "#a7e9ff", "#ffffff", "#d6b7ff"][i % 4],
+            size: 3 + Math.random() * 5
+        });
+    }
+
+    drawCelebration();
+}
+
+function drawCelebration() {
+    if (document.getElementById("winScreen").classList.contains("hidden")) {
+        return;
+    }
+
+    drawParticles(16);
+    animation = requestAnimationFrame(drawCelebration);
+}
+
+// --------------------------------------------------
+// GAME UPDATE
+// --------------------------------------------------
+
+function update(dt) {
     if (!running) return;
 
-    frame++;
+    frame += dt * .06;
 
-    // Movement
-    player.vx = 0;
+    // Distance and increasing speed
+    distance += speed * dt * .06;
 
-    if (keys.left) {
-        player.vx = -player.speed;
-        player.face = -1;
+    speed = Math.min(
+        .42 + currentLevel * .06 + distance * .00012,
+        .95
+    );
+
+    totalScore += Math.floor(speed * dt * .025);
+
+    updatePlayer(dt);
+
+    // Spawn obstacles and crystals
+    spawnTimer += dt;
+
+    const spawnDelay = Math.max(480, 1050 - speed * 450);
+
+    if (spawnTimer > spawnDelay) {
+        spawnTimer = 0;
+        spawnObject();
     }
 
-    if (keys.right) {
-        player.vx = player.speed;
-        player.face = 1;
-    }
+    updateObjects(dt);
 
-    if (keys.jump && player.grounded) {
-        player.vy = player.jumpPower;
-        player.grounded = false;
-    }
-
-    player.x += player.vx;
-    player.x = Math.max(0, player.x);
-
-    // Gravity
-    player.vy += .55;
-    player.vy = Math.min(player.vy, 14);
-
-    const oldY = player.y;
-    player.y += player.vy;
-    player.grounded = false;
-
-    // Platform collision
-    platforms.forEach(p => {
-        const horizontal =
-            player.x + player.w > p.x &&
-            player.x < p.x + p.w;
-
-        const oldBottom = oldY + player.h;
-        const newBottom = player.y + player.h;
-
-        if (
-            horizontal &&
-            player.vy >= 0 &&
-            oldBottom <= p.y + 8 &&
-            newBottom >= p.y
-        ) {
-            player.y = p.y - player.h;
-            player.vy = 0;
-            player.grounded = true;
-        }
-    });
-
-    // Fell off screen
-    if (player.y > H + 100) {
-        player.x = Math.max(60, camera + 80);
-        player.y = H - 220;
-        player.vy = 0;
-    }
-
-    // Camera follows player
-    camera = Math.max(0, player.x - W * .35);
-    camera = Math.min(camera, worldLength - W);
-
-    // Collect crystals
-    crystals.forEach(c => {
-        if (c.collected) return;
-
-        const dx = player.x + player.w / 2 - c.x;
-        const dy = player.y + player.h / 2 - c.y;
-
-        if (Math.hypot(dx, dy) < 31) {
-            c.collected = true;
-            totalScore += 100;
-            createSparkles(c.x - camera, c.y);
-            updateHUD();
-        }
-    });
-
-    // Move snow creatures
-    enemies.forEach(e => {
-        e.x += e.speed * e.dir;
-
-        if (e.x > e.end || e.x < e.start) {
-            e.dir *= -1;
-        }
-
-        const enemyBox = {
-            x: e.x - 16,
-            y: e.y - 17,
-            w: 32,
-            h: 34
-        };
-
-        if (collision(player, enemyBox)) {
-            // Gentle respawn
-            player.x = Math.max(60, camera + 80);
-            player.y = H - 220;
-            player.vy = 0;
-            totalScore = Math.max(0, totalScore - 20);
-            updateHUD();
-        }
-    });
-
-    // Portal
-    if (collision(player, {
-        x: portal.x,
-        y: portal.y,
-        w: portal.w,
-        h: portal.h
-    })) {
-        if (crystals.every(c => c.collected)) {
+    // World transitions
+    if (distance >= 1200) {
+        if (currentLevel === 2) {
             running = false;
+
+            document.getElementById("finalScore").textContent =
+                "FINAL SCORE: " + totalScore + " ✨";
+
+            document.getElementById("winScreen").classList.remove("hidden");
+
+            createCelebration();
+        } else {
             nextLevel();
         }
+
+        return;
     }
+
+    updateHUD();
 }
+
+// --------------------------------------------------
+// DRAW
+// --------------------------------------------------
 
 function draw() {
     drawBackground();
-
-    ctx.save();
-    ctx.translate(-camera, 0);
-
-    drawPlatforms();
-    drawCrystals();
-    drawEnemies();
-    drawPortal();
-
-    ctx.restore();
-
+    drawRoad();
+    drawObjects();
     drawPlayer();
-    drawParticles();
+    drawParticles(16);
 
-    // Level name
-    ctx.fillStyle = "rgba(255,255,255,.85)";
+    // World name
+    ctx.fillStyle = "rgba(255,255,255,.9)";
     ctx.font = "bold 12px Arial";
     ctx.textAlign = "left";
-    ctx.fillText(worldNames[currentLevel], 20, 30);
 
-    // Hint
-    if (crystals.some(c => !c.collected)) {
-        ctx.fillStyle = "#f6d98b";
-        ctx.font = "12px Arial";
-        ctx.fillText("Find all 3 magical crystals!", 20, 50);
-    } else {
-        ctx.fillStyle = "#c9f5db";
-        ctx.font = "12px Arial";
-        ctx.fillText("All crystals collected! Find the portal!", 20, 50);
+    ctx.fillText(worldNames[currentLevel], 18, 27);
+
+    // Distance progress
+    const progress = Math.min(distance / 1200, 1);
+
+    ctx.fillStyle = "rgba(255,255,255,.2)";
+    ctx.fillRect(18, 37, 110, 5);
+
+    ctx.fillStyle = "#f6d98b";
+    ctx.fillRect(18, 37, 110 * progress, 5);
+
+    // Instructions
+    ctx.fillStyle = "rgba(255,255,255,.75)";
+    ctx.font = "11px Arial";
+
+    if (player.jump === 0 && player.slide <= 0) {
+        ctx.fillText("SWIPE TO MOVE  ·  COLLECT CRYSTALS", 18, 60);
     }
 }
 
-function loop() {
+// --------------------------------------------------
+// GAME LOOP
+// --------------------------------------------------
+
+function loop(timestamp) {
     if (!running) return;
 
-    update();
+    if (!lastTime) lastTime = timestamp;
+
+    const dt = Math.min(timestamp - lastTime, 32);
+    lastTime = timestamp;
+
+    update(dt);
     draw();
 
-    animation = requestAnimationFrame(loop);
+    if (running) {
+        animation = requestAnimationFrame(loop);
+    }
 }
 
-// KEYBOARD CONTROLS
-window.addEventListener("keydown", e => {
-    if (
-        ["ArrowLeft", "ArrowRight", "ArrowUp", " "]
-        .includes(e.key)
-    ) e.preventDefault();
-
-    if (e.key === "ArrowLeft" || e.key.toLowerCase() === "a")
-        keys.left = true;
-
-    if (e.key === "ArrowRight" || e.key.toLowerCase() === "d")
-        keys.right = true;
-
-    if (
-        e.key === "ArrowUp" ||
-        e.key === " " ||
-        e.key.toLowerCase() === "w"
-    ) keys.jump = true;
-});
-
-window.addEventListener("keyup", e => {
-    if (e.key === "ArrowLeft" || e.key.toLowerCase() === "a")
-        keys.left = false;
-
-    if (e.key === "ArrowRight" || e.key.toLowerCase() === "d")
-        keys.right = false;
-
-    if (
-        e.key === "ArrowUp" ||
-        e.key === " " ||
-        e.key.toLowerCase() === "w"
-    ) keys.jump = false;
-});
-
-// MOBILE BUTTONS
-function setupButton(id, key) {
-    const button = document.getElementById(id);
-
-    button.addEventListener("pointerdown", e => {
-        e.preventDefault();
-        keys[key] = true;
-        button.setPointerCapture(e.pointerId);
-    });
-
-    button.addEventListener("pointerup", () => {
-        keys[key] = false;
-    });
-
-    button.addEventListener("pointercancel", () => {
-        keys[key] = false;
-    });
-
-    button.addEventListener("lostpointercapture", () => {
-        keys[key] = false;
-    });
-}
-
-setupButton("leftBtn", "left");
-setupButton("rightBtn", "right");
-setupButton("jumpBtn", "jump");
-
-// Initial background
+// Initial scene
 createLevel(0);
 draw();
 
 </script>
-
 </body>
 </html>
