@@ -1,10 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Glamour Studio 💄</title>
+<title>The Last Christmas Star ✨</title>
 
 <style>
 * {
@@ -14,383 +13,216 @@
 }
 
 body {
-    font-family: 'Trebuchet MS', sans-serif;
-    background: linear-gradient(135deg, #ffe1ef, #e9d9ff, #fff0f5);
-    min-height: 100vh;
-    color: #603c60;
+    background: #071426;
+    color: white;
+    font-family: Georgia, serif;
+    overflow: hidden;
+    height: 100vh;
 }
 
-header {
-    text-align: center;
-    padding: 25px 15px;
-}
-
-header h1 {
-    font-size: 36px;
-    color: #d34e91;
-    letter-spacing: 2px;
-}
-
-header p {
-    margin-top: 8px;
-    color: #96658c;
-}
-
-.game {
-    max-width: 1100px;
-    margin: auto;
-    padding: 15px;
-    display: grid;
-    grid-template-columns: 1fr 1.2fr;
-    gap: 22px;
-}
-
-.panel {
-    background: rgba(255,255,255,.85);
-    border-radius: 25px;
-    padding: 22px;
-    box-shadow: 0 10px 35px #bd83b833;
-}
-
-h2 {
-    color: #cf5295;
-    margin-bottom: 18px;
-    text-align: center;
-}
-
-.preview {
-    background: linear-gradient(180deg,#fce3f1,#eadcff);
-    border-radius: 22px;
-    min-height: 530px;
+.game-shell {
+    width: 100%;
+    height: 100vh;
     display: flex;
-    justify-content: center;
+    flex-direction: column;
+    background: #071426;
+}
+
+.topbar {
+    min-height: 65px;
+    padding: 12px 25px;
+    display: flex;
     align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: #10253b;
+    border-bottom: 1px solid #486783;
+    z-index: 5;
+}
+
+.logo {
+    font-size: 19px;
+    color: #f6d98b;
+    letter-spacing: 1px;
+}
+
+.hud {
+    display: flex;
+    gap: 22px;
+    align-items: center;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+}
+
+.hud span {
+    color: #f6d98b;
+}
+
+.game-area {
     position: relative;
+    flex: 1;
+    min-height: 0;
     overflow: hidden;
 }
 
-.preview::before {
-    content: "✦";
-    position: absolute;
-    top: 35px;
-    left: 35px;
-    font-size: 35px;
-    color: white;
+canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
 }
 
-.preview::after {
-    content: "✧";
+.overlay {
     position: absolute;
-    bottom: 70px;
-    right: 35px;
-    font-size: 45px;
-    color: white;
-}
-
-.model {
-    position: relative;
-    width: 210px;
-    height: 420px;
-    margin-top: 45px;
-}
-
-.hair-back {
-    position: absolute;
-    top: 12px;
-    left: 25px;
-    width: 160px;
-    height: 190px;
-    background: #563321;
-    border-radius: 48% 48% 40% 40%;
-    z-index: 1;
-}
-
-.head {
-    position: absolute;
-    top: 35px;
-    left: 53px;
-    width: 105px;
-    height: 125px;
-    background: #f5c5a8;
-    border-radius: 48% 48% 45% 45%;
-    z-index: 3;
-}
-
-.fringe {
-    position: absolute;
-    top: 17px;
-    left: 48px;
-    width: 112px;
-    height: 65px;
-    background: #563321;
-    border-radius: 55% 55% 35% 15%;
+    inset: 0;
     z-index: 4;
-}
-
-.eye {
-    position: absolute;
-    top: 75px;
-    width: 12px;
-    height: 7px;
-    border-radius: 50%;
-    background: #30212b;
-    z-index: 5;
-}
-
-.eye.left { left: 74px; }
-.eye.right { left: 125px; }
-
-.eyeshadow {
-    position: absolute;
-    top: 67px;
-    width: 22px;
-    height: 12px;
-    border-radius: 50%;
-    z-index: 4;
-    opacity: .7;
-}
-
-.eyeshadow.left { left: 69px; }
-.eyeshadow.right { left: 120px; }
-
-.nose {
-    position: absolute;
-    top: 87px;
-    left: 102px;
-    width: 5px;
-    height: 9px;
-    border-right: 1px solid #c78b79;
-    z-index: 5;
-}
-
-.blush {
-    position: absolute;
-    top: 100px;
-    width: 20px;
-    height: 10px;
-    background: #ed849d;
-    border-radius: 50%;
-    opacity: .55;
-    z-index: 4;
-}
-
-.blush.left { left: 63px; }
-.blush.right { left: 130px; }
-
-.lips {
-    position: absolute;
-    top: 115px;
-    left: 93px;
-    width: 22px;
-    height: 9px;
-    background: #d94c76;
-    border-radius: 50%;
-    z-index: 5;
-}
-
-.ear {
-    position: absolute;
-    top: 83px;
-    width: 15px;
-    height: 23px;
-    background: #f5c5a8;
-    border-radius: 50%;
-    z-index: 2;
-}
-
-.ear.left { left: 44px; }
-.ear.right { left: 153px; }
-
-.neck {
-    position: absolute;
-    top: 148px;
-    left: 91px;
-    width: 35px;
-    height: 50px;
-    background: #f5c5a8;
-    z-index: 2;
-}
-
-.body {
-    position: absolute;
-    top: 175px;
-    left: 30px;
-    width: 150px;
-    height: 225px;
-    z-index: 3;
-}
-
-.shoulders {
-    position: absolute;
-    top: 0;
-    left: 25px;
-    width: 100px;
-    height: 65px;
-    background: #f5c5a8;
-    border-radius: 45% 45% 10% 10%;
-}
-
-.dress {
-    position: absolute;
-    top: 35px;
-    left: 0;
-    width: 150px;
-    height: 170px;
-    background: #ed70a8;
-    clip-path: polygon(35% 0,65% 0,100% 100%,0 100%);
-    border-radius: 10px;
-}
-
-.necklace {
-    position: absolute;
-    top: 28px;
-    left: 60px;
-    width: 30px;
-    height: 28px;
-    border: 2px solid gold;
-    border-top: none;
-    border-radius: 0 0 50% 50%;
-    z-index: 5;
-}
-
-.crown {
-    position: absolute;
-    top: 5px;
-    left: 77px;
-    font-size: 28px;
-    z-index: 6;
-    display: none;
-}
-
-.earrings {
-    position: absolute;
-    top: 105px;
-    left: 45px;
-    width: 12px;
-    height: 12px;
-    border-radius: 50%;
-    background: gold;
-    box-shadow: 110px 0 gold;
-    z-index: 6;
-    display: none;
-}
-
-.tabs {
     display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(4, 13, 29, .77);
+    backdrop-filter: blur(7px);
+}
+
+.panel {
+    width: min(520px, 95%);
+    padding: 38px 30px;
+    text-align: center;
+    background: linear-gradient(145deg, #193954, #10243c);
+    border: 1px solid #b8a36e;
+    border-radius: 18px;
+    box-shadow: 0 0 55px rgba(102, 185, 230, .2);
+    animation: appear .8s ease;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(20px) scale(.95); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.panel .big-icon {
+    font-size: 65px;
+    margin-bottom: 15px;
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    50% { transform: translateY(-12px); }
+}
+
+.panel h1 {
+    font-size: clamp(27px, 5vw, 43px);
+    color: #f6d98b;
+    line-height: 1.2;
+    margin-bottom: 14px;
+}
+
+.panel p {
+    color: #d6e6f2;
+    font-family: Arial, sans-serif;
+    line-height: 1.8;
+    font-size: 14px;
     margin-bottom: 20px;
 }
 
-.tab {
-    flex: 1;
-    min-width: 75px;
+.panel button {
     border: none;
-    padding: 11px 5px;
-    border-radius: 13px;
-    background: #f8e4f0;
-    color: #a34d82;
+    padding: 14px 32px;
+    border-radius: 30px;
+    background: linear-gradient(90deg, #e6c77d, #f8e8ad);
+    color: #183047;
     font-weight: bold;
+    font-size: 15px;
     cursor: pointer;
+    transition: .3s;
 }
 
-.tab.active {
-    background: #dc70a9;
-    color: white;
+.panel button:hover {
+    transform: scale(1.07);
+    box-shadow: 0 0 25px #e6c77d;
 }
 
-.section {
-    display: none;
+.instructions {
+    color: #a9c7dc !important;
+    font-size: 12px !important;
+    margin-top: 17px;
+    margin-bottom: 0 !important;
 }
 
-.section.active {
-    display: block;
+.hidden {
+    display: none !important;
 }
 
-.section h3 {
-    margin: 15px 0 10px;
-    color: #9b568b;
-}
-
-.options {
+.bottom-bar {
+    min-height: 42px;
+    background: #10253b;
+    border-top: 1px solid #486783;
     display: flex;
-    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    color: #b8cddd;
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+/* MOBILE CONTROLS */
+
+.mobile-controls {
+    display: none;
+    position: absolute;
+    bottom: 16px;
+    left: 0;
+    right: 0;
+    padding: 0 18px;
+    justify-content: space-between;
+    align-items: flex-end;
+    z-index: 3;
+    pointer-events: none;
+}
+
+.control-group {
+    display: flex;
     gap: 10px;
 }
 
-.option {
-    border: 2px solid #f2d5e8;
-    background: #fff7fc;
-    padding: 11px;
-    min-width: 60px;
-    border-radius: 13px;
-    cursor: pointer;
-    color: #774b72;
-    transition: .2s;
-}
-
-.option:hover {
-    background: #f8d8eb;
-    transform: translateY(-3px);
-}
-
-.option.selected {
-    border-color: #d34e91;
-    background: #fbe0ef;
-}
-
-.color {
-    width: 38px;
-    height: 38px;
-    border-radius: 50%;
-    border: 3px solid white;
-    outline: 1px solid #e8b9d8;
-    cursor: pointer;
-}
-
-input[type=color] {
-    width: 48px;
-    height: 40px;
-    border: none;
-    cursor: pointer;
-    background: transparent;
-}
-
-.save {
-    width: 100%;
-    padding: 15px;
-    margin-top: 20px;
-    background: linear-gradient(90deg,#dc66a4,#aa79df);
-    color: white;
-    border: none;
+.game-control {
+    width: 55px;
+    height: 55px;
     border-radius: 15px;
-    font-size: 16px;
-    font-weight: bold;
-    cursor: pointer;
+    border: 1px solid rgba(255,255,255,.5);
+    background: rgba(18, 47, 72, .8);
+    color: white;
+    font-size: 23px;
+    pointer-events: auto;
+    touch-action: none;
 }
 
-.save:hover {
-    opacity: .85;
+.game-control:active {
+    background: #b58f4c;
 }
 
-#message {
-    text-align: center;
-    margin-top: 12px;
-    color: #bd4f91;
-    font-weight: bold;
-}
-
-@media(max-width:750px) {
-    .game {
-        grid-template-columns: 1fr;
+@media (pointer: coarse), (max-width: 700px) {
+    .mobile-controls {
+        display: flex;
     }
 
-    .preview {
-        min-height: 480px;
+    .topbar {
+        padding: 10px 12px;
+        min-height: 55px;
     }
 
-    header h1 {
-        font-size: 28px;
+    .logo {
+        font-size: 13px;
+    }
+
+    .hud {
+        gap: 9px;
+        font-size: 10px;
+    }
+
+    .bottom-bar {
+        min-height: 30px;
+        font-size: 9px;
     }
 }
 </style>
@@ -398,311 +230,908 @@ input[type=color] {
 
 <body>
 
-<header>
-    <h1>💗 GLAMOUR STUDIO 💗</h1>
-    <p>Your beauty, your style, your fashion story!</p>
-</header>
+<div class="game-shell">
 
-<div class="game">
+    <header class="topbar">
+        <div class="logo">❄ THE LAST CHRISTMAS STAR</div>
 
-    <div class="panel">
-        <h2>✨ Your Model</h2>
+        <div class="hud">
+            <div>WORLD: <span id="world">01</span></div>
+            <div>CRYSTALS: <span id="crystals">0 / 3</span></div>
+            <div>STARS: <span id="score">0</span></div>
+        </div>
+    </header>
 
-        <div class="preview">
-            <div class="model">
+    <main class="game-area">
 
-                <div class="hair-back" id="hairBack"></div>
-                <div class="ear left"></div>
-                <div class="ear right"></div>
-                <div class="head"></div>
-                <div class="fringe" id="fringe"></div>
+        <canvas id="game"></canvas>
 
-                <div class="eyeshadow left" id="shadowLeft"></div>
-                <div class="eyeshadow right" id="shadowRight"></div>
-
-                <div class="eye left"></div>
-                <div class="eye right"></div>
-                <div class="nose"></div>
-
-                <div class="blush left" id="blushLeft"></div>
-                <div class="blush right" id="blushRight"></div>
-
-                <div class="lips" id="lips"></div>
-
-                <div class="crown" id="crown">👑</div>
-                <div class="earrings" id="earrings"></div>
-
-                <div class="neck"></div>
-
-                <div class="body">
-                    <div class="shoulders"></div>
-                    <div class="necklace" id="necklace"></div>
-                    <div class="dress" id="dress"></div>
-                </div>
-
+        <!-- START SCREEN -->
+        <div class="overlay" id="startScreen">
+            <div class="panel">
+                <div class="big-icon">🌟</div>
+                <h1>The Last Christmas Star</h1>
+                <p>
+                    A magical kingdom has lost its final Christmas star.
+                    The lights are fading, and the enchanted castle
+                    is slowly falling asleep.
+                    <br><br>
+                    Your adventure begins now.
+                </p>
+                <button onclick="startGame()">START ADVENTURE ✨</button>
+                <p class="instructions">
+                    ARROW KEYS / A-D to move · SPACE to jump
+                    <br>
+                    Collect crystals and find the magical portal.
+                </p>
             </div>
         </div>
 
-        <button class="save" onclick="finishLook()">
-            📸 Finish My Look
-        </button>
-
-        <div id="message"></div>
-    </div>
-
-    <div class="panel">
-        <h2>💄 Beauty & Fashion</h2>
-
-        <div class="tabs">
-            <button class="tab active" onclick="openTab('makeup',this)">💋 Makeup</button>
-            <button class="tab" onclick="openTab('hair',this)">💇 Hair</button>
-            <button class="tab" onclick="openTab('outfit',this)">👗 Outfit</button>
-            <button class="tab" onclick="openTab('accessories',this)">💍 Extras</button>
+        <!-- LEVEL MESSAGE -->
+        <div class="overlay hidden" id="levelScreen">
+            <div class="panel">
+                <div class="big-icon" id="levelIcon">🌲</div>
+                <h1 id="levelTitle">A New World</h1>
+                <p id="levelDescription"></p>
+                <button onclick="continueGame()">CONTINUE JOURNEY →</button>
+            </div>
         </div>
 
-        <!-- MAKEUP -->
-
-        <div class="section active" id="makeup">
-
-            <h3>💄 Lipstick</h3>
-            <div class="options">
-                <button class="option" onclick="lip('#e64b76',this)">Rose</button>
-                <button class="option" onclick="lip('#a8204d',this)">Cherry</button>
-                <button class="option" onclick="lip('#c75a42',this)">Coral</button>
-                <button class="option" onclick="lip('#9d548c',this)">Purple</button>
-                <button class="option" onclick="lip('#ef91a8',this)">Pink</button>
+        <!-- FINAL SCREEN -->
+        <div class="overlay hidden" id="winScreen">
+            <div class="panel">
+                <div class="big-icon">🌟</div>
+                <h1>The Kingdom Is Saved!</h1>
+                <p>
+                    You found the Last Christmas Star!
+                    <br><br>
+                    The castle is glowing again. Snowflakes dance
+                    through the sky, the village lights are shining,
+                    and the kingdom has its magic back.
+                    <br><br>
+                    You are the hero of this winter tale.
+                    <br><br>
+                    <strong id="finalScore" style="color:#f6d98b"></strong>
+                </p>
+                <button onclick="restartGame()">PLAY AGAIN ↻</button>
             </div>
-
-            <h3>🎨 Eyeshadow</h3>
-            <div class="options">
-                <button class="option" onclick="shadow('#d68ac4',this)">Pink</button>
-                <button class="option" onclick="shadow('#b29be9',this)">Lavender</button>
-                <button class="option" onclick="shadow('#c6a16b',this)">Gold</button>
-                <button class="option" onclick="shadow('#8ba8b8',this)">Blue</button>
-                <button class="option" onclick="shadow('#e8a7a7',this)">Peach</button>
-            </div>
-
-            <h3>🌸 Blush</h3>
-            <div class="options">
-                <button class="option" onclick="blush('#f08b9d',this)">Pink</button>
-                <button class="option" onclick="blush('#e7a16e',this)">Peach</button>
-                <button class="option" onclick="blush('#bd7c9f',this)">Berry</button>
-                <button class="option" onclick="blush('transparent',this)">None</button>
-            </div>
-
         </div>
 
-        <!-- HAIR -->
-
-        <div class="section" id="hair">
-
-            <h3>💇 Hair Color</h3>
-            <div class="options">
-                <button class="color" style="background:#563321" onclick="hairColor('#563321')"></button>
-                <button class="color" style="background:#17121c" onclick="hairColor('#17121c')"></button>
-                <button class="color" style="background:#b87935" onclick="hairColor('#b87935')"></button>
-                <button class="color" style="background:#d8a1a0" onclick="hairColor('#d8a1a0')"></button>
-                <button class="color" style="background:#b16ab4" onclick="hairColor('#b16ab4')"></button>
-                <button class="color" style="background:#d9a7c6" onclick="hairColor('#d9a7c6')"></button>
+        <!-- MOBILE CONTROLS -->
+        <div class="mobile-controls" id="mobileControls">
+            <div class="control-group">
+                <button class="game-control" id="leftBtn">◀</button>
+                <button class="game-control" id="rightBtn">▶</button>
             </div>
-
-            <h3>✨ Hair Style</h3>
-            <div class="options">
-                <button class="option" onclick="hairStyle('long',this)">Long</button>
-                <button class="option" onclick="hairStyle('short',this)">Short</button>
-                <button class="option" onclick="hairStyle('curly',this)">Curly</button>
-                <button class="option" onclick="hairStyle('bun',this)">Bun</button>
-            </div>
-
+            <button class="game-control" id="jumpBtn">⬆</button>
         </div>
 
-        <!-- OUTFIT -->
+    </main>
 
-        <div class="section" id="outfit">
+    <footer class="bottom-bar">
+        A WINTER ADVENTURE · THREE WORLDS · ONE MAGICAL DESTINY
+    </footer>
 
-            <h3>👗 Choose Your Outfit</h3>
-            <div class="options">
-                <button class="option" onclick="outfit('#ed70a8','dress',this)">💗 Pink Dress</button>
-                <button class="option" onclick="outfit('#9d7ce8','dress',this)">💜 Purple Dress</button>
-                <button class="option" onclick="outfit('#75b8dc','dress',this)">💙 Blue Dress</button>
-                <button class="option" onclick="outfit('#b5a0a0','dress',this)">🤍 Silver Dress</button>
-                <button class="option" onclick="outfit('#d9b14d','dress',this)">💛 Golden Dress</button>
-                <button class="option" onclick="outfit('#d85b60','dress',this)">❤️ Red Dress</button>
-            </div>
-
-            <h3>🎨 Custom Outfit Color</h3>
-            <div class="options">
-                <input type="color" value="#ed70a8" onchange="customOutfit(this.value)">
-            </div>
-
-        </div>
-
-        <!-- ACCESSORIES -->
-
-        <div class="section" id="accessories">
-
-            <h3>👑 Accessories</h3>
-            <div class="options">
-                <button class="option" onclick="accessory('crown',this)">👑 Crown</button>
-                <button class="option" onclick="accessory('earrings',this)">💎 Earrings</button>
-                <button class="option" onclick="accessory('necklace',this)">📿 Necklace</button>
-            </div>
-
-            <h3>👜 Your Style</h3>
-            <div class="options">
-                <button class="option" onclick="accessory('bag',this)">👜 Bag</button>
-                <button class="option" onclick="accessory('none',this)">Remove Bag</button>
-            </div>
-
-        </div>
-
-    </div>
 </div>
 
 <script>
+const canvas = document.getElementById("game");
+const ctx = canvas.getContext("2d");
 
-function openTab(id,button) {
-    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+let W, H;
+let running = false;
+let animation;
+let currentLevel = 0;
+let totalScore = 0;
+let camera = 0;
+let frame = 0;
+let particles = [];
 
-    document.getElementById(id).classList.add('active');
-    button.classList.add('active');
+const worldNames = [
+    "THE ENCHANTED FOREST",
+    "THE FROZEN LAKE",
+    "THE ICE CASTLE"
+];
+
+const worldIcons = ["🌲", "❄️", "🏰"];
+
+const worldDescriptions = [
+    "The ancient forest is full of secrets. Collect all three crystals and find the glowing portal.",
+    "The frozen lake is full of moving ice platforms. Keep moving and collect the magical crystals.",
+    "You have reached the Ice Castle. Find the final crystals and restore the Last Christmas Star!"
+];
+
+const keys = {
+    left: false,
+    right: false,
+    jump: false
+};
+
+let player;
+let platforms = [];
+let crystals = [];
+let enemies = [];
+let portal;
+let worldLength = 2300;
+
+const themes = [
+    {
+        sky1: "#102e4d",
+        sky2: "#426e8c",
+        ground: "#dceaf0",
+        groundTop: "#ffffff",
+        platform: "#d7e9ed",
+        accent: "#b8e8ff"
+    },
+    {
+        sky1: "#091f42",
+        sky2: "#315b86",
+        ground: "#d7e8f7",
+        groundTop: "#ffffff",
+        platform: "#a9cce5",
+        accent: "#7de8ff"
+    },
+    {
+        sky1: "#171b4a",
+        sky2: "#554e86",
+        ground: "#e7e9f4",
+        groundTop: "#ffffff",
+        platform: "#c6d4ed",
+        accent: "#f0caff"
+    }
+];
+
+function resize() {
+    const rect = canvas.getBoundingClientRect();
+    W = canvas.width = rect.width * devicePixelRatio;
+    H = canvas.height = rect.height * devicePixelRatio;
+    ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
+    W = rect.width;
+    H = rect.height;
 }
 
-function lip(color,button) {
-    document.getElementById('lips').style.background = color;
-    select(button);
-}
+window.addEventListener("resize", resize);
+resize();
 
-function shadow(color,button) {
-    document.getElementById('shadowLeft').style.background = color;
-    document.getElementById('shadowRight').style.background = color;
-    select(button);
-}
+function createLevel(level) {
+    currentLevel = level;
+    camera = 0;
+    frame = 0;
+    particles = [];
 
-function blush(color,button) {
-    document.getElementById('blushLeft').style.background = color;
-    document.getElementById('blushRight').style.background = color;
-    select(button);
-}
+    const floorY = H - 85;
 
-function hairColor(color) {
-    document.getElementById('hairBack').style.background = color;
-    document.getElementById('fringe').style.background = color;
-}
+    player = {
+        x: 80,
+        y: floorY - 55,
+        w: 34,
+        h: 48,
+        vx: 0,
+        vy: 0,
+        speed: 4.4,
+        jumpPower: -12.5,
+        grounded: false,
+        face: 1
+    };
 
-function hairStyle(style,button) {
-    const back = document.getElementById('hairBack');
-    const fringe = document.getElementById('fringe');
+    platforms = [
+        {x: 0, y: floorY, w: 450, h: 120},
+        {x: 530, y: floorY - 55, w: 190, h: 150},
+        {x: 800, y: floorY - 105, w: 170, h: 200},
+        {x: 1050, y: floorY - 45, w: 220, h: 140},
+        {x: 1360, y: floorY - 100, w: 180, h: 200},
+        {x: 1640, y: floorY - 55, w: 220, h: 150},
+        {x: 1940, y: floorY, w: 360, h: 120}
+    ];
 
-    back.style.width = '160px';
-    back.style.left = '25px';
-    back.style.height = '190px';
-    back.style.borderRadius = '48% 48% 40% 40%';
-
-    fringe.style.height = '65px';
-    fringe.style.borderRadius = '55% 55% 35% 15%';
-
-    if(style === 'short') {
-        back.style.height = '145px';
-        back.style.borderRadius = '48% 48% 15% 15%';
+    if (level === 1) {
+        platforms.push(
+            {x: 450, y: floorY - 20, w: 85, h: 20},
+            {x: 720, y: floorY - 100, w: 80, h: 20},
+            {x: 970, y: floorY - 35, w: 80, h: 20},
+            {x: 1270, y: floorY - 90, w: 90, h: 20},
+            {x: 1540, y: floorY - 25, w: 100, h: 20},
+            {x: 1860, y: floorY - 100, w: 80, h: 20}
+        );
     }
 
-    if(style === 'curly') {
-        back.style.height = '210px';
-        back.style.borderRadius = '45% 55% 45% 45%';
-        back.style.width = '175px';
-        back.style.left = '17px';
+    if (level === 2) {
+        platforms.push(
+            {x: 430, y: floorY - 65, w: 100, h: 20},
+            {x: 720, y: floorY - 120, w: 80, h: 20},
+            {x: 970, y: floorY - 65, w: 80, h: 20},
+            {x: 1270, y: floorY - 120, w: 90, h: 20},
+            {x: 1540, y: floorY - 65, w: 100, h: 20},
+            {x: 1860, y: floorY - 120, w: 80, h: 20}
+        );
     }
 
-    if(style === 'bun') {
-        back.style.height = '130px';
-        back.style.borderRadius = '50% 50% 35% 35%';
-        fringe.style.height = '45px';
+    crystals = [
+        {x: 350, y: floorY - 125, collected: false},
+        {x: 900, y: floorY - 175, collected: false},
+        {x: 1500, y: floorY - 170, collected: false}
+    ];
+
+    enemies = [
+        {x: 650, y: floorY - 30, start: 590, end: 700, dir: 1, speed: 1.5},
+        {x: 1160, y: floorY - 30, start: 1090, end: 1230, dir: -1, speed: 1.8},
+        {x: 1750, y: floorY - 30, start: 1680, end: 1810, dir: 1, speed: 1.4}
+    ];
+
+    if (level === 2) {
+        enemies.forEach(e => e.speed = 2.2);
     }
 
-    select(button);
+    portal = {
+        x: 2090,
+        y: floorY - 105,
+        w: 65,
+        h: 105
+    };
+
+    document.getElementById("world").textContent =
+        String(level + 1).padStart(2, "0");
+
+    updateHUD();
 }
 
-function outfit(color,type,button) {
-    document.getElementById('dress').style.background = color;
-    document.getElementById('dress').style.clipPath =
-        'polygon(35% 0,65% 0,100% 100%,0 100%)';
-
-    select(button);
+function updateHUD() {
+    const collected = crystals.filter(c => c.collected).length;
+    document.getElementById("crystals").textContent =
+        collected + " / 3";
+    document.getElementById("score").textContent = totalScore;
 }
 
-function customOutfit(color) {
-    document.getElementById('dress').style.background = color;
+function startGame() {
+    document.getElementById("startScreen").classList.add("hidden");
+    createLevel(0);
+    running = true;
+    cancelAnimationFrame(animation);
+    loop();
 }
 
-let bagVisible = false;
+function continueGame() {
+    document.getElementById("levelScreen").classList.add("hidden");
+    createLevel(currentLevel);
+    running = true;
+    loop();
+}
 
-function accessory(item,button) {
-    const crown = document.getElementById('crown');
-    const earrings = document.getElementById('earrings');
-    const necklace = document.getElementById('necklace');
+function restartGame() {
+    document.getElementById("winScreen").classList.add("hidden");
+    totalScore = 0;
+    createLevel(0);
+    running = true;
+    loop();
+}
 
-    if(item === 'crown') {
-        crown.style.display = crown.style.display === 'block' ? 'none' : 'block';
+function nextLevel() {
+    running = false;
+
+    if (currentLevel === 2) {
+        document.getElementById("finalScore").textContent =
+            "FINAL SCORE: " + totalScore + " ✨";
+
+        document.getElementById("winScreen").classList.remove("hidden");
+        createCelebration();
+        return;
     }
 
-    if(item === 'earrings') {
-        earrings.style.display = earrings.style.display === 'block' ? 'none' : 'block';
+    currentLevel++;
+
+    document.getElementById("levelIcon").textContent =
+        worldIcons[currentLevel];
+
+    document.getElementById("levelTitle").textContent =
+        worldNames[currentLevel];
+
+    document.getElementById("levelDescription").textContent =
+        worldDescriptions[currentLevel];
+
+    document.getElementById("levelScreen").classList.remove("hidden");
+}
+
+function createCelebration() {
+    for (let i = 0; i < 100; i++) {
+        particles.push({
+            x: Math.random() * W,
+            y: Math.random() * H,
+            vx: (Math.random() - .5) * 4,
+            vy: -Math.random() * 5 - 1,
+            life: 150 + Math.random() * 100,
+            color: ["#ffe49a", "#a7e9ff", "#ffffff", "#d6b7ff"][
+                Math.floor(Math.random() * 4)
+            ],
+            size: 3 + Math.random() * 5
+        });
+    }
+}
+
+function drawBackground() {
+    const theme = themes[currentLevel];
+
+    const gradient = ctx.createLinearGradient(0, 0, 0, H);
+    gradient.addColorStop(0, theme.sky1);
+    gradient.addColorStop(1, theme.sky2);
+
+    ctx.fillStyle = gradient;
+    ctx.fillRect(0, 0, W, H);
+
+    // Moon
+    ctx.beginPath();
+    ctx.arc(W - 100, 95, 38, 0, Math.PI * 2);
+    ctx.fillStyle = "#fff1cb";
+    ctx.shadowColor = "#fff1cb";
+    ctx.shadowBlur = 35;
+    ctx.fill();
+    ctx.shadowBlur = 0;
+
+    // Distant mountains
+    for (let i = 0; i < 9; i++) {
+        const x = i * 270 - (camera * .15 % 270);
+
+        ctx.fillStyle = currentLevel === 2 ? "#414b76" : "#244762";
+        ctx.beginPath();
+        ctx.moveTo(x - 80, H - 85);
+        ctx.lineTo(x + 100, H * .34);
+        ctx.lineTo(x + 280, H - 85);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = "#e4f1f6";
+        ctx.beginPath();
+        ctx.moveTo(x + 65, H * .43);
+        ctx.lineTo(x + 100, H * .34);
+        ctx.lineTo(x + 135, H * .43);
+        ctx.closePath();
+        ctx.fill();
     }
 
-    if(item === 'necklace') {
-        necklace.style.display = necklace.style.display === 'none' ? 'block' : 'none';
-    }
+    // Trees
+    for (let i = 0; i < 15; i++) {
+        const x = i * 190 - (camera * .4 % 190);
 
-    if(item === 'bag') {
-        bagVisible = !bagVisible;
-        let bag = document.getElementById('bag');
-
-        if(bagVisible && !bag) {
-            bag = document.createElement('div');
-            bag.id = 'bag';
-            bag.innerHTML = '👜';
-            bag.style.position = 'absolute';
-            bag.style.top = '310px';
-            bag.style.left = '165px';
-            bag.style.fontSize = '35px';
-            bag.style.zIndex = '8';
-            document.querySelector('.model').appendChild(bag);
-        } else if(!bagVisible && bag) {
-            bag.remove();
+        if (currentLevel !== 2) {
+            drawTree(x, H - 85, 0.7 + (i % 3) * .15);
+        } else {
+            drawCastleTower(x, H - 85);
         }
     }
 
-    if(item === 'none') {
-        bagVisible = false;
-        document.getElementById('bag')?.remove();
+    // Snow
+    ctx.fillStyle = "rgba(255,255,255,.8)";
+
+    for (let i = 0; i < 65; i++) {
+        const x = (i * 137 + frame * (i % 3 + 1)) % W;
+        const y = (i * 83 + frame * (i % 2 + 1)) % H;
+
+        ctx.beginPath();
+        ctx.arc(x, y, i % 3 + 1, 0, Math.PI * 2);
+        ctx.fill();
+    }
+}
+
+function drawTree(x, y, scale) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(scale, scale);
+
+    ctx.fillStyle = "#553d38";
+    ctx.fillRect(-7, -48, 14, 48);
+
+    for (let i = 0; i < 3; i++) {
+        ctx.fillStyle = ["#174b4b", "#1d665e", "#235c63"][i];
+
+        ctx.beginPath();
+        ctx.moveTo(0, -145 + i * 36);
+        ctx.lineTo(-43 + i * 5, -50 + i * 32);
+        ctx.lineTo(43 - i * 5, -50 + i * 32);
+        ctx.closePath();
+        ctx.fill();
     }
 
-    select(button);
+    ctx.restore();
 }
 
-function select(button) {
-    const parent = button.parentElement;
+function drawCastleTower(x, y) {
+    ctx.save();
+    ctx.translate(x, y);
 
-    parent.querySelectorAll('.option').forEach(o => {
-        o.classList.remove('selected');
+    ctx.fillStyle = "#8d9fc4";
+    ctx.fillRect(-28, -130, 56, 130);
+
+    ctx.fillStyle = "#b9c9e3";
+    ctx.beginPath();
+    ctx.moveTo(-35, -130);
+    ctx.lineTo(0, -185);
+    ctx.lineTo(35, -130);
+    ctx.fill();
+
+    ctx.fillStyle = "#ffdc88";
+    ctx.fillRect(-7, -105, 14, 24);
+
+    ctx.restore();
+}
+
+function drawPlatforms() {
+    const theme = themes[currentLevel];
+
+    platforms.forEach(p => {
+        const x = p.x - camera;
+
+        if (x + p.w < 0 || x > W) return;
+
+        ctx.fillStyle = theme.platform;
+        ctx.fillRect(x, p.y, p.w, p.h);
+
+        ctx.fillStyle = theme.groundTop;
+        ctx.fillRect(x, p.y, p.w, 9);
+
+        ctx.fillStyle = "rgba(76,122,156,.2)";
+
+        for (let i = 10; i < p.w - 10; i += 35) {
+            ctx.fillRect(x + i, p.y + 22, 14, 3);
+        }
+    });
+}
+
+function drawPlayer() {
+    const x = player.x - camera;
+    const y = player.y;
+
+    ctx.save();
+    ctx.translate(x + player.w / 2, y + player.h / 2);
+
+    if (player.face < 0) ctx.scale(-1, 1);
+
+    // Shadow
+    ctx.fillStyle = "rgba(0,0,0,.2)";
+    ctx.beginPath();
+    ctx.ellipse(0, 28, 19, 5, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Body
+    ctx.fillStyle = "#a94356";
+    ctx.beginPath();
+    ctx.roundRect(-13, -3, 26, 30, 8);
+    ctx.fill();
+
+    // Coat
+    ctx.fillStyle = "#e4c57f";
+    ctx.fillRect(-3, 0, 6, 24);
+
+    // Head
+    ctx.fillStyle = "#f2cba7";
+    ctx.beginPath();
+    ctx.arc(0, -15, 13, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Hair
+    ctx.fillStyle = "#573a32";
+    ctx.beginPath();
+    ctx.arc(0, -21, 13, Math.PI, Math.PI * 2);
+    ctx.fill();
+
+    // Hat
+    ctx.fillStyle = "#b73548";
+    ctx.beginPath();
+    ctx.moveTo(-14, -25);
+    ctx.lineTo(0, -42);
+    ctx.lineTo(14, -25);
+    ctx.fill();
+
+    ctx.fillStyle = "#fff";
+    ctx.beginPath();
+    ctx.arc(0, -42, 5, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Face
+    ctx.fillStyle = "#302d39";
+    ctx.beginPath();
+    ctx.arc(5, -15, 1.5, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Legs
+    ctx.fillStyle = "#263c59";
+    ctx.fillRect(-10, 24, 8, 9);
+    ctx.fillRect(3, 24, 8, 9);
+
+    ctx.restore();
+}
+
+function drawCrystals() {
+    crystals.forEach(c => {
+        if (c.collected) return;
+
+        const x = c.x - camera;
+        const y = c.y + Math.sin(frame * .07 + c.x) * 7;
+
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(frame * .025);
+
+        ctx.shadowColor = "#7de8ff";
+        ctx.shadowBlur = 22;
+
+        ctx.fillStyle = "#b6f5ff";
+        ctx.beginPath();
+        ctx.moveTo(0, -17);
+        ctx.lineTo(12, 0);
+        ctx.lineTo(0, 17);
+        ctx.lineTo(-12, 0);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = "#ffffff";
+        ctx.beginPath();
+        ctx.moveTo(0, -11);
+        ctx.lineTo(4, 0);
+        ctx.lineTo(0, 8);
+        ctx.lineTo(-4, 0);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.restore();
+    });
+}
+
+function drawEnemies() {
+    enemies.forEach(e => {
+        const x = e.x - camera;
+
+        if (x < -50 || x > W + 50) return;
+
+        ctx.save();
+        ctx.translate(x, e.y);
+
+        // Magical snow creature
+        ctx.fillStyle = "#a9dce8";
+        ctx.shadowColor = "#8ce7ff";
+        ctx.shadowBlur = 13;
+
+        ctx.beginPath();
+        ctx.arc(0, 0, 18, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.shadowBlur = 0;
+
+        ctx.fillStyle = "#24384c";
+        ctx.beginPath();
+        ctx.arc(-6, -3, 2, 0, Math.PI * 2);
+        ctx.arc(6, -3, 2, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.strokeStyle = "#24384c";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(0, 3, 5, .2, Math.PI - .2);
+        ctx.stroke();
+
+        ctx.restore();
+    });
+}
+
+function drawPortal() {
+    const x = portal.x - camera;
+
+    if (x < -100 || x > W + 100) return;
+
+    const ready = crystals.every(c => c.collected);
+
+    ctx.save();
+
+    ctx.shadowColor = ready ? "#f6d98b" : "#6386b1";
+    ctx.shadowBlur = ready ? 35 : 15;
+
+    ctx.fillStyle = ready ? "#f3d88d" : "#55799f";
+
+    ctx.beginPath();
+    ctx.ellipse(
+        x + 32,
+        portal.y + 52,
+        30,
+        51,
+        0,
+        0,
+        Math.PI * 2
+    );
+    ctx.fill();
+
+    ctx.fillStyle = "#142e4b";
+    ctx.beginPath();
+    ctx.ellipse(
+        x + 32,
+        portal.y + 52,
+        22,
+        43,
+        0,
+        0,
+        Math.PI * 2
+    );
+    ctx.fill();
+
+    ctx.fillStyle = ready ? "#fff2b9" : "#a6d8ff";
+    ctx.font = "24px Arial";
+    ctx.textAlign = "center";
+    ctx.fillText("✦", x + 32, portal.y + 60);
+
+    ctx.restore();
+
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "12px Arial";
+    ctx.textAlign = "center";
+    ctx.fillText(
+        ready ? "ENTER PORTAL" : "3 CRYSTALS NEEDED",
+        x + 32,
+        portal.y - 12
+    );
+}
+
+function drawParticles() {
+    particles.forEach(p => {
+        ctx.globalAlpha = Math.max(0, p.life / 180);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(p.x, p.y, p.size, p.size);
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += .06;
+        p.life--;
     });
 
-    button.classList.add('selected');
+    ctx.globalAlpha = 1;
+    particles = particles.filter(p => p.life > 0);
 }
 
-function finishLook() {
-    document.getElementById('message').innerHTML =
-        '✨ Your look is ready! You are a fashion star! 💖';
-
-    document.querySelector('.preview').style.boxShadow =
-        'inset 0 0 35px #e8a3d7';
-
-    setTimeout(() => {
-        document.querySelector('.preview').style.boxShadow = '';
-    }, 1200);
+function createSparkles(x, y) {
+    for (let i = 0; i < 15; i++) {
+        particles.push({
+            x: x,
+            y: y,
+            vx: (Math.random() - .5) * 7,
+            vy: (Math.random() - .5) * 7,
+            life: 35,
+            color: "#ffe59a",
+            size: 3 + Math.random() * 4
+        });
+    }
 }
+
+function collision(a, b) {
+    return (
+        a.x < b.x + b.w &&
+        a.x + a.w > b.x &&
+        a.y < b.y + b.h &&
+        a.y + a.h > b.y
+    );
+}
+
+function update() {
+    if (!running) return;
+
+    frame++;
+
+    // Movement
+    player.vx = 0;
+
+    if (keys.left) {
+        player.vx = -player.speed;
+        player.face = -1;
+    }
+
+    if (keys.right) {
+        player.vx = player.speed;
+        player.face = 1;
+    }
+
+    if (keys.jump && player.grounded) {
+        player.vy = player.jumpPower;
+        player.grounded = false;
+    }
+
+    player.x += player.vx;
+    player.x = Math.max(0, player.x);
+
+    // Gravity
+    player.vy += .55;
+    player.vy = Math.min(player.vy, 14);
+
+    const oldY = player.y;
+    player.y += player.vy;
+    player.grounded = false;
+
+    // Platform collision
+    platforms.forEach(p => {
+        const horizontal =
+            player.x + player.w > p.x &&
+            player.x < p.x + p.w;
+
+        const oldBottom = oldY + player.h;
+        const newBottom = player.y + player.h;
+
+        if (
+            horizontal &&
+            player.vy >= 0 &&
+            oldBottom <= p.y + 8 &&
+            newBottom >= p.y
+        ) {
+            player.y = p.y - player.h;
+            player.vy = 0;
+            player.grounded = true;
+        }
+    });
+
+    // Fell off screen
+    if (player.y > H + 100) {
+        player.x = Math.max(60, camera + 80);
+        player.y = H - 220;
+        player.vy = 0;
+    }
+
+    // Camera follows player
+    camera = Math.max(0, player.x - W * .35);
+    camera = Math.min(camera, worldLength - W);
+
+    // Collect crystals
+    crystals.forEach(c => {
+        if (c.collected) return;
+
+        const dx = player.x + player.w / 2 - c.x;
+        const dy = player.y + player.h / 2 - c.y;
+
+        if (Math.hypot(dx, dy) < 31) {
+            c.collected = true;
+            totalScore += 100;
+            createSparkles(c.x - camera, c.y);
+            updateHUD();
+        }
+    });
+
+    // Move snow creatures
+    enemies.forEach(e => {
+        e.x += e.speed * e.dir;
+
+        if (e.x > e.end || e.x < e.start) {
+            e.dir *= -1;
+        }
+
+        const enemyBox = {
+            x: e.x - 16,
+            y: e.y - 17,
+            w: 32,
+            h: 34
+        };
+
+        if (collision(player, enemyBox)) {
+            // Gentle respawn
+            player.x = Math.max(60, camera + 80);
+            player.y = H - 220;
+            player.vy = 0;
+            totalScore = Math.max(0, totalScore - 20);
+            updateHUD();
+        }
+    });
+
+    // Portal
+    if (collision(player, {
+        x: portal.x,
+        y: portal.y,
+        w: portal.w,
+        h: portal.h
+    })) {
+        if (crystals.every(c => c.collected)) {
+            running = false;
+            nextLevel();
+        }
+    }
+}
+
+function draw() {
+    drawBackground();
+
+    ctx.save();
+    ctx.translate(-camera, 0);
+
+    drawPlatforms();
+    drawCrystals();
+    drawEnemies();
+    drawPortal();
+
+    ctx.restore();
+
+    drawPlayer();
+    drawParticles();
+
+    // Level name
+    ctx.fillStyle = "rgba(255,255,255,.85)";
+    ctx.font = "bold 12px Arial";
+    ctx.textAlign = "left";
+    ctx.fillText(worldNames[currentLevel], 20, 30);
+
+    // Hint
+    if (crystals.some(c => !c.collected)) {
+        ctx.fillStyle = "#f6d98b";
+        ctx.font = "12px Arial";
+        ctx.fillText("Find all 3 magical crystals!", 20, 50);
+    } else {
+        ctx.fillStyle = "#c9f5db";
+        ctx.font = "12px Arial";
+        ctx.fillText("All crystals collected! Find the portal!", 20, 50);
+    }
+}
+
+function loop() {
+    if (!running) return;
+
+    update();
+    draw();
+
+    animation = requestAnimationFrame(loop);
+}
+
+// KEYBOARD CONTROLS
+window.addEventListener("keydown", e => {
+    if (
+        ["ArrowLeft", "ArrowRight", "ArrowUp", " "]
+        .includes(e.key)
+    ) e.preventDefault();
+
+    if (e.key === "ArrowLeft" || e.key.toLowerCase() === "a")
+        keys.left = true;
+
+    if (e.key === "ArrowRight" || e.key.toLowerCase() === "d")
+        keys.right = true;
+
+    if (
+        e.key === "ArrowUp" ||
+        e.key === " " ||
+        e.key.toLowerCase() === "w"
+    ) keys.jump = true;
+});
+
+window.addEventListener("keyup", e => {
+    if (e.key === "ArrowLeft" || e.key.toLowerCase() === "a")
+        keys.left = false;
+
+    if (e.key === "ArrowRight" || e.key.toLowerCase() === "d")
+        keys.right = false;
+
+    if (
+        e.key === "ArrowUp" ||
+        e.key === " " ||
+        e.key.toLowerCase() === "w"
+    ) keys.jump = false;
+});
+
+// MOBILE BUTTONS
+function setupButton(id, key) {
+    const button = document.getElementById(id);
+
+    button.addEventListener("pointerdown", e => {
+        e.preventDefault();
+        keys[key] = true;
+        button.setPointerCapture(e.pointerId);
+    });
+
+    button.addEventListener("pointerup", () => {
+        keys[key] = false;
+    });
+
+    button.addEventListener("pointercancel", () => {
+        keys[key] = false;
+    });
+
+    button.addEventListener("lostpointercapture", () => {
+        keys[key] = false;
+    });
+}
+
+setupButton("leftBtn", "left");
+setupButton("rightBtn", "right");
+setupButton("jumpBtn", "jump");
+
+// Initial background
+createLevel(0);
+draw();
 
 </script>
 
