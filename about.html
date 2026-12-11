@@ -1,924 +1,1199 @@
 
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Snow Rush - The Final Run</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Get to know Fatima Humbatova — an IT student who loves discovering new places, trying new experiences, playing football and good food.">
+  <title>About Me | Fatima Humbatova</title>
 
-<style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+  <link rel="stylesheet" href="css/style.css">
 
-body {
-    font-family: Arial, sans-serif;
-    background: #07172b;
-    color: white;
-    overflow: hidden;
-    touch-action: none;
-}
+  <style>
+    :root {
+      --pine: #173f35;
+      --pine-dark: #102f29;
+      --pine-light: #dfeae1;
+      --berry: #b7353d;
+      --berry-dark: #902a34;
+      --blue: #315d78;
+      --sky: #dcebf0;
+      --cream: #f6f2e8;
+      --paper: #fffdf7;
+      --ink: #253b35;
+      --muted: #687b72;
+      --gold: #d8b66e;
+    }
 
-#game {
-    position: relative;
-    width: 100vw;
-    height: 100vh;
-    overflow: hidden;
-    background: linear-gradient(#102d50, #9bc8e4 75%, #e9f8ff);
-}
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
 
-canvas {
-    width: 100%;
-    height: 100%;
-    display: block;
-}
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 8% 18%, rgba(220,235,240,.75), transparent 27%),
+        radial-gradient(circle at 92% 65%, rgba(223,234,225,.8), transparent 28%),
+        var(--cream);
+      overflow-x: hidden;
+    }
 
-.hud {
-    position: absolute;
-    top: 18px;
-    left: 18px;
-    right: 18px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    z-index: 5;
-    pointer-events: none;
-}
+    a { color: inherit; }
 
-.stat {
-    background: rgba(5, 22, 45, .72);
-    border: 1px solid rgba(255,255,255,.25);
-    border-radius: 15px;
-    padding: 10px 15px;
-    font-weight: bold;
-    font-size: 15px;
-    backdrop-filter: blur(8px);
-}
+    /* HEADER */
 
-#overlay {
-    position: absolute;
-    inset: 0;
-    z-index: 10;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background: rgba(3, 16, 35, .66);
-    padding: 20px;
-}
+    .about-header {
+      position: relative;
+      z-index: 5;
+      color: var(--paper);
+      background: var(--pine-dark);
+      border-bottom: 5px solid var(--berry);
+    }
 
-.panel {
-    width: min(430px, 94vw);
-    padding: 32px 24px;
-    text-align: center;
-    border-radius: 25px;
-    background: linear-gradient(145deg, #14375b, #071a32);
-    border: 2px solid rgba(255,255,255,.3);
-    box-shadow: 0 20px 70px #0008;
-    animation: appear .7s ease;
-}
+    .about-nav {
+      width: min(1160px, calc(100% - 44px));
+      min-height: 78px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
 
-@keyframes appear {
-    from { transform: scale(.75) translateY(30px); opacity: 0; }
-    to { transform: scale(1) translateY(0); opacity: 1; }
-}
+    .about-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: #f4dfae;
+      text-decoration: none;
+      font: 700 1.2rem Georgia, serif;
+      letter-spacing: .2px;
+    }
 
-.panel h1 {
-    font-size: clamp(30px, 7vw, 48px);
-    margin-bottom: 12px;
-    color: #fff;
-    text-shadow: 0 0 20px #75d8ff;
-}
+    .brand-star { color: #e6c77f; font-size: 1.35rem; }
 
-.panel p {
-    color: #d5eaff;
-    line-height: 1.7;
-    margin-bottom: 20px;
-}
+    .about-nav-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 28px;
+    }
 
-.main-btn {
-    border: none;
-    border-radius: 30px;
-    padding: 14px 32px;
-    background: linear-gradient(90deg, #42c9ff, #7b9dff);
-    color: #06203d;
-    font-weight: 900;
-    font-size: 17px;
-    cursor: pointer;
-    box-shadow: 0 6px 25px #42c9ff55;
-    transition: .2s;
-}
+    .about-nav-links a {
+      position: relative;
+      padding: 9px 0;
+      color: #f6f2e8;
+      text-decoration: none;
+      font-size: .92rem;
+      transition: color .2s ease;
+    }
 
-.main-btn:hover {
-    transform: scale(1.06);
-}
+    .about-nav-links a:hover,
+    .about-nav-links a[aria-current="page"] {
+      color: #f1c5a9;
+    }
 
-.controls {
-    position: absolute;
-    bottom: 22px;
-    left: 0;
-    right: 0;
-    display: flex;
-    justify-content: center;
-    gap: 15px;
-    z-index: 6;
-}
+    .about-nav-links a[aria-current="page"]::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      bottom: 1px;
+      left: 0;
+      height: 2px;
+      background: var(--berry);
+    }
 
-.control-btn {
-    width: 62px;
-    height: 62px;
-    border-radius: 20px;
-    border: 1px solid #ffffff77;
-    background: #0a254bbd;
-    color: white;
-    font-size: 25px;
-    font-weight: bold;
-    backdrop-filter: blur(8px);
-    cursor: pointer;
-    user-select: none;
-    touch-action: none;
-}
+    /* CHRISTMAS LIGHTS */
 
-.control-btn:active {
-    background: #42bfff;
-    transform: scale(.94);
-}
+    .about-garland {
+      position: relative;
+      height: 28px;
+      margin: 0 auto;
+      width: min(1080px, 90%);
+      border-top: 2px dashed rgba(23,63,53,.45);
+      border-radius: 50%;
+      display: flex;
+      justify-content: space-around;
+    }
 
-#progress {
-    position: absolute;
-    top: 68px;
-    left: 18px;
-    right: 18px;
-    height: 7px;
-    background: #ffffff55;
-    border-radius: 20px;
-    z-index: 5;
-    overflow: hidden;
-}
+    .about-garland span {
+      width: 10px;
+      height: 13px;
+      margin-top: -2px;
+      border-radius: 45% 45% 55% 55%;
+      background: var(--berry);
+      box-shadow: 0 3px 11px rgba(183,53,61,.35);
+      animation: gentle-glow 2.8s ease-in-out infinite alternate;
+    }
 
-#progressFill {
-    width: 0%;
-    height: 100%;
-    background: linear-gradient(90deg, #53dfff, #fff);
-    border-radius: 20px;
-}
+    .about-garland span:nth-child(3n) {
+      background: #d8b66e;
+      box-shadow: 0 3px 11px rgba(216,182,110,.35);
+      animation-delay: .6s;
+    }
 
-#hint {
-    position: absolute;
-    top: 90px;
-    left: 0;
-    right: 0;
-    text-align: center;
-    color: white;
-    font-size: 12px;
-    text-shadow: 0 2px 5px #000;
-    pointer-events: none;
-}
+    .about-garland span:nth-child(3n + 2) {
+      background: #7fa6ba;
+      box-shadow: 0 3px 11px rgba(127,166,186,.35);
+      animation-delay: 1.2s;
+    }
 
-@media (min-width: 800px) {
-    .controls { opacity: .65; }
-}
+    @keyframes gentle-glow {
+      from { opacity: .62; transform: translateY(0); }
+      to { opacity: 1; transform: translateY(2px); }
+    }
 
-</style>
+    .about-main {
+      width: min(1160px, calc(100% - 44px));
+      margin: 0 auto;
+      padding: 38px 0 82px;
+    }
+
+    /* HERO */
+
+    .about-hero {
+      display: grid;
+      grid-template-columns: minmax(260px, .82fr) minmax(0, 1.18fr);
+      align-items: center;
+      gap: clamp(32px, 6vw, 76px);
+      padding: clamp(28px, 5vw, 62px);
+      color: var(--paper);
+      background: var(--pine);
+      border-radius: 7px 38px 7px 38px;
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      box-shadow: 12px 12px 0 rgba(183,53,61,.14);
+    }
+
+    .about-hero::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      width: 310px;
+      height: 310px;
+      right: -105px;
+      bottom: -165px;
+      border: 1px solid rgba(255,255,255,.17);
+      border-radius: 50%;
+      box-shadow: 0 0 0 28px rgba(255,255,255,.035), 0 0 0 58px rgba(255,255,255,.025);
+    }
+
+    .about-photo-wrap {
+      position: relative;
+      width: min(100%, 330px);
+      margin: 0 auto;
+      padding: 12px;
+      background: var(--paper);
+      border: 1px solid rgba(255,255,255,.75);
+      box-shadow: 14px 14px 0 var(--berry);
+      transform: rotate(-2deg);
+    }
+
+    .about-photo-wrap::before {
+      content: "A LITTLE SNAPSHOT";
+      position: absolute;
+      top: -13px;
+      left: 20px;
+      padding: 7px 12px;
+      color: var(--pine-dark);
+      background: #e8c978;
+      font-size: .63rem;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      transform: rotate(-3deg);
+    }
+
+    .about-photo {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      object-position: center;
+      border: 1px solid #e5e0d5;
+    }
+
+    .about-kicker {
+      margin: 0 0 16px;
+      color: #e8c978;
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+    }
+
+    .about-intro h1 {
+      max-width: 690px;
+      margin: 0 0 20px;
+      color: var(--paper);
+      font: 500 clamp(2.4rem, 5.8vw, 4.5rem)/1.04 Georgia, "Times New Roman", serif;
+      letter-spacing: -1.7px;
+    }
+
+    .about-intro h1 em {
+      color: #efb4a6;
+      font-weight: 400;
+    }
+
+    .about-intro p:not(.about-kicker) {
+      max-width: 650px;
+      color: #e5eee7;
+      font-size: 1rem;
+      line-height: 1.85;
+    }
+
+    .about-intro .about-note {
+      margin: 23px 0 0;
+      padding: 13px 0 13px 17px;
+      color: #f1dcae;
+      border-left: 3px solid var(--berry);
+      font: italic 1.1rem/1.6 Georgia, serif;
+    }
+
+    .about-facts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-top: 24px;
+    }
+
+    .about-facts span {
+      padding: 8px 12px;
+      color: #f4f4e9;
+      background: rgba(255,255,255,.09);
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: 2px;
+      font-size: .78rem;
+    }
+
+    /* SECTION HEADINGS */
+
+    .about-section { margin-top: 82px; }
+
+    .about-section-heading {
+      display: grid;
+      grid-template-columns: 1fr minmax(180px, .6fr);
+      align-items: end;
+      gap: 20px;
+      margin-bottom: 28px;
+      padding-bottom: 17px;
+      border-bottom: 1px solid rgba(23,63,53,.2);
+    }
+
+    .about-section-heading .section-kicker {
+      margin: 0 0 8px;
+      color: var(--berry);
+      font-size: .7rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .about-section-heading h2 {
+      margin: 0;
+      color: var(--pine-dark);
+      font: 500 clamp(2rem, 4vw, 3rem)/1.08 Georgia, "Times New Roman", serif;
+      letter-spacing: -.8px;
+    }
+
+    .about-section-heading > p {
+      max-width: 340px;
+      margin: 0 0 3px auto;
+      color: var(--muted);
+      font-size: .92rem;
+      line-height: 1.7;
+    }
+
+    /* JOURNEY */
+
+    .journey-paper {
+      padding: clamp(22px, 4vw, 40px);
+      background: var(--paper);
+      border: 1px solid #e5e1d5;
+      box-shadow: 5px 5px 0 rgba(49,93,120,.1);
+    }
+
+    .journey-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px 0;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .journey-item {
+      position: relative;
+      padding: 9px 25px 10px 22px;
+      border-left: 2px solid #d9e4dc;
+    }
+
+    .journey-item:first-child { border-left-color: var(--berry); }
+
+    .journey-date {
+      display: inline-block;
+      margin-bottom: 13px;
+      color: var(--berry-dark);
+      font-size: .69rem;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+    }
+
+    .journey-item h3 {
+      margin: 0 0 10px;
+      color: var(--pine);
+      font: 600 1.3rem/1.2 Georgia, serif;
+    }
+
+    .journey-item p {
+      margin: 0;
+      color: var(--muted);
+      font-size: .9rem;
+      line-height: 1.75;
+    }
+
+    /* SKILLS */
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 13px;
+    }
+
+    .skill-panel {
+      padding: 24px 25px;
+      background: rgba(255,253,247,.82);
+      border-top: 3px solid var(--pine);
+      box-shadow: 0 5px 18px rgba(23,63,53,.045);
+    }
+
+    .skill-panel:nth-child(2) { border-top-color: var(--berry); }
+    .skill-panel:nth-child(3) { border-top-color: var(--blue); }
+    .skill-panel:nth-child(4) { border-top-color: var(--gold); }
+
+    .skill-panel h3 {
+      margin: 0 0 15px;
+      color: var(--pine-dark);
+      font: 600 1.25rem Georgia, serif;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .skill-tags li {
+      padding: 7px 10px;
+      color: var(--blue);
+      background: var(--sky);
+      border-radius: 2px;
+      font-size: .78rem;
+    }
+
+    /* PASSPORT INTERESTS */
+
+    .passport-board {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      padding: 24px;
+      background: #e8eee5;
+      border: 1px dashed rgba(23,63,53,.35);
+    }
+
+    .passport-progress {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 8px 18px;
+      margin-bottom: 13px;
+      padding: 14px 18px;
+      background: var(--paper);
+      border-left: 4px solid var(--berry);
+    }
+
+    .passport-progress strong {
+      display: block;
+      color: var(--pine-dark);
+      font: 600 1.05rem Georgia, serif;
+    }
+
+    .passport-progress p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: .8rem;
+    }
+
+    .passport-count {
+      color: var(--berry-dark);
+      font-weight: 800;
+      font-size: .9rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .passport-progress-track {
+      grid-column: 1 / -1;
+      height: 5px;
+      background: #e6e9e1;
+      overflow: hidden;
+    }
+
+    .passport-progress-fill {
+      display: block;
+      width: 0;
+      height: 100%;
+      background: var(--pine);
+      transition: width .25s ease;
+    }
+
+    .passport-stamp {
+      position: relative;
+      display: block;
+      width: 100%;
+      min-height: 250px;
+      padding: 22px 17px 20px;
+      color: var(--ink);
+      font: inherit;
+      background: var(--paper);
+      border: 1px solid #d8ddd2;
+      outline: 1px dashed rgba(23,63,53,.2);
+      outline-offset: -7px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform .25s ease, box-shadow .25s ease, background .25s ease;
+    }
+
+    .passport-stamp:nth-child(1) { transform: rotate(-1deg); }
+    .passport-stamp:nth-child(2) { transform: rotate(1.2deg); }
+    .passport-stamp:nth-child(3) { transform: rotate(-.7deg); }
+    .passport-stamp:nth-child(4) { transform: rotate(1deg); }
+
+    .passport-stamp:hover,
+    .passport-stamp:focus-visible {
+      transform: translateY(-7px) rotate(0deg);
+      box-shadow: 0 12px 25px rgba(23,63,53,.12);
+    }
+
+    .passport-stamp:focus-visible {
+      outline: 3px solid var(--blue);
+      outline-offset: 3px;
+    }
+
+    .passport-stamp.is-stamped {
+      background: #edf3e8;
+      border-color: #9cb59f;
+    }
+
+    .stamp-collected {
+      display: none;
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      padding: 5px 7px;
+      color: white;
+      background: var(--berry);
+      font-size: .57rem;
+      font-weight: 900;
+      letter-spacing: 1px;
+      transform: rotate(5deg);
+    }
+
+    .passport-stamp.is-stamped .stamp-collected {
+      display: inline-block;
+    }
+
+    .stamp-icon {
+      display: grid;
+      place-items: center;
+      width: 66px;
+      height: 66px;
+      margin: 4px auto 13px;
+      border: 1px solid currentColor;
+      border-radius: 50%;
+      font-size: 1.8rem;
+    }
+
+    .passport-stamp:nth-child(1) .stamp-icon { color: var(--blue); background: #e8f1f4; }
+    .passport-stamp:nth-child(2) .stamp-icon { color: var(--berry); background: #f8e9e5; }
+    .passport-stamp:nth-child(3) .stamp-icon { color: var(--pine); background: #e8efe6; }
+    .passport-stamp:nth-child(4) .stamp-icon { color: #9b742c; background: #f6efd9; }
+
+    .stamp-number {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--muted);
+      font-size: .61rem;
+      font-weight: 800;
+      letter-spacing: 1.8px;
+    }
+
+    .passport-stamp h3 {
+      margin: 0 0 10px;
+      color: var(--pine-dark);
+      font: 600 1.25rem Georgia, serif;
+    }
+
+    .passport-stamp p {
+      margin: 0;
+      color: var(--muted);
+      font-size: .84rem;
+      line-height: 1.65;
+    }
+
+    /* HOLIDAY NOTE */
+
+    .new-year-note {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 24px;
+      margin-top: 75px;
+      padding: 30px clamp(22px, 4vw, 42px);
+      color: var(--paper);
+      background: var(--blue);
+      border-left: 9px solid var(--berry);
+      overflow: hidden;
+    }
+
+    .note-label {
+      margin: 0 0 9px;
+      color: #f0d79f;
+      font-size: .68rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .new-year-note h2 {
+      position: relative;
+      z-index: 1;
+      margin: 0 0 8px;
+      color: white;
+      font: 500 clamp(1.5rem, 3vw, 2.2rem) Georgia, serif;
+    }
+
+    .new-year-note p:not(.note-label) {
+      position: relative;
+      z-index: 1;
+      max-width: 670px;
+      margin: 0;
+      color: #e4edf0;
+      line-height: 1.7;
+    }
+
+    .note-tree {
+      position: relative;
+      z-index: 1;
+      color: #e9c97f;
+      font-size: 3.2rem;
+      padding: 4px 12px;
+    }
+
+    /* FOOTER */
+
+    .about-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 27px max(22px, calc((100% - 1160px) / 2));
+      color: #e9eee8;
+      background: var(--pine-dark);
+      border-top: 4px solid var(--berry);
+      font-size: .85rem;
+    }
+
+    .about-footer p { margin: 0; }
+
+    .about-github {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #f0d79f;
+      text-decoration: none;
+    }
+
+    .about-github:hover { color: white; }
+
+    .about-github svg {
+      width: 21px;
+      height: 21px;
+      fill: currentColor;
+    }
+
+    /* GITHUB AND LINKEDIN BUTTONS */
+
+    .holiday-socials {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .holiday-social-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 12px 19px;
+      border: 1px solid rgba(255,255,255,.28);
+      border-radius: 4px;
+      text-decoration: none;
+      font-size: .9rem;
+      font-weight: 700;
+      transition: transform .25s ease, box-shadow .25s ease, background .25s ease;
+    }
+
+    .holiday-social-link svg {
+      width: 21px;
+      height: 21px;
+      fill: currentColor;
+      flex: 0 0 auto;
+    }
+
+    .github-holiday {
+      color: var(--pine-dark);
+      background: var(--cream);
+    }
+
+    .linkedin-holiday {
+      color: white;
+      background: var(--berry);
+    }
+
+    .holiday-social-link:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 18px rgba(0,0,0,.16);
+    }
+
+    .holiday-social-link:focus-visible {
+      outline: 3px solid #f0d79f;
+      outline-offset: 4px;
+    }
+
+    /* RESPONSIVE DESIGN */
+
+    @media (max-width: 900px) {
+      .about-hero {
+        grid-template-columns: minmax(220px, .75fr) minmax(0, 1.25fr);
+        gap: 32px;
+      }
+
+      .passport-board {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .passport-stamp { min-height: 220px; }
+
+      .journey-list {
+        grid-template-columns: 1fr;
+        gap: 23px;
+      }
+
+      .journey-item { padding-bottom: 0; }
+    }
+
+    @media (max-width: 650px) {
+      .about-nav {
+        width: min(100% - 30px, 1160px);
+        min-height: 0;
+        padding: 17px 0;
+        flex-direction: column;
+      }
+
+      .about-nav-links {
+        justify-content: center;
+        gap: 20px;
+      }
+
+      .about-main {
+        width: min(100% - 30px, 1160px);
+        padding-top: 22px;
+      }
+
+      .about-hero {
+        grid-template-columns: 1fr;
+        gap: 35px;
+        padding: 35px 24px;
+        text-align: center;
+      }
+
+      .about-photo-wrap { width: min(75%, 270px); }
+
+      .about-intro h1 {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .about-intro p:not(.about-kicker) {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .about-intro .about-note { text-align: left; }
+
+      .about-facts { justify-content: center; }
+
+      .about-section { margin-top: 62px; }
+
+      .about-section-heading {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .about-section-heading > p { margin: 0; }
+
+      .skills-grid { grid-template-columns: 1fr; }
+
+      .passport-board {
+        grid-template-columns: 1fr 1fr;
+        padding: 14px;
+        gap: 12px;
+      }
+
+      .passport-stamp {
+        min-height: 0;
+        padding: 20px 12px;
+      }
+
+      .new-year-note {
+        grid-template-columns: 1fr;
+        gap: 8px;
+        margin-top: 60px;
+      }
+
+      .note-tree { display: none; }
+
+      .about-footer {
+        flex-direction: column;
+        text-align: center;
+        padding: 24px 15px;
+      }
+    }
+
+    @media (max-width: 450px) {
+      .holiday-socials { flex-direction: column; }
+      .holiday-social-link { width: 100%; }
+    }
+
+    @media (max-width: 390px) {
+      .passport-board { grid-template-columns: 1fr; }
+      .passport-stamp { min-height: 190px; }
+      .about-nav-links { gap: 14px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-<div id="game">
+  <!-- NAVIGATION -->
+  <header class="about-header">
+    <nav class="about-nav" aria-label="Main navigation">
+      <a class="about-brand" href="index.html">
+        <span class="brand-star" aria-hidden="true">✳</span>
+        Fatima Humbatova
+      </a>
 
-    <canvas id="canvas"></canvas>
+      <div class="about-nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html" aria-current="page">About</a>
+        <a href="projects.html">Projects</a>
+        <a href="fairytale.html">Fairytale</a>
+      </div>
+    </nav>
+  </header>
 
-    <div class="hud">
-        <div class="stat">⭐ <span id="score">0</span></div>
-        <div class="stat">🎁 <span id="gifts">0</span></div>
-        <div class="stat">📍 <span id="distance">0</span> m</div>
-    </div>
+  <!-- CHRISTMAS GARLAND -->
+  <div class="about-garland" aria-hidden="true">
+    <span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span>
+  </div>
 
-    <div id="progress">
-        <div id="progressFill"></div>
-    </div>
+  <main class="about-main">
 
-    <div id="hint">← → Move &nbsp; | &nbsp; ↑ Jump &nbsp; | &nbsp; ↓ Slide</div>
+    <!-- INTRODUCTION -->
+    <section class="about-hero" aria-labelledby="about-title">
 
-    <div class="controls">
-        <button class="control-btn" id="left">←</button>
-        <button class="control-btn" id="jump">↑</button>
-        <button class="control-btn" id="slide">↓</button>
-        <button class="control-btn" id="right">→</button>
-    </div>
+      <div class="about-photo-wrap">
+        <img
+          class="about-photo"
+          src="images/Fatima.jpeg"
+          alt="Portrait of Fatima Humbatova">
+      </div>
 
-    <div id="overlay">
-        <div class="panel">
-            <div style="font-size:55px">❄️🏃‍♂️🎄</div>
-            <h1>SNOW RUSH</h1>
-            <p>
-                The winter festival has lost its magic stars!
-                Run through the snowy city, avoid obstacles,
-                collect gifts and bring the stars back.
-                <br><br>
-                <b>Reach 1000 meters to finish your adventure!</b>
-            </p>
-            <button class="main-btn" id="startBtn">START RUN ▶</button>
+      <div class="about-intro">
+        <p class="about-kicker">A little introduction · Baku, Azerbaijan</p>
+
+        <h1 id="about-title">
+          Hi, I’m Fatima.<br>
+          <em>Curious by nature.</em>
+        </h1>
+
+        <p>
+          I’m a first-year Information Technology student at ADA University.
+          I enjoy discovering how technology works and turning what I learn
+          into real projects — from web development and Python to digital
+          logic and robotics.
+        </p>
+
+        <p>
+          But there’s more to me than a laptop and a to-do list. I love
+          exploring new places, trying experiences that bring a little
+          excitement, playing football and, of course, finding something
+          delicious to eat.
+        </p>
+
+        <p class="about-note">
+          “A good day usually includes something new, something exciting,
+          and something delicious.”
+        </p>
+
+        <div class="about-facts" aria-label="Quick facts">
+          <span>🎓 Information Technology</span>
+          <span>📍 ADA University</span>
+          <span>✦ Always exploring</span>
         </div>
-    </div>
-
-</div>
-
-<script>
-const canvas = document.getElementById("canvas");
-const ctx = canvas.getContext("2d");
-
-let W, H;
-
-function resize() {
-    W = canvas.width = window.innerWidth * devicePixelRatio;
-    H = canvas.height = window.innerHeight * devicePixelRatio;
-    ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
-    W = window.innerWidth;
-    H = window.innerHeight;
-}
-window.addEventListener("resize", resize);
-resize();
-
-const $ = id => document.getElementById(id);
-
-let running = false;
-let finished = false;
-let score = 0;
-let gifts = 0;
-let distance = 0;
-let speed = 6;
-let frame = 0;
-let objects = [];
-let particles = [];
-let snowflakes = [];
-let trees = [];
-
-const player = {
-    lane: 0,
-    xLane: 0,
-    jump: 0,
-    jumpVelocity: 0,
-    sliding: 0,
-    anim: 0
-};
-
-const lanes = [-1, 0, 1];
-
-function laneX(lane, depth) {
-    const roadCenter = W / 2;
-    const roadWidth = Math.min(W * .9, 720);
-    const perspective = .35 + depth * .65;
-    return roadCenter + lane * roadWidth * .25 * perspective;
-}
-
-function roadY(depth) {
-    return H * .40 + depth * H * .68;
-}
-
-function addObject() {
-    const lane = lanes[Math.floor(Math.random() * 3)];
-    const typeRoll = Math.random();
-
-    let type = "barrier";
-
-    if (typeRoll < .35) type = "gift";
-    else if (typeRoll < .52) type = "star";
-    else if (typeRoll < .72) type = "barrier";
-    else if (typeRoll < .86) type = "snowman";
-    else type = "arch";
-
-    objects.push({
-        lane,
-        depth: 0,
-        type,
-        collected: false
-    });
-}
-
-function resetGame() {
-    score = 0;
-    gifts = 0;
-    distance = 0;
-    speed = 6;
-    frame = 0;
-    objects = [];
-    particles = [];
-    player.lane = 0;
-    player.xLane = 0;
-    player.jump = 0;
-    player.jumpVelocity = 0;
-    player.sliding = 0;
-    player.anim = 0;
-    finished = false;
-    updateHUD();
-}
-
-function updateHUD() {
-    $("score").textContent = score;
-    $("gifts").textContent = gifts;
-    $("distance").textContent = Math.floor(distance);
-    $("progressFill").style.width =
-        Math.min(distance / 1000 * 100, 100) + "%";
-}
-
-function moveLeft() {
-    if (!running) return;
-    player.lane = Math.max(-1, player.lane - 1);
-}
-
-function moveRight() {
-    if (!running) return;
-    player.lane = Math.min(1, player.lane + 1);
-}
-
-function jump() {
-    if (!running || player.jump > 0) return;
-    player.jumpVelocity = 15;
-}
-
-function slide() {
-    if (!running) return;
-    player.sliding = 38;
-}
-
-document.addEventListener("keydown", e => {
-    if (["ArrowLeft", "a", "A"].includes(e.key)) moveLeft();
-    if (["ArrowRight", "d", "D"].includes(e.key)) moveRight();
-    if (["ArrowUp", "w", "W", " "].includes(e.key)) {
-        e.preventDefault();
-        jump();
-    }
-    if (["ArrowDown", "s", "S"].includes(e.key)) slide();
-});
-
-function bindButton(id, action) {
-    const el = $(id);
-    el.addEventListener("pointerdown", e => {
-        e.preventDefault();
-        action();
-    });
-}
-
-bindButton("left", moveLeft);
-bindButton("right", moveRight);
-bindButton("jump", jump);
-bindButton("slide", slide);
-
-let touchStartX = 0;
-let touchStartY = 0;
-
-canvas.addEventListener("touchstart", e => {
-    touchStartX = e.changedTouches[0].clientX;
-    touchStartY = e.changedTouches[0].clientY;
-}, { passive: true });
-
-canvas.addEventListener("touchend", e => {
-    if (!running) return;
-
-    const dx = e.changedTouches[0].clientX - touchStartX;
-    const dy = e.changedTouches[0].clientY - touchStartY;
-
-    if (Math.abs(dx) > Math.abs(dy)) {
-        if (dx > 25) moveRight();
-        if (dx < -25) moveLeft();
-    } else {
-        if (dy < -25) jump();
-        if (dy > 25) slide();
-    }
-}, { passive: true });
-
-function drawBackground() {
-    const sky = ctx.createLinearGradient(0, 0, 0, H);
-    sky.addColorStop(0, "#102d50");
-    sky.addColorStop(.55, "#8ab9da");
-    sky.addColorStop(1, "#e8f8ff");
-
-    ctx.fillStyle = sky;
-    ctx.fillRect(0, 0, W, H);
-
-    // Moon
-    ctx.fillStyle = "#fff4cc";
-    ctx.beginPath();
-    ctx.arc(W * .78, H * .15, 34, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Distant mountains
-    ctx.fillStyle = "#d6edfa";
-    ctx.beginPath();
-    ctx.moveTo(0, H * .43);
-    for (let x = 0; x <= W; x += 70) {
-        ctx.lineTo(x, H * (.27 + Math.sin(x * .015) * .08));
-    }
-    ctx.lineTo(W, H);
-    ctx.lineTo(0, H);
-    ctx.fill();
-
-    // City buildings
-    for (let i = 0; i < 12; i++) {
-        let x = i * W / 10;
-        let height = 65 + (i * 37 % 100);
-
-        ctx.fillStyle = i % 2 ? "#315779" : "#426a8c";
-        ctx.fillRect(x, H * .40 - height, W / 14, height);
-
-        for (let wy = H * .40 - height + 12; wy < H * .40 - 10; wy += 22) {
-            ctx.fillStyle = "#ffe8a5";
-            ctx.fillRect(x + 10, wy, 7, 9);
-            ctx.fillRect(x + 26, wy, 7, 9);
-        }
-    }
-}
-
-function drawRoad() {
-    const top = H * .40;
-    const bottom = H * 1.1;
-
-    ctx.fillStyle = "#d9effa";
-    ctx.beginPath();
-    ctx.moveTo(W * .35, top);
-    ctx.lineTo(W * .65, top);
-    ctx.lineTo(W * 1.05, bottom);
-    ctx.lineTo(-W * .05, bottom);
-    ctx.closePath();
-    ctx.fill();
-
-    // Three road lanes
-    for (let i = 0; i < 3; i++) {
-        const leftTop = W * (.35 + i * .10);
-        const rightTop = W * (.45 + i * .10);
-        const leftBottom = W * (-.05 + i * .366);
-        const rightBottom = W * (.316 + i * .366);
-
-        ctx.fillStyle = i % 2 === 0 ? "#b5d5e8" : "#c5e1f0";
-        ctx.beginPath();
-        ctx.moveTo(leftTop, top);
-        ctx.lineTo(rightTop, top);
-        ctx.lineTo(rightBottom, bottom);
-        ctx.lineTo(leftBottom, bottom);
-        ctx.closePath();
-        ctx.fill();
-    }
-
-    // Lane markings
-    const shift = (frame * speed * .7) % 65;
-
-    ctx.strokeStyle = "#ffffffaa";
-    ctx.lineWidth = 3;
-
-    for (let lane = 1; lane <= 2; lane++) {
-        for (let i = -1; i < 15; i++) {
-            let y = top + ((i * 65 + shift) % (H * .7));
-            let depth = (y - top) / (H * .7);
-            let x = W / 2 + (lane - 1.5) * W * .1 * (.35 + depth * .65);
-
-            ctx.beginPath();
-            ctx.moveTo(x, y);
-            ctx.lineTo(x, y + 12 + depth * 25);
-            ctx.stroke();
-        }
-    }
-}
-
-function drawTree(x, y, scale) {
-    ctx.save();
-    ctx.translate(x, y);
-    ctx.scale(scale, scale);
-
-    ctx.fillStyle = "#704b38";
-    ctx.fillRect(-5, 0, 10, 30);
-
-    for (let i = 0; i < 3; i++) {
-        ctx.fillStyle = ["#174b42", "#20634e", "#2b7858"][i];
-        ctx.beginPath();
-        ctx.moveTo(0, -75 + i * 25);
-        ctx.lineTo(-28 + i * 6, -15 + i * 20);
-        ctx.lineTo(28 - i * 6, -15 + i * 20);
-        ctx.closePath();
-        ctx.fill();
-    }
-
-    ctx.restore();
-}
-
-function drawScenery() {
-    // Trees moving towards the player
-    if (frame % 18 === 0) {
-        trees.push({
-            side: Math.random() > .5 ? -1 : 1,
-            depth: 0
-        });
-    }
-
-    trees.forEach(t => {
-        t.depth += .012 * speed / 6;
-
-        const perspective = .3 + t.depth * 1.5;
-        const x = W / 2 + t.side * (W * .28 + t.depth * W * .40);
-        const y = H * .39 + t.depth * H * .72;
-
-        drawTree(x, y, perspective * .8);
-    });
-
-    trees = trees.filter(t => t.depth < 1.3);
-}
-
-function drawPlayer() {
-    const targetX = laneX(player.lane, 1);
-    player.xLane += (targetX - player.xLane) * .23;
-
-    const x = player.xLane;
-    const groundY = H * .82;
-    const y = groundY - player.jump;
-
-    player.anim += .23;
-
-    // Shadow
-    ctx.fillStyle = "#31536c55";
-    ctx.beginPath();
-    ctx.ellipse(x, groundY + 10, 28, 9, 0, 0, Math.PI * 2);
-    ctx.fill();
-
-    ctx.save();
-    ctx.translate(x, y);
-
-    if (player.sliding > 0) {
-        ctx.rotate(-.15);
-
-        // Sliding character
-        ctx.fillStyle = "#e54b4b";
-        ctx.fillRect(-24, -22, 48, 24);
-
-        ctx.fillStyle = "#f0c39b";
-        ctx.beginPath();
-        ctx.arc(25, -19, 14, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.fillStyle = "#253f60";
-        ctx.fillRect(-28, 0, 27, 9);
-        ctx.fillRect(5, 0, 27, 9);
-    } else {
-        const legMove = Math.sin(player.anim) * 11;
-        const armMove = Math.cos(player.anim) * 10;
-
-        // Legs
-        ctx.strokeStyle = "#263e65";
-        ctx.lineWidth = 10;
-        ctx.lineCap = "round";
-
-        ctx.beginPath();
-        ctx.moveTo(-8, 25);
-        ctx.lineTo(-12 + legMove, 52);
-        ctx.stroke();
-
-        ctx.beginPath();
-        ctx.moveTo(8, 25);
-        ctx.lineTo(12 - legMove, 52);
-        ctx.stroke();
-
-        // Shoes
-        ctx.fillStyle = "#ffffff";
-        ctx.fillRect(-22 + legMove, 48, 18, 8);
-        ctx.fillRect(5 - legMove, 48, 18, 8);
-
-        // Body / jacket
-        ctx.fillStyle = "#e94e58";
-        ctx.beginPath();
-        ctx.roundRect(-18, -12, 36, 43, 10);
-        ctx.fill();
-
-        // Scarf
-        ctx.fillStyle = "#f8d34c";
-        ctx.fillRect(-16, -4, 32, 7);
-        ctx.fillRect(8, 0, 7, 22);
-
-        // Arms
-        ctx.strokeStyle = "#e94e58";
-        ctx.lineWidth = 9;
-
-        ctx.beginPath();
-        ctx.moveTo(-16, -5);
-        ctx.lineTo(-27, 12 + armMove);
-        ctx.stroke();
-
-        ctx.beginPath();
-        ctx.moveTo(16, -5);
-        ctx.lineTo(27, 12 - armMove);
-        ctx.stroke();
-
-        // Head
-        ctx.fillStyle = "#f0c39b";
-        ctx.beginPath();
-        ctx.arc(0, -27, 17, 0, Math.PI * 2);
-        ctx.fill();
-
-        // Hair
-        ctx.fillStyle = "#4a3026";
-        ctx.beginPath();
-        ctx.arc(0, -34, 17, Math.PI, Math.PI * 2);
-        ctx.fill();
-
-        // Winter hat
-        ctx.fillStyle = "#e93d55";
-        ctx.beginPath();
-        ctx.roundRect(-17, -47, 34, 10, 5);
-        ctx.fill();
-
-        ctx.beginPath();
-        ctx.arc(0, -48, 7, 0, Math.PI * 2);
-        ctx.fillStyle = "#fff";
-        ctx.fill();
-
-        // Face
-        ctx.fillStyle = "#24364d";
-        ctx.beginPath();
-        ctx.arc(-6, -27, 2, 0, Math.PI * 2);
-        ctx.arc(6, -27, 2, 0, Math.PI * 2);
-        ctx.fill();
-    }
-
-    ctx.restore();
-}
-
-function drawObject(obj) {
-    const depth = obj.depth;
-    const x = laneX(obj.lane, depth);
-    const y = roadY(depth);
-    const scale = .25 + depth * 1.1;
-
-    ctx.save();
-    ctx.translate(x, y);
-    ctx.scale(scale, scale);
-
-    if (obj.type === "gift") {
-        ctx.fillStyle = "#e83e50";
-        ctx.fillRect(-17, -30, 34, 30);
-        ctx.fillStyle = "#ffe36d";
-        ctx.fillRect(-4, -30, 8, 30);
-        ctx.fillRect(-17, -19, 34, 6);
-        ctx.fillStyle = "#ffe36d";
-        ctx.beginPath();
-        ctx.arc(-6, -35, 7, 0, Math.PI * 2);
-        ctx.arc(6, -35, 7, 0, Math.PI * 2);
-        ctx.fill();
-    }
-
-    if (obj.type === "star") {
-        ctx.fillStyle = "#ffe45e";
-        ctx.shadowColor = "#ffe45e";
-        ctx.shadowBlur = 20;
-        ctx.font = "42px Arial";
-        ctx.textAlign = "center";
-        ctx.fillText("⭐", 0, -8);
-    }
-
-    if (obj.type === "barrier") {
-        ctx.fillStyle = "#a14e3d";
-        ctx.fillRect(-32, -35, 64, 35);
-        ctx.fillStyle = "#f5d8b1";
-        ctx.fillRect(-32, -30, 64, 8);
-        ctx.fillStyle = "#d3a78b";
-        ctx.fillRect(-32, -35, 8, 35);
-        ctx.fillRect(24, -35, 8, 35);
-    }
-
-    if (obj.type === "snowman") {
-        ctx.fillStyle = "#fff";
-        ctx.beginPath();
-        ctx.arc(0, -18, 22, 0, Math.PI * 2);
-        ctx.arc(0, -48, 15, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.fillStyle = "#252f44";
-        ctx.fillRect(-13, -70, 26, 7);
-        ctx.fillRect(-9, -87, 18, 18);
-
-        ctx.fillStyle = "#e75b43";
-        ctx.fillRect(-2, -45, 4, 14);
-    }
-
-    if (obj.type === "arch") {
-        ctx.fillStyle = "#3a8c9d";
-        ctx.fillRect(-34, -75, 10, 75);
-        ctx.fillRect(24, -75, 10, 75);
-        ctx.fillRect(-34, -75, 68, 12);
-        ctx.fillStyle = "#fff";
-        ctx.font = "bold 13px Arial";
-        ctx.textAlign = "center";
-        ctx.fillText("SLIDE!", 0, -48);
-    }
-
-    ctx.restore();
-}
-
-function createSnow() {
-    for (let i = 0; i < 85; i++) {
-        snowflakes.push({
-            x: Math.random() * W,
-            y: Math.random() * H,
-            r: Math.random() * 3 + 1,
-            speed: Math.random() * 2 + .5
-        });
-    }
-}
-
-function drawSnow() {
-    ctx.fillStyle = "white";
-
-    snowflakes.forEach(s => {
-        s.y += s.speed;
-        s.x += Math.sin(frame * .01 + s.y) * .4;
-
-        if (s.y > H) {
-            s.y = -5;
-            s.x = Math.random() * W;
-        }
-
-        ctx.globalAlpha = .7;
-        ctx.beginPath();
-        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-        ctx.fill();
-    });
-
-    ctx.globalAlpha = 1;
-}
-
-function addSparkles(x, y) {
-    for (let i = 0; i < 12; i++) {
-        particles.push({
-            x, y,
-            vx: (Math.random() - .5) * 6,
-            vy: (Math.random() - .5) * 6,
-            life: 30
-        });
-    }
-}
-
-function drawParticles() {
-    particles.forEach(p => {
-        p.x += p.vx;
-        p.y += p.vy;
-        p.life--;
-
-        ctx.globalAlpha = p.life / 30;
-        ctx.fillStyle = "#ffe66d";
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, 3, 0, Math.PI * 2);
-        ctx.fill();
-    });
-
-    ctx.globalAlpha = 1;
-    particles = particles.filter(p => p.life > 0);
-}
-
-function endGame(won) {
-    running = false;
-    finished = won;
-
-    const panel = $("overlay");
-    panel.style.display = "flex";
-
-    if (won) {
-        panel.innerHTML = `
-        <div class="panel">
-            <div style="font-size:65px">🏆✨🎄</div>
-            <h1>YOU DID IT!</h1>
+      </div>
+    </section>
+
+    <!-- EDUCATION AND JOURNEY -->
+    <section class="about-section" aria-labelledby="journey-title">
+
+      <div class="about-section-heading">
+        <div>
+          <p class="section-kicker">The path so far</p>
+          <h2 id="journey-title">My Journey &amp; Education</h2>
+        </div>
+
+        <p>
+          Every new project is another chance to learn by doing and turn
+          a classroom idea into something real.
+        </p>
+      </div>
+
+      <div class="journey-paper">
+        <ol class="journey-list">
+
+          <!-- ADA UNIVERSITY FIRST -->
+          <li class="journey-item">
+            <span class="journey-date">2026 · A NEW CHAPTER</span>
+            <h3>ADA University</h3>
             <p>
-                You reached the end of the snowy city!
-                <br>
-                The magical stars are back and the winter festival is saved.
-                <br><br>
-                ⭐ Stars: ${score}<br>
-                🎁 Gifts: ${gifts}<br>
-                📍 Distance: 1000 m
-                <br><br>
-                <b>You are the Snow Rush Champion!</b>
+              I am pursuing my Bachelor of Science in Information Technology
+              at ADA University, building a strong foundation in computing,
+              programming and problem-solving.
             </p>
-            <button class="main-btn" onclick="startGame()">PLAY AGAIN ↻</button>
-        </div>`;
-    } else {
-        panel.innerHTML = `
-        <div class="panel">
-            <div style="font-size:65px">❄️💫</div>
-            <h1>RUN OVER!</h1>
+          </li>
+
+          <!-- SCHOOL NO. 200 SECOND -->
+          <li class="journey-item">
+            <span class="journey-date">GRADUATED · 2026</span>
+            <h3>School No. 200 Lyceum Complex</h3>
             <p>
-                You ran ${Math.floor(distance)} meters!
-                <br>
-                Collected ${score} stars and ${gifts} gifts.
-                <br><br>
-                Try again and save the winter festival!
+              I graduated from School No. 200 Lyceum Complex in 2026,
+              completing my school education and preparing for the next
+              chapter of my academic journey.
             </p>
-            <button class="main-btn" onclick="startGame()">TRY AGAIN ↻</button>
-        </div>`;
-    }
-}
+          </li>
 
-function update() {
-    if (!running) return;
+          <li class="journey-item">
+            <span class="journey-date">LEARNING BY BUILDING</span>
+            <h3>From Logic Gates to Robotics</h3>
+            <p>
+              Hardware and digital logic projects, along with LEGO
+              Mindstorms robotics, help me bring ideas out of theory
+              and into the real world.
+            </p>
+          </li>
 
-    frame++;
+          <li class="journey-item">
+            <span class="journey-date">SHARING WHAT I LEARN</span>
+            <h3>An Introduction to AI</h3>
+            <p>
+              I delivered an AI workshop for school students, creating
+              a welcoming space for curiosity and hands-on exploration.
+            </p>
+          </li>
 
-    // Medium starting speed, then a gentle increase
-    speed = Math.min(6 + distance / 400, 9.5);
+        </ol>
+      </div>
+    </section>
 
-    distance += speed * .075;
+    <!-- SKILLS -->
+    <section class="about-section" aria-labelledby="skills-title">
 
-    if (distance >= 1000) {
-        distance = 1000;
-        updateHUD();
-        endGame(true);
-        return;
-    }
+      <div class="about-section-heading">
+        <div>
+          <p class="section-kicker">Things I’m learning</p>
+          <h2 id="skills-title">Skills &amp; Tools</h2>
+        </div>
 
-    if (frame % 58 === 0) addObject();
+        <p>
+          A growing toolkit for experimenting, solving problems
+          and making ideas work.
+        </p>
+      </div>
 
-    // Jump physics
-    if (player.jump > 0 || player.jumpVelocity > 0) {
-        player.jump += player.jumpVelocity;
-        player.jumpVelocity -= .85;
+      <div class="skills-grid">
 
-        if (player.jump <= 0) {
-            player.jump = 0;
-            player.jumpVelocity = 0;
-        }
-    }
+        <article class="skill-panel">
+          <h3>Programming &amp; Web</h3>
+          <ul class="skill-tags">
+            <li>Python</li>
+            <li>HTML5</li>
+            <li>CSS3</li>
+            <li>Git &amp; GitHub</li>
+          </ul>
+        </article>
 
-    if (player.sliding > 0) player.sliding--;
+        <article class="skill-panel">
+          <h3>Data &amp; Problem Solving</h3>
+          <ul class="skill-tags">
+            <li>Excel Formulas &amp; Analysis</li>
+            <li>Algorithmic Thinking</li>
+          </ul>
+        </article>
 
-    objects.forEach(obj => {
-        obj.depth += speed * .0019;
+        <article class="skill-panel">
+          <h3>Hardware &amp; Robotics</h3>
+          <ul class="skill-tags">
+            <li>Digital Logic Circuits</li>
+            <li>LEGO Mindstorms Robotics</li>
+          </ul>
+        </article>
 
-        if (obj.depth > .90 && obj.depth < 1.03 && !obj.collected) {
-            if (obj.lane === player.lane) {
-                if (obj.type === "gift" || obj.type === "star") {
-                    obj.collected = true;
+        <article class="skill-panel">
+          <h3>Languages &amp; Soft Skills</h3>
+          <ul class="skill-tags">
+            <li>Azerbaijani</li>
+            <li>English</li>
+            <li>Russian</li>
+            <li>Teamwork &amp; Presentation</li>
+          </ul>
+        </article>
 
-                    if (obj.type === "gift") gifts++;
-                    else score += 10;
+      </div>
+    </section>
 
-                    addSparkles(W / 2, H * .75);
-                } else {
-                    let avoided = false;
+    <!-- INTERESTS: INTERACTIVE PASSPORT -->
+    <section class="about-section" aria-labelledby="interests-title">
 
-                    if (obj.type === "barrier" || obj.type === "snowman") {
-                        avoided = player.jump > 45;
-                    }
+      <div class="about-section-heading">
+        <div>
+          <p class="section-kicker">Away from the screen</p>
+          <h2 id="interests-title">My Off-Screen Passport</h2>
+        </div>
 
-                    if (obj.type === "arch") {
-                        avoided = player.sliding > 0;
-                    }
+        <p>
+          Four things that add a little adventure, energy and flavour
+          to my everyday life.
+        </p>
+      </div>
 
-                    if (!avoided) {
-                        endGame(false);
-                        return;
-                    }
+      <div class="passport-progress" aria-live="polite">
+        <div>
+          <strong>Collect all four passport stamps</strong>
+          <p id="passport-message">
+            Tap each card to mark one of my favourite things.
+          </p>
+        </div>
 
-                    obj.collected = true;
-                }
-            }
-        }
+        <span class="passport-count" id="passport-count">0 / 4</span>
+
+        <div class="passport-progress-track" aria-hidden="true">
+          <span class="passport-progress-fill" id="passport-progress-fill"></span>
+        </div>
+      </div>
+
+      <div class="passport-board">
+
+        <button class="passport-stamp" type="button" aria-pressed="false">
+          <span class="stamp-collected">COLLECTED ✓</span>
+          <span class="stamp-icon" aria-hidden="true">✈</span>
+          <span class="stamp-number">PASSPORT STAMP 01 · EXPLORE</span>
+          <h3>Travelling</h3>
+          <p>
+            I love visiting new countries, wandering through unfamiliar
+            streets and discovering how people live in different places.
+            Every trip gives me fresh memories and a new perspective.
+          </p>
+        </button>
+
+        <button class="passport-stamp" type="button" aria-pressed="false">
+          <span class="stamp-collected">COLLECTED ✓</span>
+          <span class="stamp-icon" aria-hidden="true">⚡</span>
+          <span class="stamp-number">PASSPORT STAMP 02 · FEEL ALIVE</span>
+          <h3>Adrenaline</h3>
+          <p>
+            I enjoy exciting experiences that give me a rush and take me
+            a little outside my comfort zone. I like having stories that
+            begin with, “That was exciting!”
+          </p>
+        </button>
+
+        <button class="passport-stamp" type="button" aria-pressed="false">
+          <span class="stamp-collected">COLLECTED ✓</span>
+          <span class="stamp-icon" aria-hidden="true">⚽</span>
+          <span class="stamp-number">PASSPORT STAMP 03 · GAME ON</span>
+          <h3>Playing Football</h3>
+          <p>
+            I love getting on the pitch and playing football. The teamwork,
+            quick decisions and shared energy make every game enjoyable.
+          </p>
+        </button>
+
+        <button class="passport-stamp" type="button" aria-pressed="false">
+          <span class="stamp-collected">COLLECTED ✓</span>
+          <span class="stamp-icon" aria-hidden="true">🍜</span>
+          <span class="stamp-number">PASSPORT STAMP 04 · ENJOY</span>
+          <h3>Good Food</h3>
+          <p>
+            Trying different dishes and discovering new flavours is one
+            of my favourite pleasures. I’m always happy when a new place
+            comes with something delicious to taste.
+          </p>
+        </button>
+
+      </div>
+    </section>
+
+    <!-- NEW YEAR NOTE AND SOCIAL LINKS -->
+    <aside class="new-year-note" aria-label="A note for the new year">
+
+      <div>
+        <p class="note-label">A little holiday note</p>
+
+        <h2>Dear New Year, I’m ready for new stories.</h2>
+
+        <p>
+          More places to discover, more experiences to try, more games
+          to play and more wonderful food to enjoy. Let’s make the next
+          chapter a memorable one.
+        </p>
+
+        <div class="holiday-socials" aria-label="Find me online">
+
+          <a
+            class="holiday-social-link github-holiday"
+            href="https://github.com/FatimaHumbatova"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Visit my GitHub profile">
+
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.1c-3.1.67-3.76-1.32-3.76-1.32-.5-1.29-1.23-1.63-1.23-1.63-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 .1.67 1.94 3.14 1.38.1-.72.39-1.21.7-1.49-2.47-.28-5.06-1.24-5.06-5.5 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.43.11-2.97 0 0 .94-.3 3.05 1.15a10.6 10.6 0 0 1 5.55 0c2.11-1.44 3.05-1.15 3.05-1.15.61 1.54.23 2.69.11 2.97.72.78 1.15 1.78 1.15 3 0 4.27-2.59 5.21-5.07 5.49.4.35.76 1.02.76 2.06v3.24c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/>
+            </svg>
+
+            <span>Visit My GitHub</span>
+          </a>
+
+          <a
+            class="holiday-social-link linkedin-holiday"
+            href="https://www.linkedin.com/in/fatima-humbatova-159391455/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Visit my LinkedIn profile">
+
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20.45 2H3.55C2.69 2 2 2.68 2 3.52v16.96c0 .84.69 1.52 1.55 1.52h16.9c.86 0 1.55-.68 1.55-1.52V3.52C22 2.68 21.31 2 20.45 2ZM8 18.5H5V9h3v9.5ZM6.5 7.7a1.74 1.74 0 1 1 0-3.48 1.74 1.74 0 0 1 0 3.48ZM19 18.5h-3v-4.62c0-1.1-.02-2.51-1.53-2.51-1.53 0-1.77 1.2-1.77 2.43v4.7h-3V9h2.88v1.3h.04c.4-.75 1.38-1.54 2.84-1.54C18.5 8.76 19 10.7 19 13.22v5.28Z"/>
+            </svg>
+
+            <span>Connect on LinkedIn</span>
+          </a>
+
+        </div>
+      </div>
+
+      <span class="note-tree" aria-hidden="true">🎄</span>
+    </aside>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="about-footer">
+
+    <p>
+      ✳ &copy; <span data-current-year></span> Fatima Humbatova
+      · Made with a little holiday spirit.
+    </p>
+
+    <a
+      class="about-github"
+      href="https://github.com/FatimaHumbatova/FatimaHumbatova.github.io"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Visit my GitHub repository">
+
+      <svg aria-hidden="true" viewBox="0 0 24 24">
+        <path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.1c-3.1.67-3.76-1.32-3.76-1.32-.5-1.29-1.23-1.63-1.23-1.63-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 .1.67 1.94 3.14 1.38.1-.72.39-1.21.7-1.49-2.47-.28-5.06-1.24-5.06-5.5 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.43.11-2.97 0 0 .94-.3 3.05 1.15a10.6 10.6 0 0 1 5.55 0c2.11-1.44 3.05-1.15 3.05-1.15.61 1.54.23 2.69.11 2.97.72.78 1.15 1.78 1.15 3 0 4.27-2.59 5.21-5.07 5.49.4.35.76 1.02.76 2.06v3.24c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/>
+      </svg>
+
+      <span>GitHub</span>
+    </a>
+
+  </footer>
+
+  <script src="js/main.js"></script>
+
+  <script>
+    // Automatically display the current year.
+    document.querySelectorAll("[data-current-year]").forEach((element) => {
+      element.textContent = new Date().getFullYear();
     });
 
-    objects = objects.filter(o => o.depth < 1.18 && !o.collected);
+    // Interactive passport: collect the four interest stamps.
+    const passportStamps = Array.from(
+      document.querySelectorAll(".passport-stamp")
+    );
 
-    updateHUD();
-}
+    const passportCount = document.getElementById("passport-count");
+    const passportFill = document.getElementById("passport-progress-fill");
+    const passportMessage = document.getElementById("passport-message");
 
-function render() {
-    ctx.clearRect(0, 0, W, H);
+    function updatePassport() {
+      const collected = passportStamps.filter((stamp) =>
+        stamp.classList.contains("is-stamped")
+      ).length;
 
-    drawBackground();
-    drawScenery();
-    drawRoad();
+      passportCount.textContent = `${collected} / ${passportStamps.length}`;
 
-    objects
-        .slice()
-        .sort((a, b) => a.depth - b.depth)
-        .forEach(drawObject);
+      passportFill.style.width =
+        `${(collected / passportStamps.length) * 100}%`;
 
-    drawPlayer();
-    drawParticles();
-    drawSnow();
-}
+      passportMessage.textContent =
+        collected === passportStamps.length
+          ? "Passport complete! Four little things that make life more fun."
+          : `${passportStamps.length - collected} more stamp${passportStamps.length - collected === 1 ? "" : "s"} to collect.`;
+    }
 
-function loop() {
-    update();
-    render();
-    requestAnimationFrame(loop);
-}
+    passportStamps.forEach((stamp) => {
+      stamp.addEventListener("click", () => {
+        const isCollected = stamp.classList.toggle("is-stamped");
 
-function startGame() {
-    resetGame();
-    $("overlay").style.display = "none";
-    running = true;
-}
+        stamp.setAttribute("aria-pressed", String(isCollected));
 
-$("startBtn").addEventListener("click", startGame);
+        updatePassport();
+      });
+    });
+  </script>
 
-createSnow();
-loop();
-
-</script>
 </body>
 </html>
