@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Fatima's Snow Rush ❄️</title>
+<title>Snow Rush - Fatima's Journey ❄️</title>
 
 <style>
 * {
@@ -18,132 +18,133 @@ body {
     background: #07172b;
     color: white;
     overflow: hidden;
-    touch-action: none;
 }
 
 #game {
     position: relative;
-    width: 100vw;
+    width: 100%;
     height: 100vh;
+    min-height: 500px;
     overflow: hidden;
-    background: linear-gradient(#102d50, #9bc8e4 75%, #e9f8ff);
+    background: linear-gradient(#07172b, #173e60);
 }
 
 canvas {
+    display: block;
     width: 100%;
     height: 100%;
-    display: block;
 }
 
 .hud {
     position: absolute;
-    top: 18px;
-    left: 18px;
-    right: 18px;
+    top: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(95%, 700px);
     display: flex;
     justify-content: space-between;
     gap: 8px;
     z-index: 5;
-    pointer-events: none;
 }
 
-.stat {
-    background: rgba(5,22,45,.8);
-    border: 1px solid #ffffff55;
-    border-radius: 15px;
+.hud-item {
+    background: rgba(5, 20, 38, .82);
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 13px;
     padding: 10px 13px;
+    text-align: center;
     font-weight: bold;
     font-size: 14px;
-    white-space: nowrap;
+    min-width: 75px;
+}
+
+.progress-wrap {
+    position: absolute;
+    top: 75px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(85%, 420px);
+    height: 12px;
+    background: rgba(255,255,255,.25);
+    border-radius: 20px;
+    overflow: hidden;
+    z-index: 5;
 }
 
 #progress {
-    position: absolute;
-    top: 68px;
-    left: 18px;
-    right: 18px;
-    height: 7px;
-    background: #ffffff55;
-    border-radius: 20px;
-    z-index: 5;
-    overflow: hidden;
-}
-
-#progressFill {
-    width: 0%;
     height: 100%;
-    background: linear-gradient(90deg,#53dfff,#fff);
-    border-radius: 20px;
+    width: 0%;
+    background: linear-gradient(90deg, #70e1ff, #f8d76b);
+    transition: width .15s;
 }
 
-#hint {
-    position: absolute;
-    top: 90px;
-    left: 0;
-    right: 0;
-    text-align: center;
-    font-size: 12px;
-    text-shadow: 0 2px 5px #000;
-    pointer-events: none;
-}
-
-#overlay {
+.overlay {
     position: absolute;
     inset: 0;
-    z-index: 10;
     display: flex;
     justify-content: center;
     align-items: center;
-    background: rgba(3,16,35,.75);
-    padding: 20px;
-    overflow-y: auto;
+    background: rgba(3, 13, 29, .78);
+    z-index: 10;
+    padding: 18px;
 }
 
 .panel {
-    width: min(450px,94vw);
-    padding: 30px 24px;
-    text-align: center;
+    width: min(94%, 460px);
+    max-height: 90vh;
+    overflow-y: auto;
+    background: linear-gradient(145deg, #173b59, #091b32);
+    border: 2px solid #e8c96f;
     border-radius: 25px;
-    background: linear-gradient(145deg,#14375b,#071a32);
-    border: 2px solid #ffffff55;
-    box-shadow: 0 20px 70px #0008;
-    animation: appear .6s ease;
-    margin: auto;
-}
-
-@keyframes appear {
-    from {transform:scale(.8);opacity:0;}
-    to {transform:scale(1);opacity:1;}
+    padding: 28px 22px;
+    text-align: center;
+    box-shadow: 0 0 35px rgba(95, 190, 255, .25);
 }
 
 .panel h1 {
-    font-size: clamp(27px,7vw,42px);
-    margin: 12px 0;
-    color: white;
-    text-shadow: 0 0 20px #75d8ff;
+    color: #ffe18a;
+    font-size: clamp(25px, 6vw, 36px);
+    margin-bottom: 12px;
 }
 
 .panel p {
-    color: #d5eaff;
-    line-height: 1.7;
-    margin-bottom: 20px;
-    font-size: 14px;
+    line-height: 1.6;
+    color: #e5efff;
+    margin: 12px 0;
 }
 
-.main-btn {
+.reward-image {
+    width: 175px;
+    height: 145px;
+    object-fit: contain;
+    display: block;
+    margin: 15px auto;
+    border-radius: 14px;
+}
+
+.reward-emoji {
+    font-size: 85px;
+    margin: 15px 0;
+}
+
+button {
     border: none;
     border-radius: 30px;
-    padding: 14px 25px;
-    background: linear-gradient(90deg,#42c9ff,#7b9dff);
-    color: #06203d;
-    font-weight: 900;
-    font-size: 14px;
+    padding: 13px 25px;
+    margin-top: 14px;
+    background: linear-gradient(90deg, #f4d36f, #fff0ae);
+    color: #142a40;
+    font-size: 16px;
+    font-weight: bold;
     cursor: pointer;
-    margin: 5px;
 }
 
-.secondary-btn {
-    background: linear-gradient(90deg,#f5d889,#e9a94c);
+button:active {
+    transform: scale(.96);
+}
+
+.hidden {
+    display: none !important;
 }
 
 .controls {
@@ -153,57 +154,42 @@ canvas {
     right: 0;
     display: flex;
     justify-content: center;
-    gap: 12px;
+    gap: 20px;
     z-index: 6;
 }
 
-.control-btn {
-    width: 58px;
-    height: 58px;
-    border-radius: 18px;
-    border: 1px solid #ffffff77;
-    background: #0a254bbd;
-    color: white;
+.controls button {
+    width: 62px;
+    height: 62px;
+    padding: 0;
+    margin: 0;
     font-size: 25px;
-    font-weight: bold;
+    background: rgba(255,255,255,.85);
+    color: #102d49;
+    border: 2px solid #e8c96f;
     touch-action: none;
 }
 
-.control-btn:active {
-    background: #42bfff;
-    transform: scale(.94);
+#fireworksText {
+    color: #ffe18a;
+    font-weight: bold;
+    font-size: 19px;
 }
 
-@media(max-width:600px) {
-    .hud {
-        top: 10px;
-        left: 7px;
-        right: 7px;
-        gap: 4px;
+@media(max-width: 500px) {
+    .hud-item {
+        font-size: 11px;
+        min-width: 0;
+        padding: 9px 8px;
     }
-    .stat {
-        padding: 8px 6px;
-        font-size: 10px;
-    }
-    #progress {
-        top: 54px;
-        left: 10px;
-        right: 10px;
-    }
-    #hint {
-        top: 68px;
-        font-size: 10px;
-    }
+
     .controls {
-        bottom: 12px;
-        gap: 8px;
+        bottom: 15px;
     }
-    .control-btn {
-        width: 52px;
-        height: 52px;
-    }
-    .panel {
-        padding: 23px 16px;
+
+    .controls button {
+        width: 55px;
+        height: 55px;
     }
 }
 </style>
@@ -213,54 +199,69 @@ canvas {
 
 <div id="game">
 
-<canvas id="canvas"></canvas>
+    <canvas id="canvas"></canvas>
 
-<div class="hud">
-    <div class="stat">🏁 <span id="round">1</span>/3</div>
-    <div class="stat">⭐ <span id="score">0</span></div>
-    <div class="stat">🎁 <span id="gifts">0</span></div>
-    <div class="stat">📍 <span id="distance">0</span> m</div>
-</div>
-
-<div id="progress">
-    <div id="progressFill"></div>
-</div>
-
-<div id="hint">← → MOVE | ↑ JUMP | ↓ SLIDE</div>
-
-<div class="controls">
-    <button class="control-btn" id="left">←</button>
-    <button class="control-btn" id="jump">↑</button>
-    <button class="control-btn" id="slide">↓</button>
-    <button class="control-btn" id="right">→</button>
-</div>
-
-<div id="overlay">
-    <div class="panel">
-        <div style="font-size:65px">👸🏻❄️</div>
-        <h1>FATIMA'S SNOW RUSH</h1>
-        <p>
-            Welcome to Fatima's magical winter adventure!
-
-            <br><br>
-            Help Fatima the Snow Princess complete three challenges:
-
-            <br><br>
-            🏆 Round 1 — DIM Achievement
-            <br>
-            🦉 Round 2 — Duolingo Certificate
-            <br>
-            🎓 Round 3 — ADA University
-
-            <br><br>
-            Collect stars and gifts, avoid obstacles
-            and reach 300 meters in every round!
-        </p>
-        <button class="main-btn" id="startBtn">
-            START ADVENTURE ▶
-        </button>
+    <div class="hud">
+        <div class="hud-item">⭐ <span id="stars">0</span></div>
+        <div class="hud-item">🎁 <span id="gifts">0</span></div>
+        <div class="hud-item">📍 <span id="distance">0</span> m</div>
+        <div class="hud-item">🏁 <span id="round">1</span>/3</div>
     </div>
-</div>
+
+    <div class="progress-wrap">
+        <div id="progress"></div>
+    </div>
+
+    <div class="controls">
+        <button id="leftBtn">◀</button>
+        <button id="jumpBtn">⬆</button>
+        <button id="slideBtn">⬇</button>
+        <button id="rightBtn">▶</button>
+    </div>
+
+    <div class="overlay" id="startScreen">
+        <div class="panel">
+            <h1>❄️ Snow Rush ❄️</h1>
+            <div class="reward-emoji">🎄</div>
+            <p>Fatima's Journey: The Road to ADA</p>
+            <p>Three rounds. Three achievements. One big dream!</p>
+            <p>Collect stars and gifts, avoid obstacles and complete every 500 meters.</p>
+            <p><b>Controls:</b> Arrow keys or buttons. Jump and slide to avoid obstacles.</p>
+            <button onclick="startGame()">START ADVENTURE</button>
+        </div>
+    </div>
+
+    <div class="overlay hidden" id="rewardScreen">
+        <div class="panel">
+            <h1 id="rewardTitle"></h1>
+            <div id="rewardVisual" class="reward-emoji"></div>
+            <p id="rewardDescription"></p>
+            <button id="nextButton" onclick="nextRound()">NEXT ROUND</button>
+        </div>
+    </div>
+
+    <div class="overlay hidden" id="finalScreen">
+        <div class="panel">
+            <h1>🎓 WELCOME TO ADA! 🎓</h1>
+            <div class="reward-emoji">🏛️🎓✨</div>
+            <p><b>THE FINAL ACHIEVEMENT</b></p>
+            <p>From dreams to achievements, and from achievements to new beginnings.</p>
+            <p id="fireworksText">Congratulations, Fatima!</p>
+            <p>Your journey is just beginning. Keep exploring, learning and creating!</p>
+            <button onclick="window.location.href='about.html'">VISIT MY ABOUT PAGE ✨</button>
+            <br>
+            <button onclick="location.reload()">PLAY AGAIN</button>
+        </div>
+    </div>
+
+    <div class="overlay hidden" id="failScreen">
+        <div class="panel">
+            <h1>TRY AGAIN! ❄️</h1>
+            <div class="reward-emoji">☃️</div>
+            <p>Don't give up! Every journey has a few obstacles.</p>
+            <button onclick="retryRound()">RETRY ROUND</button>
+        </div>
+    </div>
 
 </div>
 
@@ -268,890 +269,545 @@ canvas {
 const canvas = document.getElementById("canvas");
 const ctx = canvas.getContext("2d");
 
-let W,H,dpr;
+let W, H;
 
 function resize() {
-    dpr = Math.min(window.devicePixelRatio || 1,2);
-    W = window.innerWidth;
-    H = window.innerHeight;
-    canvas.width = W*dpr;
-    canvas.height = H*dpr;
-    ctx.setTransform(dpr,0,0,dpr,0,0);
+    W = canvas.width = window.innerWidth;
+    H = canvas.height = window.innerHeight;
 }
-
-window.addEventListener("resize",resize);
+window.addEventListener("resize", resize);
 resize();
 
-const $ = id => document.getElementById(id);
+const lanePositions = [0.32, 0.5, 0.68];
 
-let running = false;
-let currentRound = 1;
-let score = 0;
-let gifts = 0;
-let distance = 0;
-let speed = 6;
-let frame = 0;
-
-let objects = [];
-let particles = [];
-let snowflakes = [];
-let trees = [];
-
-const player = {
-    lane:0,
-    xLane:0,
-    jump:0,
-    jumpVelocity:0,
-    sliding:0,
-    anim:0
+let player = {
+    lane: 1,
+    jump: 0,
+    sliding: false,
+    y: 0
 };
 
-const lanes = [-1,0,1];
+let objects = [];
+let snow = [];
+let particles = [];
+let trees = [];
 
-function laneX(lane,depth) {
-    const roadWidth = Math.min(W*.9,720);
-    const perspective = .35+depth*.65;
-    return W/2+lane*roadWidth*.25*perspective;
+let running = false;
+let animationId;
+
+let currentRound = 1;
+let distance = 0;
+let stars = 0;
+let gifts = 0;
+let speed = 7.5;
+let frame = 0;
+let spawnTimer = 0;
+let gameOver = false;
+
+const ROUND_DISTANCE = 500;
+
+function random(min, max) {
+    return Math.random() * (max - min) + min;
 }
 
-function roadY(depth) {
-    return H*.40+depth*H*.68;
-}
-
-function addObject() {
-    const lane = lanes[Math.floor(Math.random()*3)];
-    const roll = Math.random();
-
-    let type = "barrier";
-
-    if(roll<.32) type="gift";
-    else if(roll<.49) type="star";
-    else if(roll<.72) type="barrier";
-    else if(roll<.88) type="snowman";
-    else type="arch";
-
-    objects.push({
-        lane,
-        depth:0,
-        type,
-        collected:false
-    });
-}
-
-function resetGame() {
-    score=0;
-    gifts=0;
-    distance=0;
-    speed=6;
-    frame=0;
-
-    objects=[];
-    particles=[];
-    trees=[];
-
-    player.lane=0;
-    player.xLane=0;
-    player.jump=0;
-    player.jumpVelocity=0;
-    player.sliding=0;
-    player.anim=0;
-
-    updateHUD();
+function laneX(lane) {
+    return W * lanePositions[lane];
 }
 
 function updateHUD() {
-    $("round").textContent=currentRound;
-    $("score").textContent=score;
-    $("gifts").textContent=gifts;
-    $("distance").textContent=Math.floor(distance);
+    document.getElementById("stars").textContent = stars;
+    document.getElementById("gifts").textContent = gifts;
+    document.getElementById("distance").textContent = Math.floor(distance);
+    document.getElementById("round").textContent = currentRound;
+    document.getElementById("progress").style.width =
+        Math.min(distance / ROUND_DISTANCE * 100, 100) + "%";
+}
 
-    $("progressFill").style.width=
-        Math.min(distance/300*100,100)+"%";
+function startGame() {
+    document.getElementById("startScreen").classList.add("hidden");
+    document.getElementById("rewardScreen").classList.add("hidden");
+    document.getElementById("failScreen").classList.add("hidden");
+
+    resetRound();
+    running = true;
+    gameOver = false;
+
+    if (!animationId) render();
+}
+
+function resetRound() {
+    distance = 0;
+    speed = 7.5;
+    frame = 0;
+    spawnTimer = 0;
+    objects = [];
+    player.lane = 1;
+    player.jump = 0;
+    player.sliding = false;
+    player.y = H * .78;
+    updateHUD();
+}
+
+function nextRound() {
+    document.getElementById("rewardScreen").classList.add("hidden");
+
+    if (currentRound >= 3) return;
+
+    currentRound++;
+    resetRound();
+    running = true;
+    gameOver = false;
+}
+
+function retryRound() {
+    document.getElementById("failScreen").classList.add("hidden");
+    resetRound();
+    running = true;
+    gameOver = false;
+}
+
+function endGame(won) {
+    if (gameOver) return;
+
+    running = false;
+    gameOver = true;
+
+    if (!won) {
+        document.getElementById("failScreen").classList.remove("hidden");
+        return;
+    }
+
+    if (currentRound === 1) {
+        showReward(
+            "🏆 DİM CHAMPION!",
+            "🏆",
+            "Round 1 completed! Your first achievement: DİM success. Keep going, Fatima!",
+            "CONTINUE TO ROUND 2"
+        );
+    } else if (currentRound === 2) {
+        showReward(
+            "🦉 DUOLINGO STAR!",
+            "🦉",
+            "Round 2 completed! Your next achievement: Duolingo certificate. One more challenge awaits!",
+            "CONTINUE TO FINAL ROUND"
+        );
+    } else {
+        launchFireworks();
+        document.getElementById("finalScreen").classList.remove("hidden");
+    }
+}
+
+function showReward(title, visual, description, buttonText) {
+    document.getElementById("rewardTitle").textContent = title;
+    document.getElementById("rewardVisual").textContent = visual;
+    document.getElementById("rewardDescription").textContent = description;
+    document.getElementById("nextButton").textContent = buttonText;
+    document.getElementById("rewardScreen").classList.remove("hidden");
 }
 
 function moveLeft() {
-    if(running) player.lane=Math.max(-1,player.lane-1);
+    if (running) player.lane = Math.max(0, player.lane - 1);
 }
 
 function moveRight() {
-    if(running) player.lane=Math.min(1,player.lane+1);
+    if (running) player.lane = Math.min(2, player.lane + 1);
 }
 
 function jump() {
-    if(!running || player.jump>0 ||
-       player.jumpVelocity>0 || player.sliding>0) return;
-
-    player.jumpVelocity=15;
+    if (running && player.jump === 0 && !player.sliding) {
+        player.jump = 1;
+    }
 }
 
 function slide() {
-    if(!running || player.jump>0) return;
-    player.sliding=38;
+    if (running && player.jump === 0) {
+        player.sliding = true;
+        setTimeout(() => player.sliding = false, 550);
+    }
 }
 
-document.addEventListener("keydown",e=>{
-    if(["ArrowLeft","ArrowRight","ArrowUp","ArrowDown"," "].includes(e.key))
-        e.preventDefault();
-
-    if(e.key==="ArrowLeft"||e.key.toLowerCase()==="a") moveLeft();
-    if(e.key==="ArrowRight"||e.key.toLowerCase()==="d") moveRight();
-    if(e.key==="ArrowUp"||e.key.toLowerCase()==="w"||e.key===" ") jump();
-    if(e.key==="ArrowDown"||e.key.toLowerCase()==="s") slide();
+document.addEventListener("keydown", e => {
+    if (["ArrowLeft", "a", "A"].includes(e.key)) moveLeft();
+    if (["ArrowRight", "d", "D"].includes(e.key)) moveRight();
+    if (["ArrowUp", "w", "W", " "].includes(e.key)) jump();
+    if (["ArrowDown", "s", "S"].includes(e.key)) slide();
 });
 
-function bindButton(id,action) {
-    $(id).addEventListener("pointerdown",e=>{
-        e.preventDefault();
-        action();
+document.getElementById("leftBtn").addEventListener("pointerdown", moveLeft);
+document.getElementById("rightBtn").addEventListener("pointerdown", moveRight);
+document.getElementById("jumpBtn").addEventListener("pointerdown", jump);
+document.getElementById("slideBtn").addEventListener("pointerdown", slide);
+
+for (let i = 0; i < 100; i++) {
+    snow.push({
+        x: random(0, W),
+        y: random(0, H),
+        size: random(1, 3),
+        speed: random(.5, 2)
     });
 }
 
-bindButton("left",moveLeft);
-bindButton("right",moveRight);
-bindButton("jump",jump);
-bindButton("slide",slide);
-
-let touchStartX=0;
-let touchStartY=0;
-
-canvas.addEventListener("touchstart",e=>{
-    touchStartX=e.changedTouches[0].clientX;
-    touchStartY=e.changedTouches[0].clientY;
-},{passive:true});
-
-canvas.addEventListener("touchend",e=>{
-    if(!running) return;
-
-    const dx=e.changedTouches[0].clientX-touchStartX;
-    const dy=e.changedTouches[0].clientY-touchStartY;
-
-    if(Math.abs(dx)>Math.abs(dy)) {
-        if(dx>25) moveRight();
-        if(dx< -25) moveLeft();
-    } else {
-        if(dy< -25) jump();
-        if(dy>25) slide();
-    }
-},{passive:true});
-
 function drawBackground() {
-    const sky=ctx.createLinearGradient(0,0,0,H);
-    sky.addColorStop(0,"#102d50");
-    sky.addColorStop(.55,"#8ab9da");
-    sky.addColorStop(1,"#e8f8ff");
+    const gradient = ctx.createLinearGradient(0, 0, 0, H);
+    gradient.addColorStop(0, "#07172b");
+    gradient.addColorStop(.55, "#174363");
+    gradient.addColorStop(1, "#d2e8f4");
 
-    ctx.fillStyle=sky;
-    ctx.fillRect(0,0,W,H);
+    ctx.fillStyle = gradient;
+    ctx.fillRect(0, 0, W, H);
 
-    ctx.fillStyle="#fff4cc";
+    // Moon
     ctx.beginPath();
-    ctx.arc(W*.78,H*.15,34,0,Math.PI*2);
+    ctx.arc(W * .78, H * .17, 35, 0, Math.PI * 2);
+    ctx.fillStyle = "#fff1bc";
+    ctx.shadowColor = "#fff1bc";
+    ctx.shadowBlur = 35;
     ctx.fill();
+    ctx.shadowBlur = 0;
 
-    ctx.fillStyle="#d6edfa";
-    ctx.beginPath();
-    ctx.moveTo(0,H*.43);
-
-    for(let x=0;x<=W;x+=70) {
-        ctx.lineTo(x,H*(.27+Math.sin(x*.015)*.08));
+    // Stars in sky
+    for (let i = 0; i < 45; i++) {
+        const x = (i * 137) % W;
+        const y = (i * 71) % (H * .48);
+        ctx.fillStyle = "rgba(255,255,255,.8)";
+        ctx.fillRect(x, y, 2, 2);
     }
 
-    ctx.lineTo(W,H);
-    ctx.lineTo(0,H);
+    // Distant mountains
+    ctx.fillStyle = "#173b56";
+    ctx.beginPath();
+    ctx.moveTo(0, H * .48);
+    for (let x = 0; x <= W; x += 70) {
+        ctx.lineTo(x, H * .33 + Math.sin(x * .03) * 30);
+    }
+    ctx.lineTo(W, H * .65);
+    ctx.lineTo(0, H * .65);
     ctx.fill();
 
-    // Distant city
-    for(let i=0;i<12;i++) {
-        let x=i*W/10;
-        let height=65+(i*37%100);
-
-        ctx.fillStyle=i%2?"#315779":"#426a8c";
-        ctx.fillRect(x,H*.40-height,W/14,height);
-
-        ctx.fillStyle="#ffe8a5";
-
-        for(let wy=H*.40-height+12;wy<H*.40-10;wy+=22) {
-            ctx.fillRect(x+10,wy,7,9);
-            ctx.fillRect(x+26,wy,7,9);
-        }
-    }
+    // Snow ground
+    ctx.fillStyle = "#d9eaf3";
+    ctx.fillRect(0, H * .48, W, H * .52);
 }
 
 function drawRoad() {
-    const top=H*.40;
-    const bottom=H*1.1;
+    const top = H * .45;
+    const bottom = H * 1.05;
 
-    ctx.fillStyle="#d9effa";
+    ctx.fillStyle = "#263c50";
     ctx.beginPath();
-    ctx.moveTo(W*.35,top);
-    ctx.lineTo(W*.65,top);
-    ctx.lineTo(W*1.05,bottom);
-    ctx.lineTo(-W*.05,bottom);
+    ctx.moveTo(W * .42, top);
+    ctx.lineTo(W * .58, top);
+    ctx.lineTo(W * .95, bottom);
+    ctx.lineTo(W * .05, bottom);
     ctx.closePath();
     ctx.fill();
 
-    for(let i=0;i<3;i++) {
-        const leftTop=W*(.35+i*.10);
-        const rightTop=W*(.45+i*.10);
-        const leftBottom=W*(-.05+i*.366);
-        const rightBottom=W*(.316+i*.366);
+    ctx.strokeStyle = "rgba(255,255,255,.65)";
+    ctx.lineWidth = 3;
 
-        ctx.fillStyle=i%2===0?"#b5d5e8":"#c5e1f0";
+    for (let i = 1; i <= 2; i++) {
+        const xTop = W * (.42 + i * .053);
+        const xBottom = W * (.05 + i * .3);
 
         ctx.beginPath();
-        ctx.moveTo(leftTop,top);
-        ctx.lineTo(rightTop,top);
-        ctx.lineTo(rightBottom,bottom);
-        ctx.lineTo(leftBottom,bottom);
-        ctx.closePath();
-        ctx.fill();
+        ctx.moveTo(xTop, top);
+        ctx.lineTo(xBottom, bottom);
+        ctx.stroke();
     }
 
-    const shift=(frame*speed*.7)%65;
+    // Road markings
+    const offset = (frame * speed * .9) % 90;
 
-    ctx.strokeStyle="#ffffffaa";
-    ctx.lineWidth=3;
+    for (let y = top + offset; y < H; y += 90) {
+        const progress = (y - top) / (bottom - top);
+        const x1 = W * (.42 - progress * .37);
+        const x2 = W * (.58 + progress * .37);
 
-    for(let lane=1;lane<=2;lane++) {
-        for(let i=-1;i<15;i++) {
-            let y=top+((i*65+shift)%(H*.7));
-            let depth=(y-top)/(H*.7);
+        ctx.strokeStyle = "rgba(255,255,255,.55)";
+        ctx.lineWidth = 2 + progress * 3;
 
-            let x=W/2+(lane-1.5)*W*.1*(.35+depth*.65);
+        ctx.beginPath();
+        ctx.moveTo((x1 + x2) / 2, y);
+        ctx.lineTo((x1 + x2) / 2, y + 20 + progress * 15);
+        ctx.stroke();
+    }
+}
 
+function drawTrees() {
+    for (let side of [-1, 1]) {
+        for (let i = 0; i < 6; i++) {
+            let y = ((i * 145 + frame * speed * .8) % (H + 150));
+            let progress = y / H;
+            let x = W * .5 + side * (W * (.14 + progress * .4));
+            let size = 15 + progress * 55;
+
+            ctx.fillStyle = "#153f39";
             ctx.beginPath();
-            ctx.moveTo(x,y);
-            ctx.lineTo(x,y+12+depth*25);
-            ctx.stroke();
+            ctx.moveTo(x, y - size);
+            ctx.lineTo(x - size * .55, y + size * .4);
+            ctx.lineTo(x + size * .55, y + size * .4);
+            ctx.closePath();
+            ctx.fill();
+
+            ctx.fillStyle = "#f3f7fa";
+            ctx.beginPath();
+            ctx.arc(x - size * .12, y - size * .35, size * .12, 0, Math.PI * 2);
+            ctx.fill();
         }
     }
 }
 
-function drawTree(x,y,scale) {
-    ctx.save();
-    ctx.translate(x,y);
-    ctx.scale(scale,scale);
-
-    ctx.fillStyle="#704b38";
-    ctx.fillRect(-5,0,10,30);
-
-    for(let i=0;i<3;i++) {
-        ctx.fillStyle=["#174b42","#20634e","#2b7858"][i];
-        ctx.beginPath();
-        ctx.moveTo(0,-75+i*25);
-        ctx.lineTo(-28+i*6,-15+i*20);
-        ctx.lineTo(28-i*6,-15+i*20);
-        ctx.closePath();
-        ctx.fill();
-    }
-
-    ctx.restore();
-}
-
-function drawScenery() {
-    if(running && frame%18===0) {
-        trees.push({
-            side:Math.random()>.5? -1:1,
-            depth:0
-        });
-    }
-
-    trees.forEach(t=>{
-        t.depth+=.012*speed/6;
-
-        const perspective=.3+t.depth*1.5;
-        const x=W/2+t.side*(W*.28+t.depth*W*.40);
-        const y=H*.39+t.depth*H*.72;
-
-        drawTree(x,y,perspective*.8);
-    });
-
-    trees=trees.filter(t=>t.depth<1.3);
-}
-
-// FATIMA THE SNOW PRINCESS
 function drawPlayer() {
-    const targetX=laneX(player.lane,1);
-    player.xLane+=(targetX-player.xLane)*.23;
+    const x = laneX(player.lane);
+    const groundY = H * .78;
+    let y = groundY - player.jump;
 
-    const x=player.xLane;
-    const groundY=H*.82;
-    const y=groundY-player.jump;
+    // Jump movement
+    if (player.jump > 0) {
+        player.jump += 7;
+        if (player.jump > 100) player.jump = 0;
+    }
 
-    if(running) player.anim+=.23;
-
-    ctx.fillStyle="#31536c55";
+    // Shadow
+    ctx.fillStyle = "rgba(0,0,0,.25)";
     ctx.beginPath();
-    ctx.ellipse(x,groundY+10,28,9,0,0,Math.PI*2);
+    ctx.ellipse(x, groundY + 25, 25, 9, 0, 0, Math.PI * 2);
     ctx.fill();
 
-    ctx.save();
-    ctx.translate(x,y);
+    // Character body
+    ctx.fillStyle = player.sliding ? "#d94b55" : "#e74c5b";
+    ctx.beginPath();
+    ctx.roundRect(x - 19, y - (player.sliding ? 15 : 55), 38, player.sliding ? 30 : 55, 12);
+    ctx.fill();
 
-    if(player.sliding>0) {
-        // Sliding princess
-        ctx.fillStyle="#4dbde9";
+    // Head
+    if (!player.sliding) {
+        ctx.fillStyle = "#f4c8a5";
         ctx.beginPath();
-        ctx.ellipse(0,-12,35,15,0,0,Math.PI*2);
+        ctx.arc(x, y - 70, 17, 0, Math.PI * 2);
         ctx.fill();
 
-        ctx.fillStyle="#f0c39b";
+        // Hair
+        ctx.fillStyle = "#59372d";
         ctx.beginPath();
-        ctx.arc(28,-18,13,0,Math.PI*2);
+        ctx.arc(x, y - 82, 16, Math.PI, Math.PI * 2);
         ctx.fill();
-
-        ctx.fillStyle="#fff";
-        ctx.fillRect(-25,0,27,8);
-        ctx.fillRect(7,0,27,8);
-    } else {
-        const legMove=Math.sin(player.anim)*10;
-        const armMove=Math.cos(player.anim)*9;
-
-        // Princess dress
-        ctx.fillStyle="#56bfe9";
-        ctx.beginPath();
-        ctx.moveTo(-13,-12);
-        ctx.lineTo(13,-12);
-        ctx.lineTo(27,37);
-        ctx.lineTo(-27,37);
-        ctx.closePath();
-        ctx.fill();
-
-        // White dress trim
-        ctx.strokeStyle="#fff";
-        ctx.lineWidth=4;
-        ctx.beginPath();
-        ctx.moveTo(-23,30);
-        ctx.lineTo(23,30);
-        ctx.stroke();
-
-        // Snowflake decoration
-        ctx.fillStyle="#fff";
-        ctx.font="15px Arial";
-        ctx.textAlign="center";
-        ctx.fillText("❄",0,17);
-
-        // Legs
-        ctx.strokeStyle="#263e65";
-        ctx.lineWidth=8;
-        ctx.lineCap="round";
-
-        ctx.beginPath();
-        ctx.moveTo(-8,32);
-        ctx.lineTo(-12+legMove,52);
-        ctx.stroke();
-
-        ctx.beginPath();
-        ctx.moveTo(8,32);
-        ctx.lineTo(12-legMove,52);
-        ctx.stroke();
-
-        // Boots
-        ctx.fillStyle="#ffffff";
-        ctx.fillRect(-21+legMove,48,17,8);
-        ctx.fillRect(5-legMove,48,17,8);
-
-        // Arms
-        ctx.strokeStyle="#56bfe9";
-        ctx.lineWidth=8;
-
-        ctx.beginPath();
-        ctx.moveTo(-12,-5);
-        ctx.lineTo(-25,10+armMove);
-        ctx.stroke();
-
-        ctx.beginPath();
-        ctx.moveTo(12,-5);
-        ctx.lineTo(25,10-armMove);
-        ctx.stroke();
-
-        // Face
-        ctx.fillStyle="#f0c39b";
-        ctx.beginPath();
-        ctx.arc(0,-30,17,0,Math.PI*2);
-        ctx.fill();
-
-        // Long brown hair
-        ctx.fillStyle="#704329";
-        ctx.beginPath();
-        ctx.arc(0,-34,18,Math.PI,Math.PI*2);
-        ctx.fill();
-
-        ctx.fillRect(-17,-34,7,38);
-        ctx.fillRect(10,-34,7,38);
-
-        // Hair strands
-        ctx.strokeStyle="#a56c42";
-        ctx.lineWidth=2;
-        ctx.beginPath();
-        ctx.moveTo(-12,-39);
-        ctx.lineTo(-14,-5);
-        ctx.moveTo(13,-39);
-        ctx.lineTo(15,-5);
-        ctx.stroke();
 
         // Eyes
-        ctx.fillStyle="#26364b";
+        ctx.fillStyle = "#172b3a";
         ctx.beginPath();
-        ctx.arc(-6,-30,2,0,Math.PI*2);
-        ctx.arc(6,-30,2,0,Math.PI*2);
+        ctx.arc(x - 6, y - 70, 2, 0, Math.PI * 2);
+        ctx.arc(x + 6, y - 70, 2, 0, Math.PI * 2);
         ctx.fill();
 
-        // Smile
-        ctx.strokeStyle="#a64c4c";
-        ctx.lineWidth=1.5;
-        ctx.beginPath();
-        ctx.arc(0,-25,5,.15,Math.PI-.15);
-        ctx.stroke();
+        // Scarf
+        ctx.fillStyle = "#f5d26e";
+        ctx.fillRect(x - 20, y - 58, 40, 7);
+    }
 
-        // Princess crown
-        ctx.fillStyle="#ffd95c";
-        ctx.beginPath();
-        ctx.moveTo(-15,-46);
-        ctx.lineTo(-12,-60);
-        ctx.lineTo(-4,-51);
-        ctx.lineTo(0,-64);
-        ctx.lineTo(5,-51);
-        ctx.lineTo(13,-60);
-        ctx.lineTo(15,-46);
-        ctx.closePath();
-        ctx.fill();
+    // Legs
+    ctx.strokeStyle = "#152d45";
+    ctx.lineWidth = 7;
+    ctx.lineCap = "round";
 
-        ctx.fillStyle="#fff";
+    if (!player.sliding) {
         ctx.beginPath();
-        ctx.arc(0,-57,3,0,Math.PI*2);
-        ctx.fill();
-
-        // Snow Princess cape
-        ctx.strokeStyle="#d7f5ff";
-        ctx.lineWidth=4;
-        ctx.beginPath();
-        ctx.moveTo(-14,-8);
-        ctx.lineTo(-23,26);
+        ctx.moveTo(x - 8, y - 2);
+        ctx.lineTo(x - 12, y + 18);
+        ctx.moveTo(x + 8, y - 2);
+        ctx.lineTo(x + 12, y + 18);
         ctx.stroke();
     }
-
-    ctx.restore();
-
-    // Name above the princess
-    ctx.fillStyle="#ffffff";
-    ctx.font="bold 13px Arial";
-    ctx.textAlign="center";
-    ctx.shadowColor="#245c91";
-    ctx.shadowBlur=8;
-    ctx.fillText("FATIMA",x,groundY-105-player.jump);
-    ctx.shadowBlur=0;
 }
 
-function drawObject(obj) {
-    const depth=obj.depth;
-    const x=laneX(obj.lane,depth);
-    const y=roadY(depth);
-    const scale=.25+depth*1.1;
+function spawnObject() {
+    const lane = Math.floor(random(0, 3));
+    const typeRoll = Math.random();
 
-    ctx.save();
-    ctx.translate(x,y);
-    ctx.scale(scale,scale);
+    let type;
 
-    if(obj.type==="gift") {
-        ctx.fillStyle="#e83e50";
-        ctx.fillRect(-17,-30,34,30);
+    if (typeRoll < .48) type = "barrier";
+    else if (typeRoll < .66) type = "snowman";
+    else if (typeRoll < .80) type = "arch";
+    else if (typeRoll < .94) type = "gift";
+    else type = "star";
 
-        ctx.fillStyle="#ffe36d";
-        ctx.fillRect(-4,-30,8,30);
-        ctx.fillRect(-17,-19,34,6);
-
-        ctx.beginPath();
-        ctx.arc(-6,-35,7,0,Math.PI*2);
-        ctx.arc(6,-35,7,0,Math.PI*2);
-        ctx.fill();
-    }
-
-    if(obj.type==="star") {
-        ctx.font="42px Arial";
-        ctx.textAlign="center";
-        ctx.fillText("⭐",0,-8);
-    }
-
-    if(obj.type==="barrier") {
-        ctx.fillStyle="#a14e3d";
-        ctx.fillRect(-32,-35,64,35);
-
-        ctx.fillStyle="#f5d8b1";
-        ctx.fillRect(-32,-30,64,8);
-    }
-
-    if(obj.type==="snowman") {
-        ctx.fillStyle="#fff";
-        ctx.beginPath();
-        ctx.arc(0,-18,22,0,Math.PI*2);
-        ctx.arc(0,-48,15,0,Math.PI*2);
-        ctx.fill();
-
-        ctx.fillStyle="#252f44";
-        ctx.fillRect(-13,-70,26,7);
-        ctx.fillRect(-9,-87,18,18);
-
-        ctx.fillStyle="#e75b43";
-        ctx.fillRect(-2,-45,4,14);
-    }
-
-    if(obj.type==="arch") {
-        ctx.fillStyle="#3a8c9d";
-        ctx.fillRect(-34,-75,10,75);
-        ctx.fillRect(24,-75,10,75);
-        ctx.fillRect(-34,-75,68,12);
-
-        ctx.fillStyle="#fff";
-        ctx.font="bold 13px Arial";
-        ctx.textAlign="center";
-        ctx.fillText("SLIDE!",0,-48);
-    }
-
-    ctx.restore();
+    objects.push({
+        lane,
+        y: H * .47,
+        type,
+        collected: false
+    });
 }
 
-function createSnow() {
-    snowflakes=[];
+function drawObjects() {
+    for (let i = objects.length - 1; i >= 0; i--) {
+        const obj = objects[i];
 
-    for(let i=0;i<85;i++) {
-        snowflakes.push({
-            x:Math.random()*W,
-            y:Math.random()*H,
-            r:Math.random()*3+1,
-            speed:Math.random()*2+.5
-        });
+        obj.y += speed;
+
+        const x = laneX(obj.lane);
+        const scale = .5 + (obj.y / H) * .7;
+
+        if (obj.type === "barrier") {
+            ctx.fillStyle = "#a94343";
+            ctx.fillRect(x - 25 * scale, obj.y, 50 * scale, 25 * scale);
+            ctx.fillStyle = "#fff";
+            ctx.fillRect(x - 25 * scale, obj.y + 7 * scale, 50 * scale, 6 * scale);
+        }
+
+        if (obj.type === "snowman") {
+            ctx.fillStyle = "#fff";
+            ctx.beginPath();
+            ctx.arc(x, obj.y, 20 * scale, 0, Math.PI * 2);
+            ctx.arc(x, obj.y - 25 * scale, 13 * scale, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = "#25394d";
+            ctx.beginPath();
+            ctx.arc(x - 5 * scale, obj.y - 28 * scale, 2 * scale, 0, Math.PI * 2);
+            ctx.arc(x + 5 * scale, obj.y - 28 * scale, 2 * scale, 0, Math.PI * 2);
+            ctx.fill();
+        }
+
+        if (obj.type === "arch") {
+            ctx.strokeStyle = "#e8c96f";
+            ctx.lineWidth = 8 * scale;
+            ctx.beginPath();
+            ctx.arc(x, obj.y + 20 * scale, 25 * scale, Math.PI, 0);
+            ctx.stroke();
+        }
+
+        if (obj.type === "gift") {
+            ctx.fillStyle = "#c83f4d";
+            ctx.fillRect(x - 15 * scale, obj.y - 15 * scale, 30 * scale, 30 * scale);
+            ctx.fillStyle = "#f4d36f";
+            ctx.fillRect(x - 3 * scale, obj.y - 15 * scale, 6 * scale, 30 * scale);
+            ctx.fillRect(x - 15 * scale, obj.y - 3 * scale, 30 * scale, 6 * scale);
+        }
+
+        if (obj.type === "star") {
+            ctx.fillStyle = "#ffe27c";
+            ctx.font = `${30 * scale}px Arial`;
+            ctx.textAlign = "center";
+            ctx.fillText("⭐", x, obj.y);
+        }
+
+        if (obj.y > H * .68 && obj.y < H * .83 && obj.lane === player.lane && !obj.collected) {
+            if (obj.type === "gift" || obj.type === "star") {
+                obj.collected = true;
+
+                if (obj.type === "gift") gifts++;
+                else stars++;
+
+                updateHUD();
+            } else {
+                const safe = (obj.type === "barrier" || obj.type === "snowman")
+                    ? player.jump > 30
+                    : player.sliding;
+
+                if (!safe) {
+                    endGame(false);
+                    return;
+                }
+            }
+        }
+
+        if (obj.y > H + 50 || obj.collected) {
+            objects.splice(i, 1);
+        }
     }
 }
 
 function drawSnow() {
-    ctx.fillStyle="white";
+    ctx.fillStyle = "white";
 
-    snowflakes.forEach(s=>{
-        s.y+=s.speed;
-        s.x+=Math.sin(frame*.01+s.y)*.4;
-
-        if(s.y>H) {
-            s.y=-5;
-            s.x=Math.random()*W;
-        }
-
-        ctx.globalAlpha=.7;
+    for (const flake of snow) {
         ctx.beginPath();
-        ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+        ctx.arc(flake.x, flake.y, flake.size, 0, Math.PI * 2);
         ctx.fill();
-    });
 
-    ctx.globalAlpha=1;
+        flake.y += flake.speed;
+        flake.x += Math.sin(flake.y * .01) * .3;
+
+        if (flake.y > H) {
+            flake.y = -5;
+            flake.x = random(0, W);
+        }
+    }
 }
 
-function addSparkles(x,y) {
-    for(let i=0;i<12;i++) {
+function launchFireworks() {
+    for (let i = 0; i < 140; i++) {
         particles.push({
-            x,y,
-            vx:(Math.random()-.5)*6,
-            vy:(Math.random()-.5)*6,
-            life:30,
-            color:"#ffe66d"
+            x: random(W * .2, W * .8),
+            y: random(H * .1, H * .6),
+            vx: random(-4, 4),
+            vy: random(-5, 3),
+            life: random(40, 90),
+            color: ["#ffdf76", "#ff6680", "#6ee7ff", "#ffffff"][Math.floor(random(0, 4))]
         });
     }
 }
 
 function drawParticles() {
-    particles.forEach(p=>{
-        p.x+=p.vx;
-        p.y+=p.vy;
-        p.vy+=.035;
+    for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += .04;
         p.life--;
 
-        ctx.globalAlpha=Math.max(0,p.life/70);
-        ctx.fillStyle=p.color;
-
+        ctx.fillStyle = p.color;
+        ctx.globalAlpha = Math.max(0, p.life / 90);
         ctx.beginPath();
-        ctx.arc(p.x,p.y,3,0,Math.PI*2);
+        ctx.arc(p.x, p.y, 3, 0, Math.PI * 2);
         ctx.fill();
-    });
+        ctx.globalAlpha = 1;
 
-    ctx.globalAlpha=1;
-    particles=particles.filter(p=>p.life>0);
-}
-
-function launchFireworks() {
-    const colors=["#ffdf70","#ff6b81","#65dcff","#fff","#b58cff"];
-
-    for(let burst=0;burst<12;burst++) {
-        const x=Math.random()*W;
-        const y=Math.random()*H*.55;
-        const color=colors[Math.floor(Math.random()*colors.length)];
-
-        for(let i=0;i<38;i++) {
-            const angle=Math.random()*Math.PI*2;
-            const velocity=Math.random()*5+2;
-
-            particles.push({
-                x,y,
-                vx:Math.cos(angle)*velocity,
-                vy:Math.sin(angle)*velocity,
-                life:80,
-                color
-            });
-        }
+        if (p.life <= 0) particles.splice(i, 1);
     }
-}
-
-function endGame(won) {
-    if(!running) return;
-
-    running=false;
-
-    if(!won) {
-        $("overlay").style.display="flex";
-
-        $("overlay").innerHTML=`
-            <div class="panel">
-                <div style="font-size:65px">❄️💫</div>
-                <h1>TRY AGAIN!</h1>
-                <p>
-                    Fatima ran ${Math.floor(distance)} meters!
-                    <br>
-                    Stars: ${score} | Gifts: ${gifts}
-                    <br><br>
-                    Every challenge makes you stronger!
-                </p>
-                <button class="main-btn" onclick="startGame()">
-                    TRY AGAIN ↻
-                </button>
-            </div>
-        `;
-        return;
-    }
-
-    showRoundReward();
-}
-
-function showRoundReward() {
-    const overlay=$("overlay");
-    overlay.style.display="flex";
-
-    if(currentRound===1) {
-        overlay.innerHTML=`
-            <div class="panel">
-                <div style="font-size:75px">🏆📚✨</div>
-                <h1>DIM CHAMPION!</h1>
-                <p>
-                    FIRST MILESTONE UNLOCKED!
-                    <br><br>
-                    Fatima completed the DIM challenge!
-                    <br>
-                    Her hard work brought her closer
-                    to her dream.
-                    <br><br>
-                    🥇 Golden Achievement Trophy
-                    <br><br>
-                    One dream achieved. Two more to go!
-                </p>
-                <button class="main-btn" onclick="nextRound()">
-                    NEXT ROUND →
-                </button>
-            </div>
-        `;
-    }
-
-    else if(currentRound===2) {
-        overlay.innerHTML=`
-            <div class="panel">
-                <div style="font-size:75px">🦉📜🌟</div>
-                <h1>DUOLINGO STAR!</h1>
-                <p>
-                    SECOND MILESTONE UNLOCKED!
-                    <br><br>
-                    Fatima earned her Duolingo certificate!
-                    <br>
-                    Her dedication opened another door.
-                    <br><br>
-                    🏅 Language Achievement Medal
-                    <br><br>
-                    One final dream is waiting!
-                </p>
-                <button class="main-btn" onclick="nextRound()">
-                    FINAL ROUND →
-                </button>
-            </div>
-        `;
-    }
-
-    else {
-        launchFireworks();
-
-        overlay.innerHTML=`
-            <div class="panel">
-                <div style="font-size:75px">🎓🎆🏆</div>
-                <h1>WELCOME TO ADA!</h1>
-                <p>
-                    THE FINAL DREAM!
-                    <br><br>
-                    <strong style="font-size:21px;color:#ffe28a">
-                        FATIMA'S JOURNEY TO ADA
-                    </strong>
-                    <br><br>
-                    🎓 Information Technology Student
-                    <br>
-                    🏆 Three Milestones Completed
-                    <br>
-                    🎆 A Future Full of Possibilities
-                    <br><br>
-                    <strong style="font-size:21px">
-                        THIS IS ONLY THE BEGINNING!
-                    </strong>
-                </p>
-
-                <button class="main-btn"
-                onclick="window.location.href='about.html'">
-                    DISCOVER MY ABOUT PAGE ✨
-                </button>
-
-                <br>
-
-                <button class="main-btn secondary-btn"
-                onclick="startGame()">
-                    PLAY AGAIN ↻
-                </button>
-            </div>
-        `;
-    }
-}
-
-function nextRound() {
-    currentRound++;
-
-    distance=0;
-    speed=6;
-    frame=0;
-
-    objects=[];
-    trees=[];
-    particles=[];
-
-    player.lane=0;
-    player.xLane=0;
-    player.jump=0;
-    player.jumpVelocity=0;
-    player.sliding=0;
-    player.anim=0;
-
-    updateHUD();
-
-    $("overlay").style.display="none";
-
-    running=true;
-}
-
-function update() {
-    if(!running) return;
-
-    frame++;
-
-    speed=Math.min(6+distance/400,9.5);
-    distance+=speed*.075;
-
-    if(distance>=300) {
-        distance=300;
-        updateHUD();
-        endGame(true);
-        return;
-    }
-
-    if(frame%58===0) addObject();
-
-    if(player.jump>0||player.jumpVelocity>0) {
-        player.jump+=player.jumpVelocity;
-        player.jumpVelocity-=.85;
-
-        if(player.jump<=0) {
-            player.jump=0;
-            player.jumpVelocity=0;
-        }
-    }
-
-    if(player.sliding>0) player.sliding--;
-
-    for(const obj of objects) {
-        obj.depth+=speed*.0019;
-
-        if(
-            obj.depth>.90 &&
-            obj.depth<1.03 &&
-            !obj.collected &&
-            obj.lane===player.lane
-        ) {
-            if(obj.type==="gift"||obj.type==="star") {
-                obj.collected=true;
-
-                if(obj.type==="gift") gifts++;
-                else score+=10;
-
-                addSparkles(W/2,H*.75);
-            } else {
-                let avoided=false;
-
-                if(obj.type==="barrier"||obj.type==="snowman")
-                    avoided=player.jump>45;
-
-                if(obj.type==="arch")
-                    avoided=player.sliding>0;
-
-                if(!avoided) {
-                    endGame(false);
-                    return;
-                }
-
-                obj.collected=true;
-            }
-        }
-    }
-
-    objects=objects.filter(o=>o.depth<1.18&&!o.collected);
-
-    updateHUD();
 }
 
 function render() {
-    ctx.clearRect(0,0,W,H);
+    animationId = requestAnimationFrame(render);
 
     drawBackground();
-    drawScenery();
+    drawTrees();
     drawRoad();
-
-    objects
-        .slice()
-        .sort((a,b)=>a.depth-b.depth)
-        .forEach(drawObject);
-
-    drawPlayer();
-    drawParticles();
     drawSnow();
+    drawParticles();
+
+    if (running) {
+        frame++;
+
+        // Slightly faster than the previous version
+        speed = Math.min(8.5 + distance / 300, 12);
+
+        distance += speed * .055;
+
+        spawnTimer++;
+        if (spawnTimer > 48) {
+            spawnObject();
+            spawnTimer = 0;
+        }
+
+        drawObjects();
+        drawPlayer();
+        updateHUD();
+
+        if (distance >= ROUND_DISTANCE) {
+            endGame(true);
+        }
+    } else {
+        drawPlayer();
+        drawObjects();
+    }
 }
 
-function loop() {
-    update();
-    render();
-    requestAnimationFrame(loop);
-}
-
-function startGame() {
-    currentRound=1;
-    resetGame();
-
-    $("overlay").style.display="none";
-    running=true;
-}
-
-$("startBtn").addEventListener("click",startGame);
-
-createSnow();
-updateHUD();
-loop();
-
+render();
 </script>
+
 </body>
 </html>
