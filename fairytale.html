@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Fatima's Journey | From Dreams to ADA</title>
+<title>Fatima's Snow Rush | The Journey to ADA</title>
 
 <style>
 * {
@@ -18,205 +18,217 @@ body {
     background: #07172b;
     color: white;
     overflow: hidden;
+    touch-action: none;
 }
 
-#game-container {
-    width: 100%;
-    height: 100vh;
+#game {
     position: relative;
+    width: 100vw;
+    height: 100vh;
     overflow: hidden;
-    background: linear-gradient(#102d4c, #07172b);
+    background: linear-gradient(#102d50, #9bc8e4 75%, #e9f8ff);
 }
 
 canvas {
-    display: block;
     width: 100%;
     height: 100%;
+    display: block;
 }
 
-#hud {
+.hud {
     position: absolute;
     top: 18px;
-    left: 50%;
-    transform: translateX(-50%);
+    left: 18px;
+    right: 18px;
     display: flex;
-    gap: 12px;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
     z-index: 5;
-    width: 95%;
-    justify-content: center;
-    flex-wrap: wrap;
+    pointer-events: none;
 }
 
-.hud-box {
-    background: rgba(4, 20, 39, .78);
+.stat {
+    background: rgba(5, 22, 45, .78);
     border: 1px solid rgba(255,255,255,.25);
-    border-radius: 14px;
-    padding: 10px 17px;
-    text-align: center;
-    min-width: 105px;
-    backdrop-filter: blur(8px);
-}
-
-.hud-box small {
-    display: block;
-    color: #b8d8ed;
-    font-size: 10px;
-    letter-spacing: 1px;
-    margin-bottom: 4px;
-}
-
-.hud-box strong {
-    font-size: 17px;
-}
-
-#level-name {
-    position: absolute;
-    top: 105px;
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 5;
-    font-size: 15px;
-    letter-spacing: 2px;
-    text-align: center;
+    border-radius: 15px;
+    padding: 10px 13px;
     font-weight: bold;
-    text-shadow: 0 2px 8px #000;
-    width: 90%;
+    font-size: 14px;
+    backdrop-filter: blur(8px);
+    white-space: nowrap;
 }
 
 #overlay {
     position: absolute;
     inset: 0;
-    background: rgba(3, 13, 29, .82);
+    z-index: 10;
     display: flex;
     justify-content: center;
     align-items: center;
-    z-index: 10;
+    background: rgba(3, 16, 35, .72);
     padding: 20px;
-    backdrop-filter: blur(7px);
+    overflow-y: auto;
 }
 
 .panel {
-    width: min(490px, 95%);
-    background: linear-gradient(145deg, #153b59, #0b2039);
-    border: 1px solid rgba(255,255,255,.3);
-    border-radius: 25px;
-    padding: 32px 25px;
+    width: min(450px, 94vw);
+    padding: 30px 24px;
     text-align: center;
-    box-shadow: 0 20px 70px rgba(0,0,0,.5);
+    border-radius: 25px;
+    background: linear-gradient(145deg, #14375b, #071a32);
+    border: 2px solid rgba(255,255,255,.3);
+    box-shadow: 0 20px 70px #0008;
+    animation: appear .7s ease;
+    margin: auto;
+}
+
+@keyframes appear {
+    from {
+        transform: scale(.75) translateY(30px);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1) translateY(0);
+        opacity: 1;
+    }
 }
 
 .panel h1 {
-    font-size: clamp(27px, 6vw, 40px);
-    color: #ffe5a5;
-    margin-bottom: 13px;
+    font-size: clamp(29px, 7vw, 44px);
+    margin: 12px 0;
+    color: #fff;
+    text-shadow: 0 0 20px #75d8ff;
 }
 
 .panel p {
-    color: #d6e8f5;
+    color: #d5eaff;
     line-height: 1.7;
+    margin-bottom: 20px;
     font-size: 14px;
-    margin: 12px 0 22px;
 }
 
-.panel .emoji {
-    font-size: 55px;
-    margin-bottom: 15px;
-}
-
-button {
+.main-btn {
     border: none;
-    cursor: pointer;
-    font-weight: bold;
-    font-size: 15px;
     border-radius: 30px;
-    padding: 13px 28px;
-    background: linear-gradient(135deg, #f5d889, #e9a94c);
-    color: #142b3e;
+    padding: 14px 27px;
+    background: linear-gradient(90deg, #42c9ff, #7b9dff);
+    color: #06203d;
+    font-weight: 900;
+    font-size: 15px;
+    cursor: pointer;
+    box-shadow: 0 6px 25px #42c9ff55;
     transition: .2s;
 }
 
-button:hover {
-    transform: scale(1.05);
+.main-btn:hover {
+    transform: scale(1.06);
 }
 
-#mobile-controls {
+.secondary-btn {
+    background: linear-gradient(90deg, #f5d889, #e9a94c);
+    margin-top: 10px;
+}
+
+.controls {
     position: absolute;
     bottom: 22px;
     left: 0;
-    width: 100%;
+    right: 0;
     display: flex;
-    justify-content: space-between;
-    padding: 0 22px;
+    justify-content: center;
+    gap: 15px;
     z-index: 6;
-    pointer-events: none;
-}
-
-.control-group {
-    display: flex;
-    gap: 10px;
 }
 
 .control-btn {
-    pointer-events: auto;
-    width: 54px;
-    height: 54px;
-    padding: 0;
-    border-radius: 50%;
-    background: rgba(255,255,255,.2);
+    width: 62px;
+    height: 62px;
+    border-radius: 20px;
+    border: 1px solid #ffffff77;
+    background: #0a254bbd;
     color: white;
-    border: 1px solid rgba(255,255,255,.5);
-    font-size: 21px;
-    backdrop-filter: blur(6px);
+    font-size: 25px;
+    font-weight: bold;
+    backdrop-filter: blur(8px);
+    cursor: pointer;
+    user-select: none;
     touch-action: none;
 }
 
-#progress-wrap {
+.control-btn:active {
+    background: #42bfff;
+    transform: scale(.94);
+}
+
+#progress {
     position: absolute;
-    bottom: 10px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: min(320px, 55%);
+    top: 68px;
+    left: 18px;
+    right: 18px;
     height: 7px;
-    background: rgba(255,255,255,.2);
-    border-radius: 10px;
+    background: #ffffff55;
+    border-radius: 20px;
     z-index: 5;
     overflow: hidden;
 }
 
-#progress {
-    height: 100%;
+#progressFill {
     width: 0%;
-    background: linear-gradient(90deg, #f5d889, #ffffff);
-    border-radius: 10px;
+    height: 100%;
+    background: linear-gradient(90deg, #53dfff, #fff);
+    border-radius: 20px;
 }
 
-.hidden {
-    display: none !important;
+#hint {
+    position: absolute;
+    top: 90px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    color: white;
+    font-size: 12px;
+    text-shadow: 0 2px 5px #000;
+    pointer-events: none;
 }
 
 @media (max-width: 600px) {
-    .hud-box {
-        min-width: 85px;
-        padding: 8px 10px;
+    .hud {
+        left: 8px;
+        right: 8px;
+        top: 12px;
+        gap: 5px;
     }
 
-    .hud-box strong {
-        font-size: 14px;
+    .stat {
+        padding: 8px 7px;
+        font-size: 11px;
     }
 
-    #level-name {
-        top: 92px;
-        font-size: 12px;
+    #progress {
+        top: 58px;
+        left: 10px;
+        right: 10px;
     }
 
-    #mobile-controls {
-        bottom: 28px;
-        padding: 0 12px;
+    #hint {
+        top: 77px;
+        font-size: 11px;
+    }
+
+    .controls {
+        bottom: 15px;
+        gap: 9px;
     }
 
     .control-btn {
-        width: 48px;
-        height: 48px;
+        width: 53px;
+        height: 53px;
+        border-radius: 16px;
+    }
+
+    .panel {
+        padding: 24px 17px;
     }
 }
 </style>
@@ -224,646 +236,192 @@ button:hover {
 
 <body>
 
-<div id="game-container">
-    <canvas id="game"></canvas>
+<div id="game">
 
-    <div id="hud">
-        <div class="hud-box">
-            <small>LEVEL</small>
-            <strong id="level">1 / 3</strong>
-        </div>
-        <div class="hud-box">
-            <small>DISTANCE</small>
-            <strong id="distance">0 m</strong>
-        </div>
-        <div class="hud-box">
-            <small>STARS</small>
-            <strong id="stars">0 ⭐</strong>
-        </div>
+    <canvas id="canvas"></canvas>
+
+    <div class="hud">
+        <div class="stat">🏁 <span id="round">1</span>/3</div>
+        <div class="stat">⭐ <span id="score">0</span></div>
+        <div class="stat">🎁 <span id="gifts">0</span></div>
+        <div class="stat">📍 <span id="distance">0</span> m</div>
     </div>
 
-    <div id="level-name">LEVEL 1 — THE DIM CHALLENGE</div>
-
-    <div id="progress-wrap">
-        <div id="progress"></div>
+    <div id="progress">
+        <div id="progressFill"></div>
     </div>
 
-    <div id="mobile-controls">
-        <div class="control-group">
-            <button class="control-btn" id="left">◀</button>
-            <button class="control-btn" id="right">▶</button>
-        </div>
-        <div class="control-group">
-            <button class="control-btn" id="jump">⬆</button>
-            <button class="control-btn" id="slide">⬇</button>
-        </div>
+    <div id="hint">← → Move &nbsp; | &nbsp; ↑ Jump &nbsp; | &nbsp; ↓ Slide</div>
+
+    <div class="controls">
+        <button class="control-btn" id="left">←</button>
+        <button class="control-btn" id="jump">↑</button>
+        <button class="control-btn" id="slide">↓</button>
+        <button class="control-btn" id="right">→</button>
     </div>
 
     <div id="overlay">
-        <div class="panel" id="panel">
-            <div class="emoji">❄️</div>
-            <h1>Fatima's Journey</h1>
+        <div class="panel">
+            <div style="font-size:55px">❄️🏃‍♀️🎄</div>
+            <h1>FATIMA'S SNOW RUSH</h1>
             <p>
-                Every dream begins with a step.<br>
-                Every achievement begins with believing.<br><br>
-                Are you ready to follow Fatima's journey
-                from the DIM exam to ADA University?
+                Every great achievement starts with a journey!
+
+                <br><br>
+
+                Complete three exciting rounds:
+                <br>
+                🏆 Round 1 — DIM Achievement
+                <br>
+                🦉 Round 2 — Duolingo Certificate
+                <br>
+                🎓 Round 3 — ADA University
+
+                <br><br>
+
+                Collect stars and gifts, avoid obstacles
+                and reach 1000 meters in every round!
             </p>
-            <button onclick="startGame()">START ADVENTURE</button>
+            <button class="main-btn" id="startBtn">START ADVENTURE ▶</button>
         </div>
     </div>
+
 </div>
 
 <script>
-const canvas = document.getElementById("game");
+const canvas = document.getElementById("canvas");
 const ctx = canvas.getContext("2d");
 
-const overlay = document.getElementById("overlay");
-const panel = document.getElementById("panel");
-
 let W, H;
-let running = false;
-let level = 0;
-let distance = 0;
-let stars = 0;
-let speed = 5;
-let roadOffset = 0;
-let spawnTimer = 0;
-let objects = [];
-let particles = [];
-let milestoneTimer = 0;
-let milestoneText = "";
-let lastTime = 0;
-
-const LEVEL_LENGTH = 700;
-
-const levels = [
-    {
-        name: "LEVEL 1 — THE DIM CHALLENGE",
-        title: "The DIM Challenge",
-        description: "A big dream starts with determination. Collect knowledge stars and complete your exam journey!",
-        successTitle: "DIM EXAM COMPLETED!",
-        successText: "A high result and a dream worth celebrating. Fatima has completed her DIM challenge!",
-        emoji: "📚",
-        colors: ["#1b4264", "#102943", "#263d54"],
-        object: "📖"
-    },
-    {
-        name: "LEVEL 2 — THE DUOLINGO QUEST",
-        title: "The Duolingo Quest",
-        description: "Welcome to the language world! Collect green stars and keep moving towards your next achievement.",
-        successTitle: "DUOLINGO ACHIEVEMENT!",
-        successText: "Another milestone unlocked! Learning languages opens doors to new opportunities.",
-        emoji: "🦉",
-        colors: ["#237a68", "#125044", "#173d45"],
-        object: "🟢"
-    },
-    {
-        name: "LEVEL 3 — THE ADA DREAM",
-        title: "The ADA Dream",
-        description: "The final journey! Follow the snowy road towards the university and collect your final stars.",
-        successTitle: "WELCOME TO ADA UNIVERSITY!",
-        successText: "Fatima's dream became reality. She is now an Information Technology student at ADA University!",
-        emoji: "🎓",
-        colors: ["#1c4265", "#102b48", "#263e5b"],
-        object: "🎓"
-    }
-];
-
-const player = {
-    lane: 1,
-    y: 0,
-    jump: 0,
-    sliding: false,
-    slideTimer: 0,
-    color: "#f4c7a1"
-};
 
 function resize() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    canvas.width = window.innerWidth * dpr;
+    canvas.height = window.innerHeight * dpr;
+
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
     W = window.innerWidth;
     H = window.innerHeight;
-    canvas.width = W * dpr;
-    canvas.height = H * dpr;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 }
+
 window.addEventListener("resize", resize);
 resize();
 
-function laneX(lane, y) {
-    const horizon = H * 0.35;
-    const bottomWidth = W * 0.88;
-    const topWidth = W * 0.12;
-    const progress = Math.max(0, Math.min(1, (y - horizon) / (H - horizon)));
-    const roadWidth = topWidth + (bottomWidth - topWidth) * progress;
-    const center = W / 2;
-    return center + (lane - 1) * roadWidth / 3;
+const $ = id => document.getElementById(id);
+
+let running = false;
+let finished = false;
+
+let currentRound = 1;
+let score = 0;
+let gifts = 0;
+let distance = 0;
+let speed = 6;
+let frame = 0;
+
+let objects = [];
+let particles = [];
+let snowflakes = [];
+let trees = [];
+
+const player = {
+    lane: 0,
+    xLane: 0,
+    jump: 0,
+    jumpVelocity: 0,
+    sliding: 0,
+    anim: 0
+};
+
+const lanes = [-1, 0, 1];
+
+function laneX(lane, depth) {
+    const roadCenter = W / 2;
+    const roadWidth = Math.min(W * .9, 720);
+    const perspective = .35 + depth * .65;
+
+    return roadCenter + lane * roadWidth * .25 * perspective;
 }
 
-function drawBackground() {
-    const data = levels[level];
-
-    const gradient = ctx.createLinearGradient(0, 0, 0, H);
-    gradient.addColorStop(0, data.colors[0]);
-    gradient.addColorStop(0.55, data.colors[1]);
-    gradient.addColorStop(1, data.colors[2]);
-
-    ctx.fillStyle = gradient;
-    ctx.fillRect(0, 0, W, H);
-
-    // Stars in the sky
-    for (let i = 0; i < 55; i++) {
-        const x = (i * 137.5) % W;
-        const y = (i * 71.3) % (H * .36);
-        ctx.fillStyle = "rgba(255,255,255,.7)";
-        ctx.beginPath();
-        ctx.arc(x, y, (i % 3) * .5 + 1, 0, Math.PI * 2);
-        ctx.fill();
-    }
-
-    // Decorative scenery
-    if (level === 0) {
-        drawBuilding(W * .08, H * .25, 75, 130, "#526b83");
-        drawBuilding(W * .82, H * .24, 85, 140, "#405b77");
-    } else if (level === 1) {
-        drawHill(W * .1, H * .4, 170, "#1b665a");
-        drawHill(W * .88, H * .39, 190, "#205f54");
-        drawCloud(W * .25, H * .18);
-        drawCloud(W * .76, H * .15);
-    } else {
-        drawTree(W * .08, H * .37, 1.1);
-        drawTree(W * .9, H * .36, 1.2);
-        drawTree(W * .18, H * .29, .65);
-        drawTree(W * .82, H * .29, .7);
-        drawBuilding(W * .37, H * .17, 110, 95, "#d7e5ed");
-        ctx.fillStyle = "#f6d58c";
-        ctx.font = "bold 20px Arial";
-        ctx.textAlign = "center";
-        ctx.fillText("ADA UNIVERSITY", W / 2, H * .29);
-    }
-
-    // Road
-    const horizon = H * .35;
-    ctx.fillStyle = "#293c50";
-    ctx.beginPath();
-    ctx.moveTo(W / 2 - W * .06, horizon);
-    ctx.lineTo(W / 2 + W * .06, horizon);
-    ctx.lineTo(W * .96, H);
-    ctx.lineTo(W * .04, H);
-    ctx.closePath();
-    ctx.fill();
-
-    // Road edges
-    ctx.strokeStyle = "rgba(255,255,255,.7)";
-    ctx.lineWidth = 3;
-    ctx.beginPath();
-    ctx.moveTo(W / 2 - W * .06, horizon);
-    ctx.lineTo(W * .04, H);
-    ctx.moveTo(W / 2 + W * .06, horizon);
-    ctx.lineTo(W * .96, H);
-    ctx.stroke();
-
-    // Lane markings
-    roadOffset += speed * .7;
-    for (let lane = 1; lane <= 2; lane++) {
-        for (let i = 0; i < 10; i++) {
-            let y = horizon + ((i * 90 + roadOffset) % (H - horizon));
-            let x = laneX(lane - .5, y);
-            let size = 2 + (y / H) * 4;
-            ctx.fillStyle = "rgba(255,255,255,.55)";
-            ctx.fillRect(x - size / 2, y, size, 18 * (y / H));
-        }
-    }
-
-    // Snow
-    if (level === 0 || level === 2) {
-        drawSnow();
-    }
+function roadY(depth) {
+    return H * .40 + depth * H * .68;
 }
 
-function drawBuilding(x, y, w, h, color) {
-    ctx.fillStyle = color;
-    ctx.fillRect(x - w / 2, y, w, h);
+function addObject() {
+    const lane = lanes[Math.floor(Math.random() * 3)];
+    const typeRoll = Math.random();
 
-    ctx.fillStyle = "#ffe4a0";
-    for (let i = 0; i < 3; i++) {
-        for (let j = 0; j < 3; j++) {
-            ctx.fillRect(x - w / 2 + 12 + j * 21, y + 15 + i * 29, 9, 13);
-        }
-    }
-}
+    let type = "barrier";
 
-function drawHill(x, y, r, color) {
-    ctx.fillStyle = color;
-    ctx.beginPath();
-    ctx.arc(x, y, r, Math.PI, 0);
-    ctx.fill();
-}
-
-function drawCloud(x, y) {
-    ctx.fillStyle = "rgba(255,255,255,.8)";
-    ctx.beginPath();
-    ctx.arc(x, y, 19, 0, Math.PI * 2);
-    ctx.arc(x + 22, y - 8, 25, 0, Math.PI * 2);
-    ctx.arc(x + 48, y, 19, 0, Math.PI * 2);
-    ctx.fill();
-}
-
-function drawTree(x, y, scale) {
-    ctx.save();
-    ctx.translate(x, y);
-    ctx.scale(scale, scale);
-
-    ctx.fillStyle = "#563f32";
-    ctx.fillRect(-6, 0, 12, 30);
-
-    for (let i = 0; i < 3; i++) {
-        ctx.fillStyle = i % 2 ? "#1b654e" : "#28785b";
-        ctx.beginPath();
-        ctx.moveTo(0, -65 + i * 23);
-        ctx.lineTo(-30 + i * 5, -15 + i * 22);
-        ctx.lineTo(30 - i * 5, -15 + i * 22);
-        ctx.closePath();
-        ctx.fill();
-    }
-
-    ctx.restore();
-}
-
-function drawSnow() {
-    ctx.fillStyle = "rgba(255,255,255,.8)";
-    for (let i = 0; i < 60; i++) {
-        const x = (i * 83 + performance.now() * .025) % W;
-        const y = (i * 47 + performance.now() * .045) % H;
-        ctx.beginPath();
-        ctx.arc(x, y, 1 + (i % 3), 0, Math.PI * 2);
-        ctx.fill();
-    }
-}
-
-function drawPlayer() {
-    const x = laneX(player.lane, H * .83);
-    const baseY = H * .83 - player.jump;
-    const size = Math.min(W, H) * .075;
-
-    ctx.save();
-    ctx.translate(x, baseY);
-
-    // Shadow
-    ctx.fillStyle = "rgba(0,0,0,.3)";
-    ctx.beginPath();
-    ctx.ellipse(0, size * .72, size * .48, size * .13, 0, 0, Math.PI * 2);
-    ctx.fill();
-
-    if (player.sliding) {
-        ctx.rotate(-.15);
-        ctx.fillStyle = "#e9c5a9";
-        ctx.beginPath();
-        ctx.arc(10, 0, size * .25, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.fillStyle = "#d84e5b";
-        ctx.fillRect(-size * .5, -size * .05, size * .8, size * .35);
-        ctx.restore();
-        return;
-    }
-
-    // Legs
-    ctx.strokeStyle = "#253c58";
-    ctx.lineWidth = size * .16;
-    ctx.lineCap = "round";
-    ctx.beginPath();
-    ctx.moveTo(-size * .13, size * .25);
-    ctx.lineTo(-size * .23, size * .65);
-    ctx.moveTo(size * .13, size * .25);
-    ctx.lineTo(size * .23, size * .65);
-    ctx.stroke();
-
-    // Body
-    ctx.fillStyle = "#d84e5b";
-    ctx.beginPath();
-    ctx.roundRect(-size * .32, -size * .12, size * .64, size * .48, 12);
-    ctx.fill();
-
-    // Scarf
-    ctx.fillStyle = "#f4d88e";
-    ctx.fillRect(-size * .3, -size * .05, size * .6, size * .09);
-
-    // Head
-    ctx.fillStyle = player.color;
-    ctx.beginPath();
-    ctx.arc(0, -size * .35, size * .24, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Hair
-    ctx.fillStyle = "#3b2925";
-    ctx.beginPath();
-    ctx.arc(-size * .04, -size * .48, size * .22, Math.PI, Math.PI * 2);
-    ctx.fill();
-
-    // Eyes
-    ctx.fillStyle = "#172638";
-    ctx.beginPath();
-    ctx.arc(-size * .08, -size * .34, 2, 0, Math.PI * 2);
-    ctx.arc(size * .08, -size * .34, 2, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Arms
-    ctx.strokeStyle = "#e9c5a9";
-    ctx.lineWidth = size * .1;
-    ctx.beginPath();
-    ctx.moveTo(-size * .3, 0);
-    ctx.lineTo(-size * .48, size * .22);
-    ctx.moveTo(size * .3, 0);
-    ctx.lineTo(size * .48, size * .22);
-    ctx.stroke();
-
-    ctx.restore();
-}
-
-function drawObjects() {
-    objects.forEach(obj => {
-        const y = obj.y;
-        const x = laneX(obj.lane, y);
-        const scale = .35 + (y / H) * .85;
-        const size = 35 * scale;
-
-        ctx.font = `${size}px Arial`;
-        ctx.textAlign = "center";
-        ctx.textBaseline = "middle";
-
-        if (obj.type === "star") {
-            ctx.shadowColor = "#ffe28a";
-            ctx.shadowBlur = 18;
-            ctx.fillText("⭐", x, y);
-            ctx.shadowBlur = 0;
-        } else if (obj.type === "obstacle") {
-            const emojis = ["🪵", "📦", "🚧"];
-            ctx.fillText(emojis[obj.variant], x, y);
-        } else if (obj.type === "barrier") {
-            ctx.fillText("🌲", x, y);
-        }
-    });
-}
-
-function spawnObject() {
-    const lane = Math.floor(Math.random() * 3);
-    const roll = Math.random();
-
-    let type;
-    if (roll < .48) {
-        type = "star";
-    } else if (roll < .88) {
-        type = "obstacle";
-    } else {
-        type = "barrier";
-    }
+    if (typeRoll < .35) type = "gift";
+    else if (typeRoll < .52) type = "star";
+    else if (typeRoll < .72) type = "barrier";
+    else if (typeRoll < .86) type = "snowman";
+    else type = "arch";
 
     objects.push({
         lane,
-        y: H * .37,
+        depth: 0,
         type,
-        variant: Math.floor(Math.random() * 3),
-        checked: false
+        collected: false
     });
 }
 
-function updateObjects() {
-    for (let i = objects.length - 1; i >= 0; i--) {
-        const obj = objects[i];
-        obj.y += speed * (0.65 + obj.y / H * .55);
+function resetGame() {
+    score = 0;
+    gifts = 0;
+    distance = 0;
+    speed = 6;
+    frame = 0;
 
-        if (obj.y > H * .81 && obj.y < H * .91 && !obj.checked) {
-            obj.checked = true;
+    objects = [];
+    particles = [];
+    trees = [];
 
-            if (obj.lane === player.lane) {
-                if (obj.type === "star") {
-                    stars++;
-                    showFloatingText("+1 ⭐");
-                } else {
-                    if (player.jump < 35 && !player.sliding) {
-                        endGame();
-                        return;
-                    }
-                }
-            }
-        }
+    player.lane = 0;
+    player.xLane = 0;
+    player.jump = 0;
+    player.jumpVelocity = 0;
+    player.sliding = 0;
+    player.anim = 0;
 
-        if (obj.y > H + 60) {
-            objects.splice(i, 1);
-        }
-    }
-}
+    finished = false;
 
-function showFloatingText(text) {
-    milestoneText = text;
-    milestoneTimer = 35;
-}
-
-function drawFloatingText() {
-    if (milestoneTimer > 0) {
-        ctx.fillStyle = "#ffe7a8";
-        ctx.font = "bold 25px Arial";
-        ctx.textAlign = "center";
-        ctx.fillText(milestoneText, W / 2, H * .48);
-        milestoneTimer--;
-    }
+    updateHUD();
 }
 
 function updateHUD() {
-    document.getElementById("level").textContent = `${level + 1} / 3`;
-    document.getElementById("distance").textContent = `${Math.floor(distance)} m`;
-    document.getElementById("stars").textContent = `${stars} ⭐`;
-    document.getElementById("level-name").textContent = levels[level].name;
-    document.getElementById("progress").style.width =
-        `${Math.min(100, distance / LEVEL_LENGTH * 100)}%`;
-}
+    $("round").textContent = currentRound;
+    $("score").textContent = score;
+    $("gifts").textContent = gifts;
+    $("distance").textContent = Math.floor(distance);
 
-function draw() {
-    drawBackground();
-    drawObjects();
-    drawPlayer();
-    drawFloatingText();
-}
-
-function update(delta) {
-    if (!running) return;
-
-    const frameScale = Math.min(delta / 16.67, 2);
-
-    distance += .8 * frameScale;
-    speed = Math.min(8, 5 + distance / 500);
-
-    spawnTimer += frameScale;
-    if (spawnTimer > 48) {
-        spawnObject();
-        spawnTimer = 0;
-    }
-
-    if (player.jump > 0) {
-        player.jump = Math.max(0, player.jump - 7 * frameScale);
-    }
-
-    if (player.slideTimer > 0) {
-        player.slideTimer -= frameScale;
-        if (player.slideTimer <= 0) player.sliding = false;
-    }
-
-    updateObjects();
-    updateHUD();
-
-    if (distance >= LEVEL_LENGTH) {
-        completeLevel();
-    }
-}
-
-function gameLoop(time) {
-    const delta = time - lastTime || 16.67;
-    lastTime = time;
-
-    update(delta);
-    draw();
-
-    requestAnimationFrame(gameLoop);
-}
-requestAnimationFrame(gameLoop);
-
-function startGame() {
-    level = 0;
-    distance = 0;
-    stars = 0;
-    speed = 5;
-    objects = [];
-    spawnTimer = 0;
-    player.lane = 1;
-    player.jump = 0;
-    player.sliding = false;
-
-    overlay.classList.add("hidden");
-    running = true;
-    lastTime = performance.now();
-}
-
-function completeLevel() {
-    running = false;
-
-    const data = levels[level];
-
-    panel.innerHTML = `
-        <div class="emoji">${data.emoji}</div>
-        <h1>${data.successTitle}</h1>
-        <p>${data.successText}</p>
-        <p><strong>Stars collected: ${stars} ⭐</strong></p>
-        <button onclick="nextLevel()">
-            ${level === 2 ? "SEE FINAL ACHIEVEMENT" : "CONTINUE JOURNEY"}
-        </button>
-    `;
-
-    overlay.classList.remove("hidden");
-}
-
-function nextLevel() {
-    if (level < 2) {
-        level++;
-        distance = 0;
-        speed = 5;
-        objects = [];
-        spawnTimer = 0;
-        player.lane = 1;
-        player.jump = 0;
-        player.sliding = false;
-
-        panel.innerHTML = `
-            <div class="emoji">${levels[level].emoji}</div>
-            <h1>${levels[level].title}</h1>
-            <p>${levels[level].description}</p>
-            <button onclick="beginNextLevel()">ENTER LEVEL ${level + 1}</button>
-        `;
-    } else {
-        showFinal();
-    }
-}
-
-function beginNextLevel() {
-    overlay.classList.add("hidden");
-    running = true;
-    lastTime = performance.now();
-}
-
-function showFinal() {
-    panel.innerHTML = `
-        <div class="emoji">🎓✨</div>
-        <h1>THE DREAM CAME TRUE!</h1>
-        <p>
-            <strong>Fatima's Achievement Wall</strong><br><br>
-            📚 DIM — High result achieved<br>
-            🦉 Duolingo — Language learning milestone<br>
-            🎓 ADA University — Accepted!<br><br>
-            From an ambitious student to an
-            Information Technology student at ADA.<br><br>
-            <strong style="color:#ffe5a5;font-size:19px">
-                This is only the beginning!
-            </strong>
-        </p>
-        <button onclick="window.location.href='about.html'">
-            EXPLORE MY ABOUT PAGE
-        </button>
-        <br><br>
-        <button onclick="startGame()" style="background:#dcecf5">
-            PLAY AGAIN
-        </button>
-    `;
-    overlay.classList.remove("hidden");
-}
-
-function endGame() {
-    running = false;
-
-    panel.innerHTML = `
-        <div class="emoji">❄️</div>
-        <h1>TRY AGAIN!</h1>
-        <p>
-            Every journey has challenges.<br>
-            Keep going — your dreams are waiting!
-        </p>
-        <button onclick="restartLevel()">TRY AGAIN</button>
-    `;
-
-    overlay.classList.remove("hidden");
-}
-
-function restartLevel() {
-    distance = 0;
-    objects = [];
-    spawnTimer = 0;
-    speed = 5;
-    player.lane = 1;
-    player.jump = 0;
-    player.sliding = false;
-
-    overlay.classList.add("hidden");
-    running = true;
-    lastTime = performance.now();
+    $("progressFill").style.width =
+        Math.min(distance / 1000 * 100, 100) + "%";
 }
 
 function moveLeft() {
-    if (running) player.lane = Math.max(0, player.lane - 1);
+    if (!running) return;
+    player.lane = Math.max(-1, player.lane - 1);
 }
 
 function moveRight() {
-    if (running) player.lane = Math.min(2, player.lane + 1);
+    if (!running) return;
+    player.lane = Math.min(1, player.lane + 1);
 }
 
 function jump() {
-    if (running && player.jump === 0 && !player.sliding) {
-        player.jump = 105;
-    }
+    if (!running || player.jump > 0 || player.jumpVelocity > 0) return;
+    if (player.sliding > 0) return;
+
+    player.jumpVelocity = 15;
 }
 
 function slide() {
-    if (running && player.jump === 0) {
-        player.sliding = true;
-        player.slideTimer = 35;
-    }
+    if (!running || player.jump > 0) return;
+    player.sliding = 38;
 }
 
 document.addEventListener("keydown", e => {
@@ -873,23 +431,37 @@ document.addEventListener("keydown", e => {
 
     if (e.key === "ArrowLeft" || e.key.toLowerCase() === "a") moveLeft();
     if (e.key === "ArrowRight" || e.key.toLowerCase() === "d") moveRight();
-    if (e.key === "ArrowUp" || e.key.toLowerCase() === "w" || e.key === " ") jump();
+
+    if (
+        e.key === "ArrowUp" ||
+        e.key.toLowerCase() === "w" ||
+        e.key === " "
+    ) jump();
+
     if (e.key === "ArrowDown" || e.key.toLowerCase() === "s") slide();
 });
 
-document.getElementById("left").addEventListener("pointerdown", moveLeft);
-document.getElementById("right").addEventListener("pointerdown", moveRight);
-document.getElementById("jump").addEventListener("pointerdown", jump);
-document.getElementById("slide").addEventListener("pointerdown", slide);
+function bindButton(id, action) {
+    const el = $(id);
 
-// Swipe controls for mobile
+    el.addEventListener("pointerdown", e => {
+        e.preventDefault();
+        action();
+    });
+}
+
+bindButton("left", moveLeft);
+bindButton("right", moveRight);
+bindButton("jump", jump);
+bindButton("slide", slide);
+
 let touchStartX = 0;
 let touchStartY = 0;
 
 canvas.addEventListener("touchstart", e => {
     touchStartX = e.changedTouches[0].clientX;
     touchStartY = e.changedTouches[0].clientY;
-}, {passive: true});
+}, { passive: true });
 
 canvas.addEventListener("touchend", e => {
     if (!running) return;
@@ -904,10 +476,749 @@ canvas.addEventListener("touchend", e => {
         if (dy < -25) jump();
         if (dy > 25) slide();
     }
-}, {passive: true});
+}, { passive: true });
 
+function drawBackground() {
+    const sky = ctx.createLinearGradient(0, 0, 0, H);
+
+    sky.addColorStop(0, "#102d50");
+    sky.addColorStop(.55, "#8ab9da");
+    sky.addColorStop(1, "#e8f8ff");
+
+    ctx.fillStyle = sky;
+    ctx.fillRect(0, 0, W, H);
+
+    // Moon
+    ctx.fillStyle = "#fff4cc";
+    ctx.beginPath();
+    ctx.arc(W * .78, H * .15, 34, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Distant mountains
+    ctx.fillStyle = "#d6edfa";
+    ctx.beginPath();
+    ctx.moveTo(0, H * .43);
+
+    for (let x = 0; x <= W; x += 70) {
+        ctx.lineTo(x, H * (.27 + Math.sin(x * .015) * .08));
+    }
+
+    ctx.lineTo(W, H);
+    ctx.lineTo(0, H);
+    ctx.fill();
+
+    // City buildings
+    for (let i = 0; i < 12; i++) {
+        let x = i * W / 10;
+        let height = 65 + (i * 37 % 100);
+
+        ctx.fillStyle = i % 2 ? "#315779" : "#426a8c";
+        ctx.fillRect(x, H * .40 - height, W / 14, height);
+
+        for (
+            let wy = H * .40 - height + 12;
+            wy < H * .40 - 10;
+            wy += 22
+        ) {
+            ctx.fillStyle = "#ffe8a5";
+            ctx.fillRect(x + 10, wy, 7, 9);
+            ctx.fillRect(x + 26, wy, 7, 9);
+        }
+    }
+}
+
+function drawRoad() {
+    const top = H * .40;
+    const bottom = H * 1.1;
+
+    ctx.fillStyle = "#d9effa";
+
+    ctx.beginPath();
+    ctx.moveTo(W * .35, top);
+    ctx.lineTo(W * .65, top);
+    ctx.lineTo(W * 1.05, bottom);
+    ctx.lineTo(-W * .05, bottom);
+    ctx.closePath();
+    ctx.fill();
+
+    // Three road lanes
+    for (let i = 0; i < 3; i++) {
+        const leftTop = W * (.35 + i * .10);
+        const rightTop = W * (.45 + i * .10);
+        const leftBottom = W * (-.05 + i * .366);
+        const rightBottom = W * (.316 + i * .366);
+
+        ctx.fillStyle = i % 2 === 0 ? "#b5d5e8" : "#c5e1f0";
+
+        ctx.beginPath();
+        ctx.moveTo(leftTop, top);
+        ctx.lineTo(rightTop, top);
+        ctx.lineTo(rightBottom, bottom);
+        ctx.lineTo(leftBottom, bottom);
+        ctx.closePath();
+        ctx.fill();
+    }
+
+    // Lane markings
+    const shift = (frame * speed * .7) % 65;
+
+    ctx.strokeStyle = "#ffffffaa";
+    ctx.lineWidth = 3;
+
+    for (let lane = 1; lane <= 2; lane++) {
+        for (let i = -1; i < 15; i++) {
+            let y = top + ((i * 65 + shift) % (H * .7));
+            let depth = (y - top) / (H * .7);
+
+            let x = W / 2 +
+                (lane - 1.5) * W * .1 * (.35 + depth * .65);
+
+            ctx.beginPath();
+            ctx.moveTo(x, y);
+            ctx.lineTo(x, y + 12 + depth * 25);
+            ctx.stroke();
+        }
+    }
+}
+
+function drawTree(x, y, scale) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(scale, scale);
+
+    ctx.fillStyle = "#704b38";
+    ctx.fillRect(-5, 0, 10, 30);
+
+    for (let i = 0; i < 3; i++) {
+        ctx.fillStyle = ["#174b42", "#20634e", "#2b7858"][i];
+
+        ctx.beginPath();
+        ctx.moveTo(0, -75 + i * 25);
+        ctx.lineTo(-28 + i * 6, -15 + i * 20);
+        ctx.lineTo(28 - i * 6, -15 + i * 20);
+        ctx.closePath();
+        ctx.fill();
+    }
+
+    ctx.restore();
+}
+
+function drawScenery() {
+    if (running && frame % 18 === 0) {
+        trees.push({
+            side: Math.random() > .5 ? -1 : 1,
+            depth: 0
+        });
+    }
+
+    trees.forEach(t => {
+        t.depth += .012 * speed / 6;
+
+        const perspective = .3 + t.depth * 1.5;
+        const x = W / 2 + t.side * (W * .28 + t.depth * W * .40);
+        const y = H * .39 + t.depth * H * .72;
+
+        drawTree(x, y, perspective * .8);
+    });
+
+    trees = trees.filter(t => t.depth < 1.3);
+}
+
+function drawPlayer() {
+    const targetX = laneX(player.lane, 1);
+
+    player.xLane += (targetX - player.xLane) * .23;
+
+    const x = player.xLane;
+    const groundY = H * .82;
+    const y = groundY - player.jump;
+
+    if (running) player.anim += .23;
+
+    ctx.fillStyle = "#31536c55";
+    ctx.beginPath();
+    ctx.ellipse(x, groundY + 10, 28, 9, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.save();
+    ctx.translate(x, y);
+
+    if (player.sliding > 0) {
+        ctx.rotate(-.15);
+
+        ctx.fillStyle = "#e54b4b";
+        ctx.fillRect(-24, -22, 48, 24);
+
+        ctx.fillStyle = "#f0c39b";
+        ctx.beginPath();
+        ctx.arc(25, -19, 14, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = "#253f60";
+        ctx.fillRect(-28, 0, 27, 9);
+        ctx.fillRect(5, 0, 27, 9);
+    } else {
+        const legMove = Math.sin(player.anim) * 11;
+        const armMove = Math.cos(player.anim) * 10;
+
+        // Legs
+        ctx.strokeStyle = "#263e65";
+        ctx.lineWidth = 10;
+        ctx.lineCap = "round";
+
+        ctx.beginPath();
+        ctx.moveTo(-8, 25);
+        ctx.lineTo(-12 + legMove, 52);
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(8, 25);
+        ctx.lineTo(12 - legMove, 52);
+        ctx.stroke();
+
+        // Shoes
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(-22 + legMove, 48, 18, 8);
+        ctx.fillRect(5 - legMove, 48, 18, 8);
+
+        // Jacket
+        ctx.fillStyle = "#e94e58";
+        ctx.beginPath();
+        ctx.roundRect(-18, -12, 36, 43, 10);
+        ctx.fill();
+
+        // Scarf
+        ctx.fillStyle = "#f8d34c";
+        ctx.fillRect(-16, -4, 32, 7);
+        ctx.fillRect(8, 0, 7, 22);
+
+        // Arms
+        ctx.strokeStyle = "#e94e58";
+        ctx.lineWidth = 9;
+
+        ctx.beginPath();
+        ctx.moveTo(-16, -5);
+        ctx.lineTo(-27, 12 + armMove);
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(16, -5);
+        ctx.lineTo(27, 12 - armMove);
+        ctx.stroke();
+
+        // Head
+        ctx.fillStyle = "#f0c39b";
+        ctx.beginPath();
+        ctx.arc(0, -27, 17, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Hair
+        ctx.fillStyle = "#4a3026";
+        ctx.beginPath();
+        ctx.arc(0, -34, 17, Math.PI, Math.PI * 2);
+        ctx.fill();
+
+        // Winter hat
+        ctx.fillStyle = "#e93d55";
+        ctx.beginPath();
+        ctx.roundRect(-17, -47, 34, 10, 5);
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.arc(0, -48, 7, 0, Math.PI * 2);
+        ctx.fillStyle = "#fff";
+        ctx.fill();
+
+        // Face
+        ctx.fillStyle = "#24364d";
+        ctx.beginPath();
+        ctx.arc(-6, -27, 2, 0, Math.PI * 2);
+        ctx.arc(6, -27, 2, 0, Math.PI * 2);
+        ctx.fill();
+    }
+
+    ctx.restore();
+}
+
+function drawObject(obj) {
+    const depth = obj.depth;
+    const x = laneX(obj.lane, depth);
+    const y = roadY(depth);
+    const scale = .25 + depth * 1.1;
+
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(scale, scale);
+
+    if (obj.type === "gift") {
+        ctx.fillStyle = "#e83e50";
+        ctx.fillRect(-17, -30, 34, 30);
+
+        ctx.fillStyle = "#ffe36d";
+        ctx.fillRect(-4, -30, 8, 30);
+        ctx.fillRect(-17, -19, 34, 6);
+
+        ctx.beginPath();
+        ctx.arc(-6, -35, 7, 0, Math.PI * 2);
+        ctx.arc(6, -35, 7, 0, Math.PI * 2);
+        ctx.fill();
+    }
+
+    if (obj.type === "star") {
+        ctx.fillStyle = "#ffe45e";
+        ctx.shadowColor = "#ffe45e";
+        ctx.shadowBlur = 20;
+        ctx.font = "42px Arial";
+        ctx.textAlign = "center";
+        ctx.fillText("⭐", 0, -8);
+    }
+
+    if (obj.type === "barrier") {
+        ctx.fillStyle = "#a14e3d";
+        ctx.fillRect(-32, -35, 64, 35);
+
+        ctx.fillStyle = "#f5d8b1";
+        ctx.fillRect(-32, -30, 64, 8);
+
+        ctx.fillStyle = "#d3a78b";
+        ctx.fillRect(-32, -35, 8, 35);
+        ctx.fillRect(24, -35, 8, 35);
+    }
+
+    if (obj.type === "snowman") {
+        ctx.fillStyle = "#fff";
+
+        ctx.beginPath();
+        ctx.arc(0, -18, 22, 0, Math.PI * 2);
+        ctx.arc(0, -48, 15, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = "#252f44";
+        ctx.fillRect(-13, -70, 26, 7);
+        ctx.fillRect(-9, -87, 18, 18);
+
+        ctx.fillStyle = "#e75b43";
+        ctx.fillRect(-2, -45, 4, 14);
+    }
+
+    if (obj.type === "arch") {
+        ctx.fillStyle = "#3a8c9d";
+        ctx.fillRect(-34, -75, 10, 75);
+        ctx.fillRect(24, -75, 10, 75);
+        ctx.fillRect(-34, -75, 68, 12);
+
+        ctx.fillStyle = "#fff";
+        ctx.font = "bold 13px Arial";
+        ctx.textAlign = "center";
+        ctx.fillText("SLIDE!", 0, -48);
+    }
+
+    ctx.restore();
+}
+
+function createSnow() {
+    snowflakes = [];
+
+    for (let i = 0; i < 85; i++) {
+        snowflakes.push({
+            x: Math.random() * W,
+            y: Math.random() * H,
+            r: Math.random() * 3 + 1,
+            speed: Math.random() * 2 + .5
+        });
+    }
+}
+
+function drawSnow() {
+    ctx.fillStyle = "white";
+
+    snowflakes.forEach(s => {
+        s.y += s.speed;
+        s.x += Math.sin(frame * .01 + s.y) * .4;
+
+        if (s.y > H) {
+            s.y = -5;
+            s.x = Math.random() * W;
+        }
+
+        ctx.globalAlpha = .7;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fill();
+    });
+
+    ctx.globalAlpha = 1;
+}
+
+function addSparkles(x, y) {
+    for (let i = 0; i < 12; i++) {
+        particles.push({
+            x,
+            y,
+            vx: (Math.random() - .5) * 6,
+            vy: (Math.random() - .5) * 6,
+            life: 30,
+            color: "#ffe66d"
+        });
+    }
+}
+
+function drawParticles() {
+    particles.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += .035;
+        p.life--;
+
+        ctx.globalAlpha = Math.max(0, p.life / 70);
+        ctx.fillStyle = p.color || "#ffe66d";
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 3, 0, Math.PI * 2);
+        ctx.fill();
+    });
+
+    ctx.globalAlpha = 1;
+    particles = particles.filter(p => p.life > 0);
+}
+
+function launchFireworks() {
+    const colors = [
+        "#ffdf70",
+        "#ff6b81",
+        "#65dcff",
+        "#ffffff",
+        "#b58cff"
+    ];
+
+    for (let burst = 0; burst < 12; burst++) {
+        const x = Math.random() * W;
+        const y = Math.random() * H * .55;
+        const color = colors[Math.floor(Math.random() * colors.length)];
+
+        for (let i = 0; i < 38; i++) {
+            const angle = Math.random() * Math.PI * 2;
+            const velocity = Math.random() * 5 + 2;
+
+            particles.push({
+                x,
+                y,
+                vx: Math.cos(angle) * velocity,
+                vy: Math.sin(angle) * velocity,
+                life: 80,
+                color
+            });
+        }
+    }
+}
+
+function endGame(won) {
+    if (!running) return;
+
+    running = false;
+    finished = won;
+
+    if (!won) {
+        $("overlay").style.display = "flex";
+
+        $("overlay").innerHTML = `
+            <div class="panel">
+                <div style="font-size:65px">❄️💫</div>
+                <h1>RUN OVER!</h1>
+                <p>
+                    You ran ${Math.floor(distance)} meters!
+                    <br>
+                    Collected ${score} stars and ${gifts} gifts.
+                    <br><br>
+                    Every challenge makes you stronger.
+                    Try again!
+                </p>
+                <button class="main-btn" onclick="startGame()">
+                    TRY AGAIN ↻
+                </button>
+            </div>
+        `;
+
+        return;
+    }
+
+    showRoundReward();
+}
+
+function showRoundReward() {
+    const overlay = $("overlay");
+    overlay.style.display = "flex";
+
+    if (currentRound === 1) {
+        overlay.innerHTML = `
+            <div class="panel">
+                <div style="font-size:75px">🏆📚✨</div>
+
+                <h1>DIM CHAMPION!</h1>
+
+                <p>
+                    <strong>FIRST MILESTONE UNLOCKED</strong>
+                    <br><br>
+
+                    You completed the DIM challenge!
+                    <br>
+                    Your hard work and dedication
+                    brought you a high result.
+                    <br><br>
+
+                    🏅 <strong>YOUR REWARD</strong>
+                    <br>
+                    The Golden Achievement Trophy
+                    <br><br>
+
+                    <span style="font-size:40px">🥇</span>
+                    <br>
+                    One dream achieved. Two more to go!
+                </p>
+
+                <button class="main-btn" onclick="nextRound()">
+                    NEXT ROUND →
+                </button>
+            </div>
+        `;
+    }
+
+    else if (currentRound === 2) {
+        overlay.innerHTML = `
+            <div class="panel">
+                <div style="font-size:75px">🦉📜🌟</div>
+
+                <h1>DUOLINGO STAR!</h1>
+
+                <p>
+                    <strong>SECOND MILESTONE UNLOCKED</strong>
+                    <br><br>
+
+                    Congratulations!
+                    You earned your Duolingo certificate.
+                    <br>
+                    Your dedication to learning
+                    has opened another door.
+                    <br><br>
+
+                    🏅 <strong>YOUR REWARD</strong>
+                    <br>
+                    The Language Achievement Medal
+                    <br><br>
+
+                    <span style="font-size:40px">🏅</span>
+                    <br>
+                    One final dream is waiting!
+                </p>
+
+                <button class="main-btn" onclick="nextRound()">
+                    FINAL ROUND →
+                </button>
+            </div>
+        `;
+    }
+
+    else {
+        launchFireworks();
+
+        overlay.innerHTML = `
+            <div class="panel">
+                <div style="font-size:75px">🎓🎆🏆</div>
+
+                <h1>WELCOME TO ADA!</h1>
+
+                <p>
+                    <strong>THE FINAL DREAM CAME TRUE!</strong>
+                    <br><br>
+
+                    After every challenge,
+                    every effort and every dream...
+                    <br><br>
+
+                    <strong style="font-size:21px;color:#ffe28a">
+                        FATIMA GOT ACCEPTED
+                        TO ADA UNIVERSITY!
+                    </strong>
+
+                    <br><br>
+
+                    🎓 Information Technology Student
+                    <br>
+                    🏆 Three Milestones Completed
+                    <br>
+                    🎆 A Future Full of Possibilities
+
+                    <br><br>
+
+                    <strong style="font-size:22px">
+                        THIS IS ONLY THE BEGINNING!
+                    </strong>
+                </p>
+
+                <button class="main-btn" onclick="window.location.href='about.html'">
+                    DISCOVER MY ABOUT PAGE ✨
+                </button>
+
+                <br>
+
+                <button class="main-btn secondary-btn" onclick="startGame()">
+                    PLAY AGAIN ↻
+                </button>
+            </div>
+        `;
+    }
+}
+
+function nextRound() {
+    currentRound++;
+
+    distance = 0;
+    speed = 6;
+    frame = 0;
+
+    objects = [];
+    trees = [];
+    particles = [];
+
+    player.lane = 0;
+    player.xLane = 0;
+    player.jump = 0;
+    player.jumpVelocity = 0;
+    player.sliding = 0;
+    player.anim = 0;
+
+    updateHUD();
+
+    $("overlay").style.display = "none";
+
+    running = true;
+    finished = false;
+}
+
+function update() {
+    if (!running) return;
+
+    frame++;
+
+    // Original speed progression
+    speed = Math.min(6 + distance / 400, 9.5);
+
+    distance += speed * .075;
+
+    if (distance >= 1000) {
+        distance = 1000;
+        updateHUD();
+        endGame(true);
+        return;
+    }
+
+    if (frame % 58 === 0) {
+        addObject();
+    }
+
+    // Jump physics
+    if (player.jump > 0 || player.jumpVelocity > 0) {
+        player.jump += player.jumpVelocity;
+        player.jumpVelocity -= .85;
+
+        if (player.jump <= 0) {
+            player.jump = 0;
+            player.jumpVelocity = 0;
+        }
+    }
+
+    if (player.sliding > 0) {
+        player.sliding--;
+    }
+
+    for (const obj of objects) {
+        obj.depth += speed * .0019;
+
+        if (
+            obj.depth > .90 &&
+            obj.depth < 1.03 &&
+            !obj.collected &&
+            obj.lane === player.lane
+        ) {
+            if (obj.type === "gift" || obj.type === "star") {
+                obj.collected = true;
+
+                if (obj.type === "gift") {
+                    gifts++;
+                } else {
+                    score += 10;
+                }
+
+                addSparkles(W / 2, H * .75);
+            } else {
+                let avoided = false;
+
+                if (
+                    obj.type === "barrier" ||
+                    obj.type === "snowman"
+                ) {
+                    avoided = player.jump > 45;
+                }
+
+                if (obj.type === "arch") {
+                    avoided = player.sliding > 0;
+                }
+
+                if (!avoided) {
+                    endGame(false);
+                    return;
+                }
+
+                obj.collected = true;
+            }
+        }
+    }
+
+    objects = objects.filter(o => o.depth < 1.18 && !o.collected);
+
+    updateHUD();
+}
+
+function render() {
+    ctx.clearRect(0, 0, W, H);
+
+    drawBackground();
+    drawScenery();
+    drawRoad();
+
+    objects
+        .slice()
+        .sort((a, b) => a.depth - b.depth)
+        .forEach(drawObject);
+
+    drawPlayer();
+    drawParticles();
+    drawSnow();
+}
+
+function loop() {
+    update();
+    render();
+    requestAnimationFrame(loop);
+}
+
+function startGame() {
+    currentRound = 1;
+
+    resetGame();
+
+    $("overlay").style.display = "none";
+
+    running = true;
+    finished = false;
+}
+
+$("startBtn").addEventListener("click", startGame);
+
+createSnow();
 updateHUD();
-draw();
+loop();
+
 </script>
 
 </body>
